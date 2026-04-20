@@ -1,11 +1,11 @@
-/* 
+/*
  * Copyright (c) 2016, salesforce.com, inc.
  * All rights reserved.
- * Licensed under the BSD 3-Clause license. 
+ * Licensed under the BSD 3-Clause license.
  * For full license text, see LICENSE.txt file in the repo root  or https://opensource.org/licenses/BSD-3-Clause
  */
- 
-@isTest                        
+
+@isTest
 global class MDWrapperWebServiceMock implements WebServiceMock {
    global void doInvoke(
            Object stub,
@@ -17,8 +17,8 @@ global class MDWrapperWebServiceMock implements WebServiceMock {
            String responseNS,
            String responseName,
            String responseType) {
-           if(responseType == 'MetadataService.listMetadataResponse_element'){
-               response.put('response_x', new MetadataService.listMetadataResponse_element()); 
+           if (responseType == 'MetadataService.listMetadataResponse_element') {
+               response.put('response_x', new MetadataService.listMetadataResponse_element());
            } else if (responseType == 'MetadataService.createMetadataResponse_element') {
                 MetadataService.createMetadataResponse_element respElt =
                     new MetadataService.createMetadataResponse_element();
@@ -27,9 +27,9 @@ global class MDWrapperWebServiceMock implements WebServiceMock {
                 sr.success = true;
                 respElt.result.add(sr);
                 response.put('response_x', respElt);
-        	} else if (responseType == 'MetadataService.upsertMetadataResponse_element') {
-        		MetadataService.upsertMetadataResponse_element respElt = new MetadataService.upsertMetadataResponse_element();
-        		response.put('response_x', respElt);
-        	}
+            } else if (responseType == 'MetadataService.upsertMetadataResponse_element') {
+                MetadataService.upsertMetadataResponse_element respElt = new MetadataService.upsertMetadataResponse_element();
+                response.put('response_x', respElt);
+            }
    }
 }

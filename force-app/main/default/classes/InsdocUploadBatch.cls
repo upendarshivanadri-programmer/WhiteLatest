@@ -1,7 +1,7 @@
 global class InsdocUploadBatch implements Database.Batchable < sObject > , Database.AllowsCallouts {
     global Database.QueryLocator start(Database.BatchableContext BC) {
         string type = 'Insurance';
-        String query = 'Select Id,err_cd__c,pmid__c,intsts__c,err_msg__c,mtd_nm__c,rq_itm__c,rq_itm__r.RQ__r.Con__c,is_pro__c,rq_jsn__c,res_jsn__c,uid__c,ws_typ__c from ws_call__c where mtd_nm__c = \'uploadDoc\' AND intsts__c != \'Success\' ';
+        String query = 'Select Id, err_cd__c, pmid__c, intsts__c, err_msg__c, mtd_nm__c, rq_itm__c, rq_itm__r.RQ__r.Con__c, is_pro__c, rq_jsn__c, res_jsn__c, uid__c, ws_typ__c from ws_call__c where mtd_nm__c = \'uploadDoc\' AND intsts__c != \'Success\' ';
         return Database.getQueryLocator(query);
     }
     global void execute(Database.BatchableContext BC, List < ws_call__c > scope) {
@@ -25,10 +25,23 @@ global class InsdocUploadBatch implements Database.Batchable < sObject > , Datab
             System.debug('<mapCAlPrm> ' + mapCAlPrm);
             reqCreatMap.clear();
               if (!Test.isRunningTest()) {
-            String decryptResponse = gctlInsHelper.decryptStr(mapCAlPrm.get('respBody'), z); System.debug('<calprem> decryptResponse: ' + decryptResponse); gctlInsHelper.Insurance dptData = (gctlInsHelper.Insurance) JSON.deserialize(decryptResponse, gctlInsHelper.Insurance.class); System.debug('decncryptParse : ' + dptData); List < gctlInsHelper.ErrorInfo > errMsg = dptData.ErrorInfo; ws.err_msg__c = String.ValueOf(errMsg); if (errMsg.size() == 0) {  ws.res_jsn__c = String.ValueOf(dptData); ws.intsts__c = 'Success';} else { ws.intsts__c = 'Failed';} updateWs.add(ws);
+            String decryptResponse = gctlInsHelper.decryptStr(mapCAlPrm.get('respBody'), z);
+            System.debug('<calprem> decryptResponse: ' + decryptResponse);
+            gctlInsHelper.Insurance dptData = (gctlInsHelper.Insurance) JSON.deserialize(decryptResponse, gctlInsHelper.Insurance.class);
+            System.debug('decncryptParse : ' + dptData);
+            List < gctlInsHelper.ErrorInfo > errMsg = dptData.ErrorInfo;
+            ws.err_msg__c = String.ValueOf(errMsg);
+            if (errMsg.size() == 0) {
+                ws.res_jsn__c = String.ValueOf(dptData);
+                ws.intsts__c = 'Success';
+            }
+            else {
+                ws.intsts__c = 'Failed';
+            }
+            updateWs.add(ws);
               } }
         try {
-            if (updateWs.size() > 0) { update updateWs;}
+            if (Schema.sObjectType.ws_call__c.isUpdateable()) { if (updateWs.size() > 0) { update updateWs;} }
         } catch (Exception ex) { System.debug('#Exception : ' + ex.getMessage() + ' ' + ex.getLineNumber()); }
     }
     global void finish(Database.BatchableContext BC) {}

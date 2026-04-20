@@ -8,7 +8,7 @@ public class grbrCtlTest {
         lstGStg.add(bh);
         gStg__c sla = new gStg__c(name = 'slaExpiry', Number_Value__c = 50);
         lstGStg.add(sla);
-        gStg__c cour = new gStg__c(name = 'Courier_login', Text_Value__c = '61812,61812,AXSEMPOST');
+        gStg__c cour = new gStg__c(name = 'Courier_login', Text_Value__c = '61812, 61812, AXSEMPOST');
         lstGStg.add(cour);
         insert lstGStg;
 
@@ -26,10 +26,10 @@ public class grbrCtlTest {
         cmb.itm__c = rItm.id;
         cmb.xawb__c = 15;
         insert cmb;
-       
+
       grbrCtl obj=new grbrCtl(new ApexPages.StandardController(r));
       obj.cb=obj.cb;obj.id=obj.id;obj.loc=obj.loc;
       Test.stopTest();
-     
+
   }
 }

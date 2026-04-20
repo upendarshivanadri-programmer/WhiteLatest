@@ -7,6 +7,18 @@
 
 public with sharing class MetadataMapperFactory {
 
-  public static MetadataMapperDefault getMapper(MetadataMapperType mt) { MetadataMapperDefault mapper = null; if(mt == MetadataMapperType.ASIS) { mapper = new MetadataMapperDefault(); } if(mt == MetadataMapperType.SIMPLE) { mapper = new MetadataMapperSimple(); } else if(mt == MetadataMapperType.CUSTOM) { mapper = new MetadataMapperCustom(); } return mapper; } 
+  public static MetadataMapperDefault getMapper(MetadataMapperType mt) {
+      MetadataMapperDefault mapper = null;
+      if (mt == MetadataMapperType.ASIS) {
+          mapper = new MetadataMapperDefault();
+      }
+      if (mt == MetadataMapperType.SIMPLE) {
+          mapper = new MetadataMapperSimple();
+      }
+      else if (mt == MetadataMapperType.CUSTOM) {
+          mapper = new MetadataMapperCustom();
+      }
+      return mapper;
+  }
 
 }

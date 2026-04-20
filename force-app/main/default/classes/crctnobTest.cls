@@ -31,7 +31,7 @@ public class crctnobTest {
         g_reqDoc__c rdoc = new g_reqDoc__c(
             Name = 'Passport Copy',
             RQ__c = req.Id,
-            
+
             ats__c = 0
         );
         insert rdoc;

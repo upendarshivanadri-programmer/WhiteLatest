@@ -1,7 +1,7 @@
 @isTest
 public class grwsFetchAccTest {
-    
-    static TestMethod void doTest(){
+
+    static TestMethod void doTest() {
         Test.startTest();
            Account acc = new Account();
            acc.name = 'Test Acc';
@@ -13,29 +13,27 @@ public class grwsFetchAccTest {
          insert acc;
         RestRequest req = new RestRequest();
         RestResponse res = new RestResponse();
-        
-        req.params.put('accid',acc.id);
+
+        req.params.put('accid', acc.id);
         RestContext.request = req;
         RestContext.response = res;
         grwsFetchAcc.getAccInfo();
-        
-        
+
         Test.stopTest();
-        
-    } 
-    
-     static TestMethod void doTest1(){
+
+    }
+
+     static TestMethod void doTest1() {
           Test.startTest();
-          
+
         RestRequest req = new RestRequest();
         RestResponse res = new RestResponse();
-        
-        req.params.put('accid','435346436');
+
+        req.params.put('accid', '435346436');
         RestContext.request = req;
         RestContext.response = res;
         grwsFetchAcc.getAccInfo();
-        
-        
+
         Test.stopTest();
      }
 

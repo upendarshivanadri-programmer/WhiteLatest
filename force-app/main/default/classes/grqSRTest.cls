@@ -1,4 +1,4 @@
-@istest 
+@istest
 private class grqSRTest {
     static TestMethod void doTest() {
         gStg__c cs = new gStg__c();
@@ -13,17 +13,17 @@ private class grqSRTest {
         cs2.name = 'Counter Survey';
         cs2.Text_Value__c = 'a150I000007UwjAQAS';
         insert cs2;
-        
-    	g_srvc_settings__c stg=testData.stgCrt();
+
+        g_srvc_settings__c stg=testData.stgCrt();
         g_Srvc__c s=testData.srvcCrt(stg.Id);
-        Account a=testData.accCrt(false);           
-        Contact con=testData.conCrt(null,a.Id,'Active','Spouse','Pass1','Egypt');
+        Account a=testData.accCrt(false);
+        Contact con=testData.conCrt(null, a.Id, 'Active', 'Spouse', 'Pass1', 'Egypt');
         con.rol__c='Spouse';
         update con;
-        g_Req__c r=testData.reqCrt(a.Id,s.Id,con.Id,'Open',stg.reqq__c);
+        g_Req__c r=testData.reqCrt(a.Id, s.Id, con.Id, 'Open', stg.reqq__c);
         Survey_Request__c sr = new Survey_Request__c();
         sr.Request__c= r.id;
-        
+
         insert sr;
         Answer__c ans= new Answer__c();
         ans.Survey_Request__c =sr.id;

@@ -1,12 +1,11 @@
 @IsTest
 public class BatchtoUpdateUBOfilenameTest {
 @IsTest
-    static void UpdateUBOfilenameTest()
-    {
+    static void UpdateUBOfilenameTest() {
         try{
-           
+
            BatchtoUpdateUBOfilenames obj = new BatchtoUpdateUBOfilenames();
-            database.executeBatch(obj,1);
-        }catch(Exception e){}
+            database.executeBatch(obj, 1);
+        }catch (Exception e) {}
     }
 }

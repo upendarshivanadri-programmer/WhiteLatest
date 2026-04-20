@@ -2,22 +2,22 @@
  * Copyright (c) 2012, FinancialForce.com, inc
  * All rights reserved.
  *
- * Redistribution and use in source and binary forms, with or without modification, 
+ * Redistribution and use in source and binary forms, with or without modification,
  *   are permitted provided that the following conditions are met:
  *
- * - Redistributions of source code must retain the above copyright notice, 
+ * - Redistributions of source code must retain the above copyright notice,
  *      this list of conditions and the following disclaimer.
- * - Redistributions in binary form must reproduce the above copyright notice, 
- *      this list of conditions and the following disclaimer in the documentation 
+ * - Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
  *      and/or other materials provided with the distribution.
- * - Neither the name of the FinancialForce.com, inc nor the names of its contributors 
- *      may be used to endorse or promote products derived from this software without 
+ * - Neither the name of the FinancialForce.com, inc nor the names of its contributors
+ *      may be used to endorse or promote products derived from this software without
  *      specific prior written permission.
  *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
- *  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES 
- *  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
- *  THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, 
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ *  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+ *  THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
  *  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
  *  OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
  *  OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
@@ -27,67 +27,64 @@
 /**
  * This is a dummy test class to obtain 100% coverage for the generated WSDL2Apex code, it is not a funcitonal test class
  *   You should follow the usual practices to cover your other code, as shown in the MetadataCreateJobTest.cls
- **/ 
-@isTest  
+ **/
+@isTest
 private class MetadataServiceTest
-{    
+{
     /**
      * Dummy Metadata API web service mock class (see MetadataCreateJobTest.cls for a better example)
      **/
-    private class WebServiceMockImpl implements WebServiceMock 
+    private class WebServiceMockImpl implements WebServiceMock
     {
         public void doInvoke(
             Object stub, Object request, Map<String, Object> response,
             String endpoint, String soapAction, String requestName,
-            String responseNS, String responseName, String responseType) 
-        {
-            if(request instanceof MetadataService.retrieve_element)
+            String responseNS, String responseName, String responseType) {
+            if (request instanceof MetadataService.retrieve_element)
                 response.put('response_x', new MetadataService.retrieveResponse_element());
-            else if(request instanceof MetadataService.checkDeployStatus_element)
+            else if (request instanceof MetadataService.checkDeployStatus_element)
                 response.put('response_x', new MetadataService.checkDeployStatusResponse_element());
-            else if(request instanceof MetadataService.listMetadata_element)
+            else if (request instanceof MetadataService.listMetadata_element)
                 response.put('response_x', new MetadataService.listMetadataResponse_element());
-            else if(request instanceof MetadataService.checkRetrieveStatus_element)
+            else if (request instanceof MetadataService.checkRetrieveStatus_element)
                 response.put('response_x', new MetadataService.checkRetrieveStatusResponse_element());
-            else if(request instanceof MetadataService.describeMetadata_element)
+            else if (request instanceof MetadataService.describeMetadata_element)
                 response.put('response_x', new MetadataService.describeMetadataResponse_element());
-            else if(request instanceof MetadataService.deploy_element)
+            else if (request instanceof MetadataService.deploy_element)
                 response.put('response_x', new MetadataService.deployResponse_element());
-            else if(request instanceof MetadataService.updateMetadata_element)
+            else if (request instanceof MetadataService.updateMetadata_element)
                 response.put('response_x', new MetadataService.updateMetadataResponse_element());
-            else if(request instanceof MetadataService.renameMetadata_element)
+            else if (request instanceof MetadataService.renameMetadata_element)
                 response.put('response_x', new MetadataService.renameMetadataResponse_element());
-            else if(request instanceof  MetadataService.cancelDeploy_element)
+            else if (request instanceof  MetadataService.cancelDeploy_element)
                 response.put('response_x', new MetadataService.cancelDeployResponse_element());
-            else if(request instanceof  MetadataService.deleteMetadata_element)
+            else if (request instanceof  MetadataService.deleteMetadata_element)
                 response.put('response_x', new MetadataService.deleteMetadataResponse_element());
-            else if(request instanceof  MetadataService.upsertMetadata_element)
+            else if (request instanceof  MetadataService.upsertMetadata_element)
                 response.put('response_x', new MetadataService.upsertMetadataResponse_element());
-            else if(request instanceof  MetadataService.createMetadata_element)
+            else if (request instanceof  MetadataService.createMetadata_element)
                 response.put('response_x', new MetadataService.createMetadataResponse_element());
             return;
         }
-    }    
-        
+    }
+
     @IsTest
-    private static void coverGeneratedCodeCRUDOperations()
-    {   
+    private static void coverGeneratedCodeCRUDOperations() {
         // Null Web Service mock implementation
         System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
         // Only required to workaround a current code coverage bug in the platform
         MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
+        // Invoke operations
         MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
     }
-    
+
     @IsTest
-    private static void coverGeneratedCodeFileBasedOperations1()
-    {       
+    private static void coverGeneratedCodeFileBasedOperations1() {
         // Null Web Service mock implementation
         System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
         // Only required to workaround a current code coverage bug in the platform
         MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
+        // Invoke operations
         MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
         metaDataPort.retrieve(null);
         metaDataPort.checkDeployStatus(null, false);
@@ -102,22 +99,20 @@ private class MetadataServiceTest
     }
 
     @IsTest
-    private static void coverGeneratedCodeFileBasedOperations2()
-    {       
+    private static void coverGeneratedCodeFileBasedOperations2() {
         // Null Web Service mock implementation
         System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
         // Only required to workaround a current code coverage bug in the platform
         MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
+        // Invoke operations
         MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
         metaDataPort.deleteMetadata(null, null);
         metaDataPort.upsertMetadata(null);
         metaDataPort.createMetadata(null);
     }
-        
+
     @IsTest
-    private static void coverGeneratedCodeTypes()
-    {              
+    private static void coverGeneratedCodeTypes() {
         // Reference types
         new MetadataService();
         new MetadataService.listMetadataResponse_element();
@@ -445,23 +440,23 @@ private class MetadataServiceTest
         new MetadataService.InstalledPackage();
         new MetadataService.PushNotification();
         new MetadataService.LiveChatAgentConfig();
-        new MetadataService.AdjustmentsSettings();                               
-        new MetadataService.ForecastingSettings();                                
-        new MetadataService.QuickActionListItem();           
-        new MetadataService.Branding();          
-        new MetadataService.QuickActionLayoutItem();                     
-        new MetadataService.OpportunityListFieldsSelectedSettings();        
+        new MetadataService.AdjustmentsSettings();
+        new MetadataService.ForecastingSettings();
+        new MetadataService.QuickActionListItem();
+        new MetadataService.Branding();
+        new MetadataService.QuickActionLayoutItem();
+        new MetadataService.OpportunityListFieldsSelectedSettings();
         new MetadataService.ApprovalStepRejectBehavior();
-        new MetadataService.FolderShare();   
-        new MetadataService.ApprovalEntryCriteria();                                
-        new MetadataService.ProductSettings();                                
-        new MetadataService.OpportunitySettings();              
-        new MetadataService.LiveChatDeployment();                                
-        new MetadataService.QuickActionLayoutColumn();           
-        new MetadataService.GlobalQuickActionTranslation();      
-        new MetadataService.ApprovalStepApprover();                                
-        new MetadataService.QuoteSettings();         
-        new MetadataService.LiveChatButton();                                
+        new MetadataService.FolderShare();
+        new MetadataService.ApprovalEntryCriteria();
+        new MetadataService.ProductSettings();
+        new MetadataService.OpportunitySettings();
+        new MetadataService.LiveChatDeployment();
+        new MetadataService.QuickActionLayoutColumn();
+        new MetadataService.GlobalQuickActionTranslation();
+        new MetadataService.ApprovalStepApprover();
+        new MetadataService.QuoteSettings();
+        new MetadataService.LiveChatButton();
         new MetadataService.Network();
         new MetadataService.LiveChatDeploymentDomainWhitelist();
         new MetadataService.KnowledgeLanguageSettings();
@@ -490,7 +485,7 @@ private class MetadataServiceTest
         new MetadataService.AgentConfigUserAssignments();
         new MetadataService.NetworkMemberGroup();
         new MetadataService.FindSimilarOppFilter();
-        new MetadataService.QuickActionTranslation();               
+        new MetadataService.QuickActionTranslation();
         new MetadataService.WorkflowFlowActionParameter();
         new MetadataService.ConnectedAppOauthConfig();
         new MetadataService.FlowLoop();
@@ -870,6 +865,6 @@ private class MetadataServiceTest
         new MetadataService.AuraDefinitionBundle();
         new MetadataService.FeedItemSettings();
         new MetadataService.FlowBaseElement();
-        new MetadataService.Territory2();        
+        new MetadataService.Territory2();
     }
 }

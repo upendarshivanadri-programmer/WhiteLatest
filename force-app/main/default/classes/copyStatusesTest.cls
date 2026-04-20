@@ -1,7 +1,6 @@
 @isTest
 private class copyStatusesTest {
-    static testmethod void test1(){
-        
-        
+    static testmethod void test1() {
+
     }
 }

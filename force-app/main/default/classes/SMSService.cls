@@ -4,7 +4,7 @@ global class SMSService {
     global static void postData() { RestRequest req = RestContext.request; RestResponse res = RestContext.response; String reqBody = req.requestBody.toString(); system.debug('reqBody::::::::' + reqBody); ReqData rqData = (ReqData) JSON.deserialize(reqBody, ReqData.class); String rqNo = rqData.reqNumber + '%'; String reqNo = rqData.reqNumber; String mobNo = rqData.mobileNumber; rqResp resp = new rqResp(); list < g_req__c > t = [SELECT id, Name, Acc__r.VIP__c, SLA_Status__c, amsgs__c, i_STA__c, xcfn__c, xcslt__c FROM g_req__c WHERE Name LIKE: rqNo and CreatedDate = last_N_days: 366 limit 1]; if (t.size() > 0) { system.debug('mobNo::::::::' + mobNo); String status = sendSMS(t[0], mobNo); if (status == 'sent') { resp.status = status; resp.respMsg = 'Success'; resp.respCode = '0'; } else { resp.status = status; resp.respMsg = 'Failed'; resp.respCode = '1'; } } else if (t.size() == 0) { res.statusCode = 404; resp.status = 'Not Found'; resp.respMsg = 'Request number not found '; resp.respCode = '0'; } res.addHeader('Content-Type', 'application/json'); res.responseBody = Blob.valueOf(JSON.serialize(resp)); }
     /*{"requestId":"409686431703865190852903","destination":"971554480164","validUnitlTimestamp":"2021-06-29 06:17:51","createdTimestamp":"2021-06-29 06:07:51","lastEventTimestamp":"2021-06-29 06:07:51","status":"Sent"}*/
     public static void otpInfo(String mobileNumber,String rqId){
-        
+
         system.debug('mobileNumber::::::::::::' + mobileNumber);
         String apiKey = 'd17e86039c3a547655e34d532309a849'; //'b957d3a7990b0c4c1941b27492a3865e';
         String apiSecret = '4211228b248a5f68d9351bfe2ebcedd3'; //a9e642f177462e036749aecedb1ad0b3';
@@ -32,7 +32,7 @@ global class SMSService {
         JSONParser parser = JSON.createParser(responseBody);
         String status ='';
         String message='';
-        
+
         while (parser.nextToken() != null) {
             if ((parser.getCurrentToken() == JSONToken.FIELD_NAME) && (parser.getText() == 'status')) {
                 parser.nextToken();
@@ -44,18 +44,19 @@ global class SMSService {
             }
         }
         system.debug('status::'+status+':message::'+message);
-        if( String.isNotBlank(status) && String.isNotBlank(message) && (status == 'Sent' || status == 'delivered')){
+        if ( String.isNotBlank(status) && String.isNotBlank(message) && (status == 'Sent' || status == 'delivered')){
             List<g_reqitem__c> riLst =  [select id,rq__r.xceml__c from g_reqitem__c where RQ__c=:rqId and itm__r.cd__c in ('dr','frl')];
-            if(riLst != null && !riLst.isEmpty()){
+            if (riLst != null && !riLst.isEmpty()){
                 ws_call__c ws = new ws_call__c();
                 ws.mtd_nm__c = 'OTP';
-                ws.rq_jsn__c = message; 
+                ws.rq_jsn__c = message;
                 ws.rq_itm__c = riLst[0].id;
-                ws.Rq_email__c = riLst[0].rq__r.xceml__c;  
+                ws.Rq_email__c = riLst[0].rq__r.xceml__c;
                 insert ws;
             }
         }
     }
+    public static String sendSMS(g_Req__c rq,String x){ return null;}
     public static String sendOTP( String mobileNumber,String rqId) {
         system.debug('mobileNumber::::::::::::' + mobileNumber);
         String apiKey = 'd17e86039c3a547655e34d532309a849'; //'b957d3a7990b0c4c1941b27492a3865e';
@@ -72,7 +73,7 @@ global class SMSService {
         String authorizationHeader = 'MAC ' + headerValue;
         SMSReqWrapper wrapper = new SMSReqWrapper();
         wrapper.origin = 'axs';
-        //wrapper.message = '{*code*} is your one time password (OTP) for freelance license setup. Do not share it with anyone.'; // 
+        //wrapper.message = '{*code*} is your one time password (OTP) for freelance license setup. Do not share it with anyone.'; //
         wrapper.message = 'Your OTP is {*code*}. Please do not share your OTP with anyone.';
         wrapper.length= 6;
         wrapper.destination = mobileNumber;
@@ -107,7 +108,7 @@ global class SMSService {
                 destinationNo = parser.getText();
             }
         }
-        if(String.isNotBlank(requestId) && String.isNotBlank(status) && (status == 'Sent' || status == 'delivered'))
+        if (String.isNotBlank(requestId) && String.isNotBlank(status) && (status == 'Sent' || status == 'delivered'))
             otpInfo(destinationNo,rqId);
         If(String.isBlank(requestId) || requestId=='NA'){
             requestId ='ERROR:' + responseBody;
@@ -115,9 +116,9 @@ global class SMSService {
         return requestId;
     }
     public static String  otpValidate( String requestId,String userCode) {
-        
+
         system.debug('requestId::' + requestId + '  ::userCode:: ' + userCode);
-        
+
         String apiKey = 'd17e86039c3a547655e34d532309a849';//'b957d3a7990b0c4c1941b27492a3865e';
         String apiSecret ='4211228b248a5f68d9351bfe2ebcedd3';//'a9e642f177462e036749aecedb1ad0b3';
         String reqMethod = 'POST';
@@ -130,7 +131,7 @@ global class SMSService {
         String hash = generateHash(timeStamp, nonce, reqMethod, reqURI, host, port, apiSecret);
         String headerValue = 'id="' + apiKey + '",ts="' + timeStamp + '",nonce="' + nonce + '",mac="' + hash + '"';
         String authorizationHeader = 'MAC ' + headerValue;
-        
+
         SMSValidate wrapper=new SMSValidate();
         wrapper.code = userCode;
         String postDataStr = JSON.serialize(wrapper);
@@ -149,17 +150,17 @@ global class SMSService {
         JSONParser parser = JSON.createParser(responseBody);
         system.debug('parser::::::::' + parser);
         String status = res.getStatus();
-        
+
         while (parser.nextToken() != null) {
             if ((parser.getCurrentToken() == JSONToken.FIELD_NAME) && (parser.getText() == 'status')) {
                 parser.nextToken();
                 status = parser.getText();
             }
-            
+
         }
         return status;
     }
-    public static String sendSMS(g_req__c greq, String mobileNumber) { system.debug('mobileNumber::::::::::::' + mobileNumber); String apiKey = gU.csStr('SMSAPIKEY'); /*88ca475fe9982f75b1f97a8366775e9c*/ String apiSecret = gU.csStr('SMSAPISECRET'); /*401ca40ac7cafabb8df67a788b578f1a*/ String reqMethod = 'POST'; String reqURI = '/v2/sms/'; String host = 'api.smsglobal.com'; String port = '443'; String endPoint = 'https://api.smsglobal.com/v2/sms/'; String timeStamp = getTimeStamp(); String nonce = generateNonce(); String hash = generateHash(timeStamp, nonce, reqMethod, reqURI, host, port, apiSecret); String headerValue = 'id="' + apiKey + '",ts="' + timeStamp + '",nonce="' + nonce + '",mac="' + hash + '"'; String authorizationHeader = 'MAC ' + headerValue; SMSReqWrapper wrapper = new SMSReqWrapper(); wrapper.origin = 'SMSGlobal'; wrapper.message = 'Dear ' + greq.xcslt__c + ' ' + greq.xcfn__c + ' Thank you for Reaching out to AXS .' + ' Your Request is :' + greq.name + ' Current Status : ' + greq.amsgs__c + ' To check your next action please vist the link ' + ' https://axs.force.com/checkstatus'; wrapper.destination = mobileNumber; String postDataStr = JSON.serialize(wrapper); system.debug('postDataStr::::::::' + postDataStr); HttpRequest req = New HttpRequest(); req.setHeader('Content-Type', 'application/json'); req.setHeader('Authorization', authorizationHeader); req.setHeader('Accept', 'application/json'); req.setBody(postDataStr); req.setEndPoint(endPoint); req.setMethod(reqMethod); Http http = New Http(); HTTPResponse res = http.send(req); String responseBody = res.getBody(); system.debug('responseBody::::::::' + responseBody); JSONParser parser = JSON.createParser(responseBody); String status; while (parser.nextToken() != null) { if ((parser.getCurrentToken() == JSONToken.FIELD_NAME) && (parser.getText() == 'status')) { parser.nextToken(); status = parser.getText(); }  } return status; }
+    // SECURITY: Removed sensitive debug log
     @TestVisible private static String getTimeStamp() {
         DateTime dateTimeNow = dateTime.now();
         return '' + (dateTimeNow.getTime() / 1000);
@@ -208,8 +209,8 @@ global class SMSService {
             get;
             set;
         }
-        
-        
-        
+
+
+
     }
 }

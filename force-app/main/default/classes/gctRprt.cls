@@ -1,79 +1,171 @@
-public without sharing class gctRprt{
+public with sharing class gctRprt{
     public User U{get;set;}public Account A{get;set;}
     public Boolean ispu{get;set;}public string lcl{get{return UserInfo.getLocale();}}public Boolean pgHide{get;set;}
-    public gctRprt(){ispu=gu.isPortalUser(UserInfo.getProfileId());pgHide=!ispu;init();}
-    private void init(){try{if(ispu){loadData();}gU.checkNav();}catch(exception ex){gu.AddErrorMsg(ex);pgHide=true;}}
-	
-	public Decimal EDraft {get;set;}
-	public Decimal EActive {get;set;}
-	public Decimal UnderAct {get;set;}
-	public Decimal UnderDeac {get;set;}
-	public Decimal UnderAbs {get;set;}
-	public Decimal UnderAbW {get;set;}
-	public Decimal EAW {get;set;}
-	
-	public integer NcMapSize{get;set;}
-	
-	public Decimal NDraft {get;set;}
-	public Decimal NActive {get;set;}
-	public Decimal NUnderAct {get;set;}
-	public Decimal NUnderDeac {get;set;}
-	public Decimal NUnderAbs {get;set;}
-	public Decimal NUnderAbW {get;set;}
-	public Decimal NAW {get;set;}
-	
-	public Decimal ADraft {get;set;}
-	public Decimal AActive {get;set;}
-	public Decimal AUnderAct {get;set;}
-	public Decimal AUnderDeac {get;set;}
-	public Decimal AUnderAbs {get;set;}
-	public Decimal AUnderAbW {get;set;}
-	public Decimal AAW {get;set;}
-	
-	 public Decimal cRPExp {get;set;} {cRPExp = 0;}
-	 public Decimal cRPExp30 {get;set;} {cRPExp30 = 0;}
-	 public Decimal cRPExp360 {get;set;} {cRPExp360 = 0;}
-	 
-	 public Decimal cPSExp {get;set;} {cPSExp = 0;}
-	 public Decimal cPSExp30 {get;set;} {cPSExp30 = 0;}
-	 public Decimal cPSExp360 {get;set;} {cPSExp360 = 0;}
-    
-    private map<String,Decimal> mEmpRL; public String gDataEmpRL{get{return frmtChart(new list<String> {'Sponsorship','Employees'},mEmpRL);}}/*Role*/ 
+    public gctRprt() {ispu=gu.isPortalUser(UserInfo.getProfileId());pgHide=!ispu;init();}
+    private void init() {try{if (ispu) {loadData();}gU.checkNav();}catch (exception ex) {gu.AddErrorMsg(ex);pgHide=true;}}
 
-	private map<String,Decimal> mApGen; public String gDataApGen{get{return frmtChartDonut(mApGen);}} /*Gender*/
-	
-	private map<String,Decimal> mApNC; public String gDataApNC{get{return frmtChartTbl(new list<String> {'Country','Nationality'},mApNC);}} /*Nationality*/
-	
-	private map<String,Decimal> mApAge; public String gDataApAge{get{return frmtChartBar(new list<String> {'Age','Age Range'},mApAge);}} /*Age Range*/
-	
-	private map<String,Decimal> mApSal; public String gDataApSal{get{return frmtChartBar(new list<String> {'Salary','Salary Range'},mApSal);}} /*Age Range*/
-	
-	private map<String,map<String,Decimal>> mRP; public String gDataRP{get{return frmtChart(mRP);}}/*RP Expiry: by Date/Role*/
-    private map<String,map<String,Decimal>> mPS; public String gDataPS{get{return frmtChart(mPS);}}/*Passport Expiry: by Date/Role*/
+    public Decimal EDraft {get;set;}
+    public Decimal EActive {get;set;}
+    public Decimal UnderAct {get;set;}
+    public Decimal UnderDeac {get;set;}
+    public Decimal UnderAbs {get;set;}
+    public Decimal UnderAbW {get;set;}
+    public Decimal EAW {get;set;}
+
+    public integer NcMapSize{get;set;}
+
+    public Decimal NDraft {get;set;}
+    public Decimal NActive {get;set;}
+    public Decimal NUnderAct {get;set;}
+    public Decimal NUnderDeac {get;set;}
+    public Decimal NUnderAbs {get;set;}
+    public Decimal NUnderAbW {get;set;}
+    public Decimal NAW {get;set;}
+
+    public Decimal ADraft {get;set;}
+    public Decimal AActive {get;set;}
+    public Decimal AUnderAct {get;set;}
+    public Decimal AUnderDeac {get;set;}
+    public Decimal AUnderAbs {get;set;}
+    public Decimal AUnderAbW {get;set;}
+    public Decimal AAW {get;set;}
+
+     public Decimal cRPExp {get;set;} {cRPExp = 0;}
+     public Decimal cRPExp30 {get;set;} {cRPExp30 = 0;}
+     public Decimal cRPExp360 {get;set;} {cRPExp360 = 0;}
+
+     public Decimal cPSExp {get;set;} {cPSExp = 0;}
+     public Decimal cPSExp30 {get;set;} {cPSExp30 = 0;}
+     public Decimal cPSExp360 {get;set;} {cPSExp360 = 0;}
+
+    private map<String, Decimal> mEmpRL; public String gDataEmpRL{get{return frmtChart(new list<String> {'Sponsorship', 'Employees'}, mEmpRL);}}/*Role*/
+
+    private map<String, Decimal> mApGen; public String gDataApGen{get{return frmtChartDonut(mApGen);}} /*Gender*/
+
+    private map<String, Decimal> mApNC; public String gDataApNC{get{return frmtChartTbl(new list<String> {'Country', 'Nationality'}, mApNC);}} /*Nationality*/
+
+    private map<String, Decimal> mApAge; public String gDataApAge{get{return frmtChartBar(new list<String> {'Age', 'Age Range'}, mApAge);}} /*Age Range*/
+
+    private map<String, Decimal> mApSal; public String gDataApSal{get{return frmtChartBar(new list<String> {'Salary', 'Salary Range'}, mApSal);}} /*Age Range*/
+
+    private map<String, map<String, Decimal>> mRP; public String gDataRP{get{return frmtChart(mRP);}}/*RP Expiry: by Date/Role*/
+    private map<String, map<String, Decimal>> mPS; public String gDataPS{get{return frmtChart(mPS);}}/*Passport Expiry: by Date/Role*/
     public g_Tran__c tF{get;set;}{tF = new g_Tran__c();} /*Used for Filtering Statements*/
     public g_Tran__c tT{get;set;}{tT = new g_Tran__c();} /*Used for Filtering Statements*/
- 
-	private String frmtChart(list < String > cols, map < String, Decimal > m) { String d = ''; for (String c: cols) { d += d == '' ? '[\'' + c + '\'' : ',\'' + c + '\''; } d += ']'; for (String k: gU.sort(m.KeySet())) { String v=''; if(k!=null){ v=String.valueOf(Integer.ValueOf(m.Get(k))); v=v.replace(',',''); v=v.replace('.00',''); }  d += ',[\'' + k + '\',' + v + ']'; } return d; }
-	
 
-    private String frmtChart(map<String,map<String,Decimal>>m){set<String> cols = new set<String>();for(String dt:m.KeySet()){for(String c: m.get(dt).KeySet()){cols.add(c);}}String d='[\'Month\'';for(String c: gU.sort(cols)){d+=',\''+c+'\'';}d+=']';for(String dt:gU.sort(m.KeySet())){d+=',[\''+dt+'\'';for(String k: gU.sort(cols)){if(m.get(dt).get(k)==null){d+=',0';}else{d+=','+ m.get(dt).get(k).format();}}d+=']';}  return d;}
+    private String frmtChart(list < String > cols, map < String, Decimal > m) {
+        String d = '';
+        for (String c: cols) {
+            d += d == '' ? '[\'' + c + '\'' : ', \'' + c + '\'';
+        }
+        d += ']';
+        for (String k: gU.sort(m.KeySet())) {
+            String v='';
+            if (k != null) {
+                v=String.valueOf(Integer.ValueOf(m.Get(k)));
+                v=v.replace(', ', '');
+                v=v.replace('.00', '');
+            }
+            d += ', [\'' + k + '\', ' + v + ']';
+        }
+        return d;
+    }
 
-	//Donut
-	private String frmtChartDonut(map < String, Decimal > m) { set < String > cols = new set < String > (); for (String c: m.KeySet()) { cols.add(c); } String d = ''; for (String c: cols) { d += d == '' ? '[\'' + c + '\'' : ',\'' + c + '\''; } d += ']'; for (String k: gU.sort(m.KeySet())) { String v=''; if(k!=null){ v=String.valueOf(Integer.ValueOf(m.Get(k))); v=v.replace(',',''); v=v.replace('.00',''); }  d += ',[\'' + k + '\',' + v + ']'; } return d; }
+    private String frmtChart(map<String, map<String, Decimal>>m) {
+        set<String> cols = new set<String>();
+        for (String dt:m.KeySet()) {
+            for (String c: m.get(dt).KeySet()) {
+                cols.add(c);
+            }
+        }
+        String d='[\'Month\'';
+        for (String c: gU.sort(cols)) {
+            d+=', \''+c+'\'';
+        }
+        d+=']';
+        for (String dt:gU.sort(m.KeySet())) {
+            d+=', [\''+dt+'\'';
+            for (String k: gU.sort(cols)) {
+                if (m.get(dt).get(k)==null) {
+                    d+=', 0';
+                }
+                else{
+                    d+=', '+ m.get(dt).get(k).format();
+                }
+            }
+            d+=']';
+        }
+        return d;
+    }
 
-	//barchart
-	private String frmtChartBar(list < String > lab, map < String, Decimal > m) { String d = ''; d += d == '' ? '[\'' + lab[0] + '\'' : ',\'' + lab[0] + '\''; d += d == '' ? '[\'' + lab[1] + '\'' : ',\'' + lab[1] + '\''; d += ']'; for (String k: gU.sort(m.KeySet())) { String v=''; if(k!=null){ v=String.valueOf(Integer.ValueOf(m.Get(k))); v=v.replace(',',''); v=v.replace('.00',''); }  d += ',[\'' + k + '\',' + v + ']'; } return d; }
+    //Donut
+    private String frmtChartDonut(map < String, Decimal > m) {
+        set < String > cols = new set < String > ();
+        for (String c: m.KeySet()) {
+            cols.add(c);
+        }
+        String d = '';
+        for (String c: cols) {
+            d += d == '' ? '[\'' + c + '\'' : ', \'' + c + '\'';
+        }
+        d += ']';
+        for (String k: gU.sort(m.KeySet())) {
+            String v='';
+            if (k != null) {
+                v=String.valueOf(Integer.ValueOf(m.Get(k)));
+                v=v.replace(', ', '');
+                v=v.replace('.00', '');
+            }
+            d += ', [\'' + k + '\', ' + v + ']';
+        }
+        return d;
+    }
 
-	//Table
-	private String frmtChartTbl(list < String > lab, map < String, Decimal > m) { String d = ''; for (String k: gU.sort(m.KeySet())) { String v=''; if(k!=null){ v=String.valueOf(Integer.ValueOf(m.Get(k))); v=v.replace(',',''); v=v.replace('.00',''); }  if(String.isBlank(d)){ d +='[\'' + k + '\',' + v + ']'; }else{  d += ',[\'' + k + '\',' + v + ']'; } } return d; } 
+    //barchart
+    private String frmtChartBar(list < String > lab, map < String, Decimal > m) {
+        String d = '';
+        d += d == '' ? '[\'' + lab[0] + '\'' : ', \'' + lab[0] + '\'';
+        d += d == '' ? '[\'' + lab[1] + '\'' : ', \'' + lab[1] + '\'';
+        d += ']';
+        for (String k: gU.sort(m.KeySet())) {
+            String v='';
+            if (k != null) {
+                v=String.valueOf(Integer.ValueOf(m.Get(k)));
+                v=v.replace(', ', '');
+                v=v.replace('.00', '');
+            }
+            d += ', [\'' + k + '\', ' + v + ']';
+        }
+        return d;
+    }
 
-    private void loadData(){
-        U = [select Id,FirstName,LastName,accountid,contact.account.id,contact.account.Name from User where id=:UserInfo.getUserId() limit 1];
+    //Table
+    private String frmtChartTbl(list < String > lab, map < String, Decimal > m) {
+        String d = '';
+        for (String k: gU.sort(m.KeySet())) {
+            String v='';
+            if (k != null) {
+                v=String.valueOf(Integer.ValueOf(m.Get(k)));
+                v=v.replace(', ', '');
+                v=v.replace('.00', '');
+            }
+            if (String.isBlank(d)) {
+                d +='[\'' + k + '\', ' + v + ']';
+            }
+            else{
+                d += ', [\'' + k + '\', ' + v + ']';
+            }
+        }
+        return d;
+    }
+
+    private void loadData() {
+        U = [select Id, FirstName, LastName, accountid, contact.account.id, contact.account.Name from User where id=:UserInfo.getUserId() limit 1];
         A = U.contact.account;
         loadReports();
     }
-    
-	private void loadReports() {
+
+    private void loadReports() {
     mRP = new map < String, map < String, Decimal >> ();
     mPS = new map < String, map < String, Decimal >> ();
     mEmpRL = new map < String, Decimal > ();
@@ -85,7 +177,7 @@ public without sharing class gctRprt{
     mApNC = new map < String, Decimal > ();
     mApAge = new map < String, Decimal > ();
     mApSal = new map < String, Decimal > ();
-    //mEmpSt=new map<String,Decimal>();mNpSt = new map<String,Decimal>();
+    //mEmpSt=new map<String, Decimal>();mNpSt = new map<String, Decimal>();
 
     NcMapSize = 0;
     EDraft = 0;
@@ -110,9 +202,10 @@ public without sharing class gctRprt{
     AUnderAbW = 0;
     AAW = 0;
 
-    for (Contact c: [select Id, STA__c, rol__c, Gender__c, nc__c, ms__c, ql__c, Salutation, rped__c, ped__c, lua__c, luas__c, agp__c, Salary_range__c, Name from Contact where isDeleted = false and(STA__c = 'Draft'
+    for (Contact c: [select Id, STA__c, rol__c, Gender__c, nc__c, ms__c, ql__c, Salutation,
+        rped__c, ped__c, lua__c, luas__c, agp__c, Salary_range__c, Name from Contact where isDeleted = false and(STA__c = 'Draft'
             OR STA__c = 'Draft'
-			OR STA__c = 'Active'
+            OR STA__c = 'Active'
             OR STA__c = 'Under Activation'
             OR STA__c = 'Under Deactivation'
             OR STA__c = 'Under Absconder Declaration'
@@ -121,7 +214,6 @@ public without sharing class gctRprt{
         if (c.rol__c == null) {
             c.rol__c = 'N/A';
         }
-
 
         if (c.STA__c == 'Draft') {
             if (c.rol__c == 'Employee') {
@@ -204,8 +296,6 @@ public without sharing class gctRprt{
             }
         }
 
-
-
         if (c.rped__c < Date.today() && NotGCC(c.nc__c) && c.STA__c == 'Active' && (c.rol__c == 'Employee' || c.rol__c == 'Non Sponsored' || c.rol__c == 'Access Card' || c.rol__c == 'Student')) {
             cRPExp++;
         }
@@ -216,9 +306,7 @@ public without sharing class gctRprt{
                 cPSExp++;
             }
 
-
         }
-
 
         if (c.rol__c == 'Employee' || c.rol__c == 'Non Sponsored' || c.rol__c == 'Access Card') {
             if (c.rol__c == 'Employee') {
@@ -227,10 +315,8 @@ public without sharing class gctRprt{
                 mEmpRL.put(c.rol__c, mEmpRL.get(c.rol__c) + 1);
             }
         }
-        // if(c.STA__c == 'Active' && &&(c.rol__c=='Employee'||c.rol__c=='Non Sponsored'||c.rol__c=='Access Card' ||c.rol__c=='Student')){
+        // if (c.STA__c == 'Active' && &&(c.rol__c=='Employee'||c.rol__c=='Non Sponsored'||c.rol__c=='Access Card' ||c.rol__c=='Student')) {
         String dt = c.rped__c == null ? 'N/A' : datetime.newInstance(c.rped__c, time.newInstance(0, 0, 0, 0)).format('YYYY-MM');
-
-
 
         if (c.rped__c > Date.today() && c.rped__c <= Date.today().addDays(365) && c.STA__c == 'Active' && NotGCC(c.nc__c) && (c.rol__c == 'Employee' || c.rol__c == 'Non Sponsored' || c.rol__c == 'Access Card' || c.rol__c == 'Student')) {
             if (mRP.get(dt) == null) {
@@ -251,12 +337,7 @@ public without sharing class gctRprt{
                 cRPExp30++;
             }
 
-
-
         }
-
-
-
 
         dt = c.ped__c == null ? 'N/A' : datetime.newInstance(c.ped__c, time.newInstance(0, 0, 0, 0)).format('YYYY-MM');
         if (c.ped__c > Date.today() && c.ped__c <= Date.today().addDays(365) && c.STA__c == 'Active' && (c.rol__c == 'Employee' || c.rol__c == 'Non Sponsored' || c.rol__c == 'Access Card' || c.rol__c == 'Student')) {
@@ -269,16 +350,11 @@ public without sharing class gctRprt{
                 mPS.get(dt).put(c.rol__c, mPS.get(dt).get(c.rol__c) + 1);
             }
 
-
-
             if (c.ped__c > Date.today() && c.ped__c <= Date.today().addDays(30)) {
                 cPSExp30++;
             }
 
-
-
             cPSExp360++;
-
 
         }
         system.debug('JJD mPS' + mPS);
@@ -334,22 +410,17 @@ public without sharing class gctRprt{
             }
         }
 
-
-
-
     }
     NcMapSize = mApNC.size();
 
 }
-	
-	
-	
-	private boolean NotGCC(String nationality) {
+
+    private boolean NotGCC(String nationality) {
         if (nationality <> 'Bahrain' && nationality <> 'Kuwait' && nationality <> 'Oman' && nationality <> 'Qatar' && nationality <> 'Saudi Arabia' && nationality <> 'United Arab Emirates') {
             return true;
         } else {
             return false;
         }
     }
-	
+
 }

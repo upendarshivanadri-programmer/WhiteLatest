@@ -1,7 +1,7 @@
 @istest
 private class ctrlCaseOTTest {
     static TestMethod void doTest() {
-        Id objQId = [select id,name from group where Developername='AXS_Support' and type='Queue'].id; 
+        Id objQId = [select id, name from group where Developername='AXS_Support' and type='Queue'].id;
         Test.startTest();
         Case cs = new Case();
         cs.Subject = 'test';
@@ -22,10 +22,10 @@ private class ctrlCaseOTTest {
         PageReference pageRef = Page.caseOTPage;
         Test.setCurrentPage(pageRef);
         ApexPages.Standardcontroller sc = new ApexPages.Standardcontroller(cs);
-        ApexPages.currentPage().getParameters().put('Id',cs.id);
+        ApexPages.currentPage().getParameters().put('Id', cs.id);
         ctrlCaseOT ctrl = new ctrlCaseOT(sc);
         ctrl.updateCase();
        // }
-        Test.stopTest(); 
+        Test.stopTest();
     }
 }

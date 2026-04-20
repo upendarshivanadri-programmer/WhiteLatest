@@ -3,7 +3,7 @@ public class ctrlPMSupdateinfo {
         List < ws_call__c > wslst = [Select Id, rq_itm__r.RQ__r.Acc__r.park__c, adhoc_text1__c, ws_typ__c, rq_itm__r.RQ__r.xopn__c, rq_itm__r.RQ__r.activitiesFL__c, rq_itm__r.RQ__r.Acc__r.lc__c, rq_itm__r.itm__c, rq_itm__r.RQ__r.xdccaRq__c, rq_itm__r.RQ__r.xvnum__c, rq_itm__r.RQ__r.xadtx2__c, rq_itm__r.RQ__r.xvn__c, rq_itm__r.RQ__r.Acc__r.ORACLE_PARTY_ID__c, rq_jsn__c, intsts__c, res_jsn__c, err_msg__c, pmid__c, rq_itm__c, xrno__c from ws_call__c where id in:wIdLst];
         ws_call__c ws = wslst[0];
         Map < String, String > alphaAr= new Map < String, String >();
-        
+
         alphaAr.put('A', 'أ');
         alphaAr.put('B', 'ب');
         alphaAr.put('C', 'ج');
@@ -49,14 +49,14 @@ public class ctrlPMSupdateinfo {
         String arGround = 'الأرضي';
         String offAr = 'مكتب';
         String gApiToken = [Select id, tokenvalue__c from GDRFAAPITOKEN__mdt LIMIT 1].tokenvalue__c;
-        List < String > ground_floor = new List < String > {'UNIT', 'NoorS', 'SHOWROOM', 'SHOP', 'RETAIL', 'DESK', 'SH',  
+        List < String > ground_floor = new List < String > {'UNIT', 'NoorS', 'SHOWROOM', 'SHOP', 'RETAIL', 'DESK', 'SH',
             'WAREHOUSE', 'KIOSK', 'WH', 'OFFICE', 'G',
             '-G', 'Hypermarket', 'R'};
-                
+
                 List < String > mezzanine = new List < String > { 'M0', '-M', 'SHOP-M' };
-                    
+
                     List < String > ground_floor_building = new List < String > { 'Me\'aisem City Centre', 'Meaisem City Centre', 'City Centre'};
-                        
+
                         String reqBody = '', resStr = '';
         String licNo = '', partyId = '', licType = '';
         try {
@@ -75,14 +75,14 @@ public class ctrlPMSupdateinfo {
                 contractList = (List < PMSDataWrapper.ContractInformation > ) Json.deserialize(ws.rq_itm__r.RQ__r.activitiesFL__c, List < PMSDataWrapper.ContractInformation > .class);
             else if (ws.ws_typ__c == 'Lease Amendment')
                 contractList = (List < PMSDataWrapper.ContractInformation > ) Json.deserialize(ws.rq_itm__r.RQ__r.xadtx2__c, List < PMSDataWrapper.ContractInformation > .class);
-            
+
             else {
                 List < String > ofcItmCdList = Label.PMSOfcItmCd.split(';');
                 contractList = new List < PMSDataWrapper.ContractInformation > ();
                 //******Fetch floor information from CRM and DDA*******//
                 Map < String, grqWsDccaGetService.Products > CRMUnitsMapd = new Map < String, grqWsDccaGetService.Products > ();
                 Map < String, grqWsDccaGetService.Products > DDAUnitsMapd = new Map < String, grqWsDccaGetService.Products > ();
-                
+
                 //DDA MAP
                 String allLoc = grqWsDccaGetService.loaddccaLoc(licNo);
                 grqWsDccaGetService.ActivityLocations alldccaLoc = new grqWsDccaGetService.ActivityLocations();
@@ -92,13 +92,13 @@ public class ctrlPMSupdateinfo {
                     System.debug('==prd =' + prd.ProductName);
                     DDAUnitsMapd.put(prd.ProductName, prd);
                 }
-                
-                
+
+
                 //CRM MAP
                 List < grqWsDccaGetService.Records > tecomLeaseList = new List < grqWsDccaGetService.Records > ();
                 tecomLeaseList = grqWsDccaGetService.loadD3Loc(partyId);
                 system.debug('tecomLeaseList==='+tecomLeaseList);
-                if(!tecomLeaseList.isEmpty())
+                if (!tecomLeaseList.isEmpty())
                 {
                     for (grqWsDccaGetService.Products prd: tecomLeaseList[0].Products) {
                         System.debug('==prd =' + prd.ProductName);
@@ -110,8 +110,8 @@ public class ctrlPMSupdateinfo {
                                                   and itm__r.cd__c =: ofcItmCdList
                                                  ];
                 if (rilcList != null && !rilcList.isEmpty()) {
-                    
-                    
+
+
                     Map < String, List < g_reqitem__c >> lsMp = new Map < String, List < g_reqitem__c >> ();
                     for (g_reqitem__c ri: rilcList) {
                         if (lsMp.containsKey(ri.xargno__c)) {
@@ -125,7 +125,7 @@ public class ctrlPMSupdateinfo {
                         }
                     }
                     if (lsMp != null && !lsMp.isEmpty()) {
-                        
+
                         for (String agno: lsMp.keySet()) {
                             List < g_reqitem__c > riLst = lsMp.get(agno);
                             PMSDataWrapper.ContractInformation contract = new PMSDataWrapper.ContractInformation();
@@ -155,9 +155,9 @@ public class ctrlPMSupdateinfo {
                             contract.propertyInformationList = propertyInformationList;
                             contractList.add(contract);
                         }
-                        
+
                     }
-                    
+
                 } else if (String.isNotBlank(ws.rq_itm__r.RQ__r.xvnum__c)) {
                     contractList = (List < PMSDataWrapper.ContractInformation > ) Json.deserialize(ws.rq_itm__r.RQ__r.xadtx2__c, List < PMSDataWrapper.ContractInformation > .class);
                 } else {
@@ -177,14 +177,14 @@ public class ctrlPMSupdateinfo {
                     contract.endDate = null;
                     contract.buildingName = null;
                     propertyInformationList.add(p);
-                    
+
                     contract.propertyInformationList = propertyInformationList;
                     contractList.add(contract);
                 }
             }
-            
+
             if (contractList != null && !contractList.isEmpty()) {
-                
+
                 PMSDataWrapper pmsData = new PMSDataWrapper();
                 pmsData.methodName = 'upsertpmslease';
                 List < PMSDataWrapper.Data > dataLst = new List < PMSDataWrapper.Data > ();
@@ -211,20 +211,20 @@ public class ctrlPMSupdateinfo {
                     data.makaniNumber = contract.makaniNumber;
                     data.pushToDDA = true;
                     data.type = licType;
-                    
+
                     if (contract.buildingName != null) {
                         data.buildingName = contract.buildingName.englishName;
                         data.buildingNameArabic = String.isNotBlank(contract.buildingName.arabicName) ? (contract.buildingName.arabicName) : (GDRFAUtil.engToArabicByChar(data.buildingName, ''));
                             }
-                    
+
                     List < PMS_BuldInfo__c > buldList = [select id, Building_Name__c, BuildingName_Arabic__c, BU_Code__c from PMS_BuldInfo__c where Building_Name__c =: data.buildingName];
-                    
+
                     data.businessPark = (buldList != null && buldList.size() > 0) ? (buldList[0].BU_Code__c) : ws.rq_itm__r.RQ__r.Acc__r.park__c.toUpperCase();
-                    
+
                     if (ws.ws_typ__c == 'Onboarding' && buldList != null && !buldList.isEmpty() && String.isNotBlank(buldList[0].BuildingName_Arabic__c)) {
                         data.buildingNameArabic = buldList[0].BuildingName_Arabic__c;
                     }
-                    
+
                     List < PMSDataWrapper.LeaseItems > leaselst = new List < PMSDataWrapper.LeaseItems > ();
                     decimal propertyArea = 0;
                     integer i = 0;
@@ -233,7 +233,7 @@ public class ctrlPMSupdateinfo {
                             PMSDataWrapper.LeaseItems leaseItm = new PMSDataWrapper.LeaseItems();
                             leaseItm.isMainAddress = false;
                             leaseItm.propertyName = property.unitNumber;
-                            //arabic property name to be moved to util 
+                            //arabic property name to be moved to util
                             String xx = property.unitNumber;
                             system.debug('property.unitNumber======'+property.unitNumber);
                             String nonAr = GDRFAUtil.engToArabicByChar(property.unitNumber, '').replace('null', '');
@@ -259,17 +259,17 @@ public class ctrlPMSupdateinfo {
                                 } else if (nonAr.length() == 4) {
                                     flr = nonAr.length() == 4 ? nonAr.SubString(0, 2) : '0';
                                 }
-                                
-                                
+
+
                             }
-                            
+
                             System.debug('arb--' + arb);
                             leaseItm.propertyNameArabic = arb;
                             leaseItm.floorEN = flr;
                             leaseItm.floorAR = flr;
-                            
+
                             /* Numeric */
-                            
+
                             if (xx.isNumeric()) {
                                 leaseItm.propertyName = property.unitNumber;
                                 leaseItm.propertyNameArabic = property.unitNumber;
@@ -278,7 +278,7 @@ public class ctrlPMSupdateinfo {
                                 } else if (nonAr.length() == 4) {
                                     flr = nonAr.length() == 4 ? nonAr.SubString(0, 2) : '0';
                                 }
-                                
+
                                 leaseItm.floorEN = flr;
                                 leaseItm.floorAR = flr;
                                 if (flr == '0') {
@@ -287,9 +287,9 @@ public class ctrlPMSupdateinfo {
                                     leaseItm.floorAR = arGround;
                                     leaseItm.floorNumber = 0;
                                 }
-                                
+
                             }
-                            
+
                             //ground floor
                             nonAr = GDRFAUtil.engToArabicByChar(property.unitNumber, '').replace('null', '');
                             yy = xx.replace(nonAr, '').replace('-', '').replace('_', '').replace('null', '').replaceAll('[^a-zA-Z_]', '').trim();
@@ -333,18 +333,18 @@ public class ctrlPMSupdateinfo {
                                 nonAr = GDRFAUtil.engToArabicStr(nonArc, gApiToken);
                                 nonAr = flrNo + '-' + nonAr;
                                 system.debug('#########nonAr###########--' + nonAr);
-                                
+
                             }
-                            
-                            
-                            
-                            
+
+
+
+
                             //############################################################
                             if (flr.isNumeric()) {
                                 leaseItm.floorNumber = integer.valueOf(flr);
                             }
                             System.debug('property.unitNumberArbproperty.unitNumberArb--' + property.unitNumberArb);
-                            
+
                             if (ws.ws_typ__c == 'Onboarding' && String.isBlank(ws.rq_itm__r.RQ__r.xvnum__c)) {
                                 leaseItm.propertyNameArabic = String.isNotBlank(property.unitNumberArb) ? property.unitNumberArb : property.unitNumber;
                                 leaseItm.approvalReferenceNumber = property.approvalRefNumber;
@@ -354,12 +354,12 @@ public class ctrlPMSupdateinfo {
                                     if (property.floorEN.isNumeric()) leaseItm.floorNumber = integer.valueOf(property.floorEN);
                                 }
                             }
-                            
+
                             leaseItm.propertyType = 'Unit';
                             leaseItm.ejariPropertyType = property.propertyType;
                             leaseItm.ejariPropertyTypeArabic = //GDRFAUtil.engToArabicByChar(leaseItm.ejariPropertyType,'');
                                 leaseItm.ejariPropertySubtype = property.propertySubType;
-                            
+
                             leaseItm.ejariPropertySubtypeArabic = offAr; //GDRFAUtil.engToArabicByChar(leaseItm.ejariPropertySubtype,'').replace('null','');
                             propertyArea = (String.isNotBlank(property.Area)) ? decimal.valueOf(property.Area) : 0.0;
                             leaseItm.size = (propertyArea * 10.7639).setScale(2, RoundingMode.HALF_UP);
@@ -371,9 +371,9 @@ public class ctrlPMSupdateinfo {
                             if (property.isMainAddr != null && property.isMainAddr)
                                 leaseItm.isMainAddress = true;
                             else if (String.isNotBlank(ws.rq_itm__r.RQ__r.xopn__c) && ws.rq_itm__r.RQ__r.xopn__c == property.unitNumber)
-                                //if(i==0)   
+                                //if (i==0)
                                 leaseItm.isMainAddress = true;
-                            
+
                             i = i + 1;
                             leaseItm.propertyNameArabic = (leaseItm.propertyNameArabic).replace('null', '');
                             leaselst.add(leaseItm);
@@ -381,7 +381,7 @@ public class ctrlPMSupdateinfo {
                     }
                     data.leaseItems = leaselst;
                     dataLst.add(data);
-                    
+
                 }
                 pmsData.data = dataLst;
                 reqBody = (String) Json.serialize(pmsData);
@@ -408,7 +408,7 @@ public class ctrlPMSupdateinfo {
                 system.debug('res1::' + httpRes.getBody());
             }
             system.debug('resJson:;' + resJson);
-            if(Test.isRunningtest())
+            if (Test.isRunningtest())
             {
                 resJson = '[{"type":"PMS Lease","isSuccess":true,"Id":"23234324"}]';
             }
@@ -425,7 +425,7 @@ public class ctrlPMSupdateinfo {
                             update ws;
                             /*create invoice ws call*/
                             String rqId= ws.rq_itm__r.RQ__c;
-                            if(rqId!=null){
+                            if (rqId!=null){
                                 List<g_tran__c> T = [select id,A__c,md__c,RQ__r.name, name,RQ__r.xdei__c,RQ__r.Service_Code__c, TP__c,sta__c from g_tran__c where rq__c=:rqId and sta__c='Completed' limit 1];
                                 system.debug('tran -- '+T[0]);
                                 system.debug('RQ__r.Service_Code__c -- '+T[0].RQ__r.Service_Code__c);
@@ -433,7 +433,7 @@ public class ctrlPMSupdateinfo {
                                 system.debug('rqitm -- '+rqitm[0]);
                                 grqWsDccaInvoiceService.invWsCreation(T[0], T[0].RQ__r.xdei__c, rqitm[0].id);
                             }
-                            
+
                         } else if (!pmsRes.isSuccess && pmsRes.type == 'PMS Lease') {
                             pmsFlg = false;
                             ws.intsts__c = 'Failed';
@@ -441,10 +441,10 @@ public class ctrlPMSupdateinfo {
                             update ws;
                         }
                     }
-                    
+
                 }
-                
-                
+
+
             } else {
                 ws.intsts__c = 'Failed';
                 update ws;

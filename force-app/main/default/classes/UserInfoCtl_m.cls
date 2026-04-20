@@ -38,7 +38,10 @@ public class UserInfoCtl_m {
         public Boolean isparkingUser;
     }
     public UserInfoCtl_m() {
-        runningUser = [SELECT Name, seg__c, Id, SmallPhotoUrl, Email, Profile.UserType, account.name, accountid, account.Prk__c, account.lcsta__c, account.park__c, account.Type, account.lc__c, account.licexdt__c, account.Legal_Framework__c, account.vetst__c, account.ORACLE_PARTY_ID__c, account.bgnr__c, account.bgb__c, account.bg__c FROM User WHERE Id =: UserInfo.getUserId()];
+        runningUser = [SELECT Name, seg__c, Id, SmallPhotoUrl, Email, Profile.UserType, account.name,
+            accountid, account.Prk__c, account.lcsta__c, account.park__c, account.Type, account.lc__c,
+            account.licexdt__c, account.Legal_Framework__c, account.vetst__c, account.ORACLE_PARTY_ID__c,
+            account.bgnr__c, account.bgb__c, account.bg__c FROM User WHERE Id =: UserInfo.getUserId()];
         parkingUser = gu.checkParkingUser(runningUser.id);
         UserWrp hu = getUserInfo();
         userInfoJson = JSON.serialize(hu);
@@ -48,11 +51,13 @@ public class UserInfoCtl_m {
         pendingRq5 = new List < g_Req__c > ();
         system.debug('runningUser --> ' + runningUser);
         system.debug('parkingUser --> ' + parkingUser);
-        List <String> parkingSerCodes = System.Label.parkingSerCodes.split(',');
-        if(parkingUser)
-            notificationRqs3 = [select id, Name, LastModifiedDate, bamsgs__c, damsgs__c from g_Req__c where bamsgs__c != null and isDeleted = false and Acc__c =: runningUser.accountid and Service_Code__c in:parkingSerCodes order by LastModifiedDate desc limit 15];
+        List <String> parkingSerCodes = System.Label.parkingSerCodes.split(', ');
+        if (parkingUser)
+            notificationRqs3 = [select id, Name, LastModifiedDate, bamsgs__c,
+                damsgs__c from g_Req__c where bamsgs__c != null and isDeleted = false and Acc__c =: runningUser.accountid and Service_Code__c in:parkingSerCodes order by LastModifiedDate desc limit 15];
         else
-            notificationRqs3 = [select id, Name, LastModifiedDate, bamsgs__c, damsgs__c from g_Req__c where bamsgs__c != null and isDeleted = false and Acc__c =: runningUser.accountid order by LastModifiedDate desc limit 15];
+            notificationRqs3 = [select id, Name, LastModifiedDate, bamsgs__c,
+                damsgs__c from g_Req__c where bamsgs__c != null and isDeleted = false and Acc__c =: runningUser.accountid order by LastModifiedDate desc limit 15];
         for (g_req__c r: notificationRqs3) {
             if (r.bamsgs__c != null) {
                 pendingRq5.add(r);

@@ -1,6 +1,6 @@
 @isTest
 private class grqWsDccaGetServiceBatchTest {
-    static testmethod void test1(){
+    static testmethod void test1() {
         Map<String, String> actMap = grqWsDccaGetServiceBatch.actMap;
             Map<String, String> priceMap = grqWsDccaGetServiceBatch.priceMap;
         grqWsDccaGetServiceBatch.argLocation grd = new grqWsDccaGetServiceBatch.argLocation();
@@ -39,7 +39,7 @@ private class grqWsDccaGetServiceBatchTest {
          string ContractStartDate = grd1.ContractStartDate;
        string ContractEnddate = grd1.ContractEnddate;
             }
-      static testmethod void test2(){
+      static testmethod void test2() {
          grqWsDccaGetServiceBatch.Records grd2 = new grqWsDccaGetServiceBatch.Records();
           String StageName = grd2.StageName;
          String AgNo= grd2.AgNo;
@@ -56,7 +56,7 @@ private class grqWsDccaGetServiceBatchTest {
          String fullUnitAdd= grd2.fullUnitAdd;
           String IsDownsize = grd2.IsDownsize;
          String RenewalOpp = grd2.RenewalOpp;   }
-      static testmethod void test3(){
+      static testmethod void test3() {
        grqWsDccaGetServiceBatch.Locations grd3 = new grqWsDccaGetServiceBatch.Locations();
           Boolean isRegoff =grd3.isRegoff;
          string AgreementNo =grd3.AgreementNo;
@@ -89,7 +89,7 @@ private class grqWsDccaGetServiceBatchTest {
          string Recordtype=grd3.Recordtype;
          string masterLocationLicense=grd3.masterLocationLicense;
       }
-             static testmethod void test4(){
+             static testmethod void test4() {
                grqWsDccaGetServiceBatch.Data grd4 = new grqWsDccaGetServiceBatch.Data();
          Integer amount = grd4.amount;
          string idRec = grd4.idRec;
@@ -110,7 +110,7 @@ private class grqWsDccaGetServiceBatchTest {
          string actspeNotes= grd4.actspeNotes;
         boolean isRenewalAllowed= grd4.isRenewalAllowed;
          string status= grd4.status;
-		 string legaleng= grd4.legaleng;
+         string legaleng= grd4.legaleng;
          string legalarabic= grd4.legalarabic;
          string lincenseeeng= grd4.lincenseeeng;
          string lincenseearabic= grd4.lincenseearabic;
@@ -118,7 +118,7 @@ private class grqWsDccaGetServiceBatchTest {
          string frameworkarabic= grd4.frameworkarabic;
          string businessPArk= grd4.businessPArk;
                    }
-             static testmethod void test5(){
+             static testmethod void test5() {
          grqWsDccaGetServiceBatch.Activities grd5 = new grqWsDccaGetServiceBatch.Activities();
                     string LicenseNo=grd5.LicenseNo;
          string ActivityId =grd5.ActivityId;
@@ -129,20 +129,20 @@ private class grqWsDccaGetServiceBatchTest {
          date StartDate=grd5.StartDate;
          string error=grd5.error;
                    }
-             static testmethod void test6(){
+             static testmethod void test6() {
           grqWsDccaGetServiceBatch.ActivityLocations grd6 = new grqWsDccaGetServiceBatch.ActivityLocations();
          string LicnseNo=grd6.LicnseNo;
          string MethodName=grd6.MethodName;
          string error=grd6.error;
          string errorCode =grd6.errorCode;
                    }
-             static testmethod void test7(){
+             static testmethod void test7() {
           grqWsDccaGetServiceBatch.DocumentD grd7 = new grqWsDccaGetServiceBatch.DocumentD();
           String name=grd7.name;
          String shareHolderName =grd7.shareHolderName;
          boolean isRequired =grd7.isRequired;
                    }
-             static testmethod void test8(){
+             static testmethod void test8() {
         grqWsDccaGetServiceBatch.LineItems grd8 = new grqWsDccaGetServiceBatch.LineItems();
           string segment=grd8.segment;
          string activity =grd8.activity;
@@ -150,26 +150,26 @@ private class grqWsDccaGetServiceBatchTest {
          string lineName =grd8.lineName;
          Integer amount =grd8.amount;
     }
-       static testmethod void test9(){
+       static testmethod void test9() {
         grqWsDccaGetServiceBatch.Titles grd9 = new grqWsDccaGetServiceBatch.Titles();
           string name=grd9.name;
          string lang =grd9.lang;
          string genere=grd9.genere;
          string freq =grd9.freq;
     }
-       static testmethod void test10(){
+       static testmethod void test10() {
         grqWsDccaGetServiceBatch.Channels grd10 = new grqWsDccaGetServiceBatch.Channels();
           string name=grd10.name;
          string lang =grd10.lang;
          string genere=grd10.genere;
          string freq =grd10.freq;
     }
-      static testmethod void test11(){
+      static testmethod void test11() {
         grqWsDccaGetServiceBatch.sanctions grd11 = new grqWsDccaGetServiceBatch.sanctions();
           string sanctionDept=grd11.sanctionDept;
          string sancdescriprtion =grd11.sancdescriprtion;
     }
-      static testmethod void test12(){
+      static testmethod void test12() {
         grqWsDccaGetServiceBatch.ResponseData grd12 = new grqWsDccaGetServiceBatch.ResponseData();
           string PartyId=grd12.PartyId;
          boolean Success =grd12.Success;

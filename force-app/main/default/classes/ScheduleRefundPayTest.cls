@@ -5,5 +5,5 @@ public class ScheduleRefundPayTest {
         System.schedule('refundTestJob', '0 0 0 3 9 ? 2050', new ScheduleRefundPay());
         Test.stopTest();
  }
-   
+
 }

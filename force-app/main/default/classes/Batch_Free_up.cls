@@ -1,10 +1,10 @@
 global class Batch_Free_up implements Database.Batchable < sObject > {
-    
+
     public String queryString;public String mm;
     public Batch_Free_up() {
         queryString = 'SELECT A__c,RQ__r.Name,RQ__r.srvc__c,RQ__c FROM g_Tran__c where Acc__r.Legal_Framework__c='+'\'Freelancer\''+'and A__c=7520.00 and Acc__r.Name!='+'\'test identity 1\''+' and RQ__r.Sta__c='+'\'Under Review\''+' and TP__c='+'\'Payment\''+' and STA__c='+'\'Completed\''+' and Srv_Code__c='+'\'208\''+' and createddate=last_n_days:360';
     }
-    
+
     public Database.QueryLocator start(Database.BatchableContext bc) {
         return Database.getQueryLocator(queryString);
     }

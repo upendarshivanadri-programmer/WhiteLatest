@@ -1,5 +1,5 @@
 public class DocumentConversionWrapper {
-    
+
     public List<FileInfo> Files;
     public integer ConversionCost;
     public class FileInfo{

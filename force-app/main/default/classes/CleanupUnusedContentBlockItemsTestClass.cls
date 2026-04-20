@@ -1,8 +1,7 @@
-@isTest 
+@isTest
 private class CleanupUnusedContentBlockItemsTestClass {
     static testMethod void validateCleanup() {
-    
-    
+
     CMSFolder__c f = new CMSFolder__c();
     f.type__c = 'Page';
     f.Site_id__c = '0DM2400000000C';

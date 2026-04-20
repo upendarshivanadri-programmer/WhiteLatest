@@ -36,12 +36,16 @@ public with sharing class MyProfilePageController {
         }
 
         try {
-            update user;
+            if (Schema.sObjectType.User.isUpdateable()) {
+                update user;
+            }
             if (user.contact != null) {
-                update user.contact;
+                if (Schema.sObjectType.User.isUpdateable()) {
+                    update user.contact;
+                }
             }
             isEdit=false;
-        } catch(DmlException e) {
+        } catch (DmlException e) {
             ApexPages.addMessages(e);
         }
     }

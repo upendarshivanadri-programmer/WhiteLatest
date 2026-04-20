@@ -46,7 +46,7 @@ public class UBOSubmissionCtl_2 {
     public boolean showAddNewUBO {set;get;}
     public boolean showSubmit {set;get;}
     public String strResp {set;get;}
-    public String urlVal {set;get;} 
+    public String urlVal {set;get;}
     public Boolean ispu {set;get;}
     public Boolean isgu {set;get;}
     public String aPark {set;get;}
@@ -63,29 +63,26 @@ public class UBOSubmissionCtl_2 {
     public  String otpReqId {get; set;}
     public  String attachmentName {get; set;}
     public  String attachmentBody {get; set;}
-    public Boolean isMobileOTP {get; set;}  
-    public String conEmail {get;set;}  
+    public Boolean isMobileOTP {get; set;}
+    public String conEmail {get;set;}
     public string requestBody;
     public string responseBody;
-    Account accountRecord; 
-    User userRecord;  
+    Account accountRecord;
+    User userRecord;
     public String checkMarkJSON { get; set; }
 
+    public string pepAssociation {set;get;}
+    public String sourceOfFundJSON { get; set; }
 
-    public string pepAssociation {set;get;} 
-    public String sourceOfFundJSON { get; set; } 
-    
-    public String sourceOfFundTableJSON { get; set; } 
-    public boolean isOthersCloselyAssociated { get; set; } 
-    public boolean isOthersCloselyRelated { get; set; } 
+    public String sourceOfFundTableJSON { get; set; }
+    public boolean isOthersCloselyAssociated { get; set; }
+    public boolean isOthersCloselyRelated { get; set; }
     public String otpSentMobileOREmail { get; set; }
-    
+
     public List<String> closelyAssociatedPEP{ get; set; }
     public List<String> closelyRelatedPEP{ get; set; }
     public String pepCountry{ get; set; }
-    
-    
-    
+
     public UBOSubmissionCtl_2(String dmy) {}
 
     public UBOSubmissionCtl_2() {
@@ -103,12 +100,12 @@ public class UBOSubmissionCtl_2 {
         evidence = false;
         comSAtt = corAtt = new Attachment();
         showSubmit = false;
-        uDI = new List < IndvInfo > (); 
+        uDI = new List < IndvInfo > ();
         isgu = gU.isGuestUser(UserInfo.getProfileId());
         ispu = gU.isPortalUser(UserInfo.getProfileId());
         Id reqId = apexpages.currentpage().getparameters().get('id');
         if (reqId == null) {
-            userRecord = [select Id, contact.account.lc__c,contact.account.Ise__c, contact.account.Prk__c,Country from User where id =: UserInfo.getUserId() limit 1];
+            userRecord = [select Id, contact.account.lc__c, contact.account.Ise__c, contact.account.Prk__c, Country from User where id =: UserInfo.getUserId() limit 1];
             accountRecord = userRecord.contact.account;
             licenseNumber = accountRecord.lc__c;
             aPark = accountRecord.Prk__c;
@@ -124,7 +121,7 @@ public class UBOSubmissionCtl_2 {
         indvInformation = new IndvInfo();
         fileList = new List < String > ();
     }
-    public void updatePage(){ 
+    public void updatePage() {
         oI= false;
     }
     public void addUBOShareHolder() {
@@ -134,14 +131,14 @@ public class UBOSubmissionCtl_2 {
                 indvInformation = i.personInfo;
                 indvInformation.shareId = i.infoId;
                 relatedTo =i.infoId;
-            }else if(operationRecordId == 'Notrelated'){
-                indvInformation= new IndvInfo();    
+            }else if (operationRecordId == 'Notrelated') {
+                indvInformation= new IndvInfo();
             }
         }
     }
     public void onChangeException() {
-        if(isExceptionApplied != null){
-            if(isExceptionApplied == true){
+        if (isExceptionApplied != null) {
+            if (isExceptionApplied == true) {
                 indvInformation.fName = '';indvInformation.lName = '';
                 country = '';indvInformation.psNo='';
                 indvInformation.psIssue=null;indvInformation.psExpiry=null;
@@ -154,7 +151,7 @@ public class UBOSubmissionCtl_2 {
                 indvInformation.cCity='';homeCountry='';
                 indvInformation.cPhone='';indvInformation.cMobile='';
                 indvInformation.isExceptionApplied=true;
-            }else if(isExceptionApplied == false){
+            }else if (isExceptionApplied == false) {
                 for (IndvInfo i: uDi) {
                     if (operationRecordId == i.reqFormId) {
                         indvInformation =new IndvInfo();
@@ -163,21 +160,21 @@ public class UBOSubmissionCtl_2 {
                         homeCountry = indvInformation.cCountry;
                         city = indvInformation.uCity;
                         gender = indvInformation.gender;
-                        
+
                         indvInformation.isUAE= false;
                         indvInformation.isSE= false;
                         indvInformation.isGov= false;
                         indvInformation.isExceptionApplied=false;
                     }
                 }
-            }       
+            }
         }
        system.debug('indvInformation:::'+indvInformation);
     }
     public void updateEvd() {
         evidence = !evidence;
     }
-    public pageReference viewIndividual(){
+    public pageReference viewIndividual() {
         Isview =true;
         dupUboFlg= false;
         oI = true;
@@ -190,14 +187,14 @@ public class UBOSubmissionCtl_2 {
                 homeCountry = indvInformation.cCountry;
                 city = indvInformation.uCity;
                 gender = indvInformation.gender;
-                if(indvInformation.shareId != null){
-                    relatedTo =indvInformation.shareId;    
-                }else if(indvInformation.shareId == null){
-                    relatedTo ='notRelated'; 
+                if (indvInformation.shareId != null) {
+                    relatedTo =indvInformation.shareId;
+                }else if (indvInformation.shareId == null) {
+                    relatedTo ='notRelated';
                 }
-                
+
             }
-        }   
+        }
         return null;
     }
     public boolean exReadOnly{get;set;}
@@ -218,46 +215,59 @@ public class UBOSubmissionCtl_2 {
                 city = indvInformation.uCity;
                 gender = indvInformation.gender;
                 relatedTo =indvInformation.shareId;
-                if(!string.isblank(indvInformation.relatedTo))strRelatedTo=indvInformation.relatedTo;
-                if(indvInformation.shareId != null){
-                    relatedTo =indvInformation.shareId;    
-                }else if(indvInformation.shareId == null){
-                    relatedTo ='notRelated'; 
+                if (!string.isblank(indvInformation.relatedTo))strRelatedTo=indvInformation.relatedTo;
+                if (indvInformation.shareId != null) {
+                    relatedTo =indvInformation.shareId;
+                }else if (indvInformation.shareId == null) {
+                    relatedTo ='notRelated';
                 }
-                if(indvInformation.uMobile1 != null){
+                if (indvInformation.uMobile1 != null) {
                     indvInformation.uMobile1 = indvInformation.uMobile1.removeStart('+971-');
                     indvInformation.uMobile1 = indvInformation.uMobile1.removeStart('+971');
                     indvInformation.uMobile1 = indvInformation.uMobile1.removeStart('971');
-                    
+
                 }
-                if(indvInformation.uMobile2 != null){
+                if (indvInformation.uMobile2 != null) {
                     indvInformation.uMobile2 = indvInformation.uMobile2.removeStart('+971-');
                     indvInformation.uMobile2 = indvInformation.uMobile2.removeStart('+971');
                     indvInformation.uMobile2 = indvInformation.uMobile2.removeStart('971');
                 }
-                if(indvInformation.uPhone != null){
+                if (indvInformation.uPhone != null) {
                     indvInformation.uPhone = indvInformation.uPhone.removeStart('+971-');
                     indvInformation.uPhone = indvInformation.uPhone.removeStart('+971');
                     indvInformation.uPhone = indvInformation.uPhone.removeStart('971');
                 }
-                
+
                 System.debug('isExceptionApplied :'+isExceptionApplied);
-                if(indvInformation.isExceptionApplied == null){ indvInformation.isExceptionApplied = isExceptionApplied; } sourceOfFundJSON = indvInformation.sourceOfWealth != null && indvInformation.sourceOfWealth.size() > 0 ? JSON.serialize(indvInformation.sourceOfWealth) : ''; Boolean isOthersRelated= indvInformation.pepRelated != null && indvInformation.pepRelated.size() > 0 ? indvInformation.pepRelated.contains('others: (Please specify details in below text box)') : false; isOthersCloselyAssociated = indvInformation.pepAssociation == 'Closely Associated to PEP' ? isOthersRelated : false; isOthersCloselyRelated = indvInformation.pepAssociation == 'Closely Related to PEP' ? isOthersRelated : false; if(indvInformation.pepAssociation == 'Closely Associated to PEP' && indvInformation.pepRelated.size() > 0 ){ closelyAssociatedPEP = new List<String>(); closelyAssociatedPEP.addAll(indvInformation.pepRelated); } else if(indvInformation.pepAssociation == 'Closely Related to PEP' && indvInformation.pepRelated.size() > 0 ){ closelyRelatedPEP = new List<String>(); closelyRelatedPEP.addAll(indvInformation.pepRelated);}
+                if (indvInformation.isExceptionApplied == null) {
+                    indvInformation.isExceptionApplied = isExceptionApplied;
+                }
+                sourceOfFundJSON = indvInformation.sourceOfWealth != null && indvInformation.sourceOfWealth.size() > 0 ? JSON.serialize(indvInformation.sourceOfWealth) : '';
+                Boolean isOthersRelated= indvInformation.pepRelated != null && indvInformation.pepRelated.size() > 0 ? indvInformation.pepRelated.contains('others: (Please specify details in below text box)') : false;
+                isOthersCloselyAssociated = indvInformation.pepAssociation == 'Closely Associated to PEP' ? isOthersRelated : false;
+                isOthersCloselyRelated = indvInformation.pepAssociation == 'Closely Related to PEP' ? isOthersRelated : false;
+                if (indvInformation.pepAssociation == 'Closely Associated to PEP' && indvInformation.pepRelated.size() > 0 ) {
+                    closelyAssociatedPEP = new List<String>();
+                    closelyAssociatedPEP.addAll(indvInformation.pepRelated);
+                }
+                else if (indvInformation.pepAssociation == 'Closely Related to PEP' && indvInformation.pepRelated.size() > 0 ) {
+                    closelyRelatedPEP = new List<String>();
+                    closelyRelatedPEP.addAll(indvInformation.pepRelated);
+                }
                 System.debug('indvInformation  :'+indvInformation);
             }
         }
-  
-        
+
         return null;
     }
     public PageReference deleteIndividual1() {
         return  null;
     }
-    public PageReference deleteDoc(){
+    public PageReference deleteDoc() {
         Operation o = new Operation();
         o.opType = 'Delete Document';
-        if(contentDocumentId != null){
-            o.contentDeletionId = contentDocumentId;   
+        if (contentDocumentId != null) {
+            o.contentDeletionId = contentDocumentId;
         }
         Map < string, Operation > mapUBO = new Map < string, Operation > ();
         mapUBO.put('data', o);
@@ -281,15 +291,15 @@ public class UBOSubmissionCtl_2 {
         Operation o = new Operation();
         o.opType = 'Delete';
         o.lic = licenseNumber;
-        
+
         for (IndvInfo info: udi) {
-            if (info.reqFormId == operationRecordId){
-                if(cessDt != null){
-                    info.cessation = cessDt; 
+            if (info.reqFormId == operationRecordId) {
+                if (cessDt != null) {
+                    info.cessation = cessDt;
                 }
-                o.individual = info; 
-                
-            }    
+                o.individual = info;
+
+            }
         }
         OppData d = new OppData();
         d.data = o;
@@ -336,7 +346,7 @@ public class UBOSubmissionCtl_2 {
         system.debug('##################################');
         system.debug(uboInfo.shareInfo);
          system.debug( indvInformation.isExceptionApplied);
-        
+
         system.debug(uDi);
         system.debug('##################################');
         for (IndvInfo i: uDi) {
@@ -417,25 +427,23 @@ public class UBOSubmissionCtl_2 {
 
     public pagereference saveInfo() {
 
-        
         System.debug('sourceOfFundJSON  value : '+sourceOfFundJSON);
-        
 
         Map<String, Object> mobileNumberMap = new Map<String, Object>();
         Map<String, Object> checkMarkMap = new Map<String, Object>();
 
-        if(!String.isEmpty(attachmentName) &&  !String.isEmpty(attachmentBody)){
+        if (!String.isEmpty(attachmentName) &&  !String.isEmpty(attachmentBody)) {
             attachment.Name = attachmentName;
             attachment.body =   EncodingUtil.base64Decode(attachmentBody);
         }
-        if(mobileNumberJson != null && String.isNotBlank(mobileNumberJson)){
+        if (mobileNumberJson != null && String.isNotBlank(mobileNumberJson)) {
             mobileNumberMap = (Map<String, Object>) JSON.deserializeUntyped(mobileNumberJson);
         }
-        
-        if(isExceptionApplied && checkMarkJSON != null && String.isNotBlank(checkMarkJSON)){
+
+        if (isExceptionApplied && checkMarkJSON != null && String.isNotBlank(checkMarkJSON)) {
             checkMarkMap = (Map<String, Object>) JSON.deserializeUntyped(checkMarkJSON);
 
-            if(checkMarkMap.size() > 0){
+            if (checkMarkMap.size() > 0) {
                 indvInformation.isSE = Boolean.valueOf(checkMarkMap.get('isSE'));
                 indvInformation.isGov = Boolean.valueOf(checkMarkMap.get('isGov'));
             }
@@ -443,73 +451,69 @@ public class UBOSubmissionCtl_2 {
 
         System.debug('indvInformation  value : '+indvInformation);
 
-        if(String.isNotBlank(country))
-        {
+        if (String.isNotBlank(country)) {
            indvInformation.nation= country;
         }
 
-        if(String.isNotBlank(sourceOfFundJSON)){ 
-            List<sourceofFundWealth> wealthList = (List<sourceofFundWealth>)JSON.deserialize(sourceOfFundJSON,List<sourceofFundWealth>.class);
+        if (String.isNotBlank(sourceOfFundJSON)) {
+            List<sourceofFundWealth> wealthList = (List<sourceofFundWealth>)JSON.deserialize(sourceOfFundJSON, List<sourceofFundWealth>.class);
             System.debug('wealthList :'+wealthList);
             indvInformation.sourceOfwealth = new List<sourceofFundWealth>();
             indvInformation.sourceOfwealth.addAll(wealthList);
         }
 
-        if(String.isNotBlank(pepCountry)){
+        if (String.isNotBlank(pepCountry)) {
             indvInformation.pepCountry = pepCountry;
         }
 
-        if(indvInformation.isExceptionApplied == null){
+        if (indvInformation.isExceptionApplied == null) {
             indvInformation.isExceptionApplied = isExceptionApplied;
         }
 
-        indvInformation.pepRelated = new List<String>(); 
-        if(closelyAssociatedPEP != null && closelyAssociatedPEP.size() > 0)
+        indvInformation.pepRelated = new List<String>();
+        if (closelyAssociatedPEP != null && closelyAssociatedPEP.size() > 0)
             indvInformation.pepRelated.addAll(closelyAssociatedPEP);
-        else if(closelyRelatedPEP != null && closelyRelatedPEP.size() > 0)
+        else if (closelyRelatedPEP != null && closelyRelatedPEP.size() > 0)
             indvInformation.pepRelated.addAll(closelyRelatedPEP);
 
-
-
-        if(indvInformation.uMobile1 != null && !indvInformation.uMobile1.contains('+971-')){
-                indvInformation.uMobile1 ='+971-'+indvInformation.uMobile1;   
+        if (indvInformation.uMobile1 != null && !indvInformation.uMobile1.contains('+971-')) {
+                indvInformation.uMobile1 ='+971-'+indvInformation.uMobile1;
         }
-        if(indvInformation.uMobile2 != null && !indvInformation.uMobile2.contains('+971-')){
-                indvInformation.uMobile2 ='+971-'+indvInformation.uMobile2;  
+        if (indvInformation.uMobile2 != null && !indvInformation.uMobile2.contains('+971-')) {
+                indvInformation.uMobile2 ='+971-'+indvInformation.uMobile2;
         }
-        if(indvInformation.uPhone != null && !indvInformation.uPhone.contains('+971-')){  
-                indvInformation.uPhone ='+971-'+indvInformation.uPhone; 
+        if (indvInformation.uPhone != null && !indvInformation.uPhone.contains('+971-')) {
+                indvInformation.uPhone ='+971-'+indvInformation.uPhone;
          }
-        if(mobileNumberMap != null && mobileNumberMap.size() > 0){
-            if(mobileNumberMap.get('indvInformation_cPhone') != null && mobileNumberMap.get('indvInformation_cPhone') != ''){
+        if (mobileNumberMap != null && mobileNumberMap.size() > 0) {
+            if (mobileNumberMap.get('indvInformation_cPhone') != null && mobileNumberMap.get('indvInformation_cPhone') != '') {
                 String countryCode = String.valueOf(mobileNumberMap.get('indvInformation_cPhone'));
-                if(indvInformation.cPhone != null && indvInformation.cPhone.startsWith(countryCode)){
-                    indvInformation.cPhone=indvInformation.cPhone.replace(countryCode,'');
+                if (indvInformation.cPhone != null && indvInformation.cPhone.startsWith(countryCode)) {
+                    indvInformation.cPhone=indvInformation.cPhone.replace(countryCode, '');
                 }
                 countryCode = countryCode.subString(1);
-                if(indvInformation.cPhone != null && indvInformation.cPhone.startsWith(countryCode)){
-                    indvInformation.cPhone=indvInformation.cPhone.replace(countryCode,'');
+                if (indvInformation.cPhone != null && indvInformation.cPhone.startsWith(countryCode)) {
+                    indvInformation.cPhone=indvInformation.cPhone.replace(countryCode, '');
                 }
                 indvInformation.cPhone = mobileNumberMap.get('indvInformation_cPhone') +'-'+indvInformation.cPhone;
             }
-            if(mobileNumberMap.get('indvInformation_cMobile') != null && mobileNumberMap.get('indvInformation_cMobile') != ''){
+            if (mobileNumberMap.get('indvInformation_cMobile') != null && mobileNumberMap.get('indvInformation_cMobile') != '') {
                 String countryCode = String.valueOf(mobileNumberMap.get('indvInformation_cMobile'));
-                if(indvInformation.cMobile != null && indvInformation.cMobile.startsWith(countryCode)){
-                    indvInformation.cMobile=indvInformation.cMobile.replace(countryCode,'');
+                if (indvInformation.cMobile != null && indvInformation.cMobile.startsWith(countryCode)) {
+                    indvInformation.cMobile=indvInformation.cMobile.replace(countryCode, '');
                 }
                 countryCode = countryCode.subString(1);
-                if(indvInformation.cMobile != null && indvInformation.cMobile.startsWith(countryCode)){
-                    indvInformation.cMobile=indvInformation.cMobile.replace(countryCode,'');
+                if (indvInformation.cMobile != null && indvInformation.cMobile.startsWith(countryCode)) {
+                    indvInformation.cMobile=indvInformation.cMobile.replace(countryCode, '');
                 }
                 indvInformation.cMobile = mobileNumberMap.get('indvInformation_cMobile') +'-'+indvInformation.cMobile;
             }
         }
 
-
-        if(indvInformation.pepAssociation == 'Closely Related to PEP'  || indvInformation.pepAssociation == 'Closely Associated to PEP' ){
-            if(indvInformation.pepRelated.size() > 0 && indvInformation.pepRelated.contains('others: (Please specify details in below text box)')){
+        if (indvInformation.pepAssociation == 'Closely Related to PEP'  || indvInformation.pepAssociation == 'Closely Associated to PEP' ) {
+            if (indvInformation.pepRelated.size() > 0 && indvInformation.pepRelated.contains('others: (Please specify details in below text box)')) {
                 indvInformation.pepCloselyRelatedOthers = indvInformation.pepAssociation == 'Closely Related to PEP' ? indvInformation.pepCloselyRelatedOthers : null;
-                indvInformation.pepCloselyAssociatedOthers = indvInformation.pepAssociation == 'Closely Associated to PEP' ? indvInformation.pepCloselyAssociatedOthers : null; 
+                indvInformation.pepCloselyAssociatedOthers = indvInformation.pepAssociation == 'Closely Associated to PEP' ? indvInformation.pepCloselyAssociatedOthers : null;
             }
             else{
                 indvInformation.pepCloselyRelatedOthers = null;
@@ -523,7 +527,7 @@ public class UBOSubmissionCtl_2 {
             indvInformation.pepCountry =  indvInformation.pepAssociation == 'Not Applicable' ? null : indvInformation.pepCountry ;
         }
         //isExceptionApplied = false;
-        
+
         Operation o = new Operation();
         Operation inAct = new Operation();
         o.opType = 'New Individual';
@@ -532,7 +536,6 @@ public class UBOSubmissionCtl_2 {
         inAct.lic = licenseNumber;
         indvInformation.nation = country;
 
-            
         indvInformation.cCountry = homeCountry;
         indvInformation.uCity = city;
         indvInformation.gender = gender;
@@ -540,12 +543,11 @@ public class UBOSubmissionCtl_2 {
 
         indvInformation.actingAsNomineeShareholder=actingAsNomineeShareholder;
         indvInformation.actingAsNomineeDirector=actingAsNomineeDirector;
-        if(!string.isblank(requestFormId))
-        {
+        if (!string.isblank(requestFormId)) {
             indvInformation.reqFormId=requestFormId;
-            inAct.individual = (IndvInfo)System.JSON.deserialize(inactUboJson,IndvInfo.class);
+            inAct.individual = (IndvInfo)System.JSON.deserialize(inactUboJson, IndvInfo.class);
         }
-        if(indvInformation.status == 'Approved'){
+        if (indvInformation.status == 'Approved') {
             indvInformation.changedStatus='Edited';
         }
         if ((indvInformation.isGov != null && indvInformation.isGov) || (indvInformation.isUAE != null && indvInformation.isUAE) || (indvInformation.isSE != null && indvInformation.isSE)) {
@@ -579,8 +581,8 @@ public class UBOSubmissionCtl_2 {
         d.data = o;
         Map < string, Operation > mapUBO = new Map < string, Operation > ();
         Map < string, Operation > inActmapUBO = new Map < string, Operation > ();
-        if(string.isblank(requestFormId))mapUBO.put('data', o);
-        if(!string.isblank(requestFormId))inActmapUBO.put('data',inAct);
+        if (string.isblank(requestFormId))mapUBO.put('data', o);
+        if (!string.isblank(requestFormId))inActmapUBO.put('data', inAct);
         HttpRequest req = new HttpRequest();
         req.setEndpoint('callout:DCCA_Auth/apexrest/UBOSubmission');
         req.setMethod('POST');
@@ -589,12 +591,12 @@ public class UBOSubmissionCtl_2 {
         System.debug('saveInfo mapUBO:::'+json.serialize(mapUBO));
         System.debug('saveInfo inActmapUBO:::'+json.serialize(inActmapUBO));
 
-        if(string.isblank(requestFormId))req.setBody(json.serialize(mapUBO));
-        if(!string.isblank(requestFormId))req.setBody(json.serialize(inActmapUBO));
+        if (string.isblank(requestFormId))req.setBody(json.serialize(mapUBO));
+        if (!string.isblank(requestFormId))req.setBody(json.serialize(inActmapUBO));
         Http http = new Http();
         HTTPResponse res = http.send(req);
         System.debug('--Response Body--'+res.getBody());
-        requestBody = mapUBO!=null?json.serialize(mapUBO):json.serialize(inActmapUBO);
+        requestBody = mapUBO != null?json.serialize(mapUBO):json.serialize(inActmapUBO);
         responseBody = res.getBody();
         OppData dataInfo = (OppData) JSON.deserialize(res.getBody(), OppData.class);
         if (attachment != null && attachment.Name != null) {
@@ -632,14 +634,14 @@ public class UBOSubmissionCtl_2 {
         if (!string.isBlank(dataInfo.data.individual.reqFormId)) {
             uDI.add(dataInfo.data.individual);
         }
-   
+
         system.debug('uDI:' + uDI);
         oI = false;
         getDetails();
-        
+
         system.debug('--requestBody---'+requestBody);
         system.debug('--responseBody---'+responseBody);
-        closeCreateUBORequest(rq,'Completed'); 
+        closeCreateUBORequest(rq, 'Completed');
         PageReference pageRef = new PageReference('/apex/UBOSubmission?lic=' + licenseNumber);
         if (urlVal.contains('ubo_popup')) {
             pageRef = new PageReference('/apex/ubo_popup?lic=' + licenseNumber);
@@ -671,7 +673,7 @@ public class UBOSubmissionCtl_2 {
         missedInfo = new List < MissingInfo > ();
         if (licenseNumber != null) {
             HttpRequest req = new HttpRequest();
-            req.setEndpoint('callout:DCCA_Auth/apexrest/UBOSubmission?licenseNumber=' + licenseNumber);
+        req.setEndpoint('callout:DCCA_Auth/apexrest/UBOSubmission?licenseNumber=' + licenseNumber);
             req.setMethod('GET');
             req.setTimeout(120000);
             Http http = new Http();
@@ -679,51 +681,51 @@ public class UBOSubmissionCtl_2 {
             System.debug('getDetails response:::'+res.getBody());
             strResp = res.getBody();
             strResp = strResp.replaceAll('\'', '');
-            information = (UBO)JSON.deserialize(strResp,UBO.class);
+            information = (UBO)JSON.deserialize(strResp, UBO.class);
             UBOInfo info = information.info;
 
-            if(info.typeOfShareHolder == 'Individual'){
-                NotIndvSHFlag = false;    
+            if (info.typeOfShareHolder == 'Individual') {
+                NotIndvSHFlag = false;
             }else{
-                 NotIndvSHFlag = true;  
+                 NotIndvSHFlag = true;
             }
             uboInfo = information.info;
-            if(information.info.request != null){
+            if (information.info.request != null) {
                 lockReq = information.info.request.lockReq;
             }else{
                 lockReq= false;
             }
             approvedUBOs = new List < IndvInfo > ();
-            if(information.info.approvedubos != null){
-                approvedUBOs.addAll(information.info.approvedubos);     
+            if (information.info.approvedubos != null) {
+                approvedUBOs.addAll(information.info.approvedubos);
             }
             deletedubos = new List < IndvInfo > ();
-            if(information.info.deletedubos != null){
-                deletedUBOs.addAll(information.info.deletedubos);       
+            if (information.info.deletedubos != null) {
+                deletedUBOs.addAll(information.info.deletedubos);
             }
-            for(IndvInfo ubo :information.info.approvedubos){
-                if(ubo.status=='Missing Information'){
-                    onlyApprovedUBO= false;    
-                }    
+            for (IndvInfo ubo :information.info.approvedubos) {
+                if (ubo.status=='Missing Information') {
+                    onlyApprovedUBO= false;
+                }
             }
             uDI = new List < IndvInfo > ();
             shInfoList = new List <ShareHolderInfo> ();
-            if(information.info.request != null){
+            if (information.info.request != null) {
                 uDI.addAll(information.info.request.requbos);
                 string dob;
-                for(IndvInfo ubo : information.info.request.requbos){
-                    if(ubo.status == 'Approved'){
-                        if(ubo.dob != null){
+                for (IndvInfo ubo : information.info.request.requbos) {
+                    if (ubo.status == 'Approved') {
+                        if (ubo.dob != null) {
                             Date dobdate =ubo.dob;
                             dob =dobdate.year() + '-' + dobdate.month() + '-' + dobdate.day();
                             system.debug('dob:::::'+dob);
                         }
-                        allUboSet.add(ubo.fName+'/'+ubo.lName+'/'+dob+'/'+ubo.nation);  
+                        allUboSet.add(ubo.fName+'/'+ubo.lName+'/'+dob+'/'+ubo.nation);
                     }
                 }
             }else{
-                if(information.info.approvedubos != null){
-                uDI.addAll(information.info.approvedubos);  
+                if (information.info.approvedubos != null) {
+                uDI.addAll(information.info.approvedubos);
                     }
             }
             shInfoList.addAll(information.info.shareInfo);
@@ -739,23 +741,23 @@ public class UBOSubmissionCtl_2 {
                 if (u.isSE || u.isGov) u.isexception2 = true;
             }
             System.debug('shInfoList  :'+shInfoList);
-        } 
+        }
     }
-    public  void  sendOtp() { 
+    public  void  sendOtp() {
         otpSentMobileOREmail = 'Mobile Number';
-        otpReqId=SMSService.sendOTP(mobNum,'');
-        rq= closeCreateUBORequest(rq,'Open');
+        otpReqId=SMSService.sendOTP(mobNum, '');
+        rq= closeCreateUBORequest(rq, 'Open');
     }
 
-    public  void  sendEmailOTP() {  
+    public  void  sendEmailOTP() {
         otpSentMobileOREmail ='Email Address';
-        rq = gU.sendEmailOTP('UBO',conEmail,rq);
+        rq = gU.sendEmailOTP('UBO', conEmail, rq);
     }
-    public  String validateOtp() {  
+    public  String validateOtp() {
 
         try {
             otpResult='';
-            otpResult = gU.validateOtp('UBO',rq,indvInformation,otpVal,isMobileOTP,otpReqId);
+            otpResult = gU.validateOtp('UBO', rq, indvInformation, otpVal, isMobileOTP, otpReqId);
         } catch (Exception e) {
             gU.AddErrorMsg('OTP validation failed, regenerate the OTP and verify.');
             return null;
@@ -763,24 +765,29 @@ public class UBOSubmissionCtl_2 {
         return null;
     }
 
-   
-    public g_req__c closeCreateUBORequest(g_req__c request,String status){ 
+    public g_req__c closeCreateUBORequest(g_req__c request, String status) {
         system.debug('--requestBody---'+requestBody);
         system.debug('--responseBody---'+responseBody);
-        if(request != null && request.Id != null){
+        if (request != null && request.Id != null) {
             request.STA__c = status;request.xadtx3__c=requestBody;request.xadtx4__c=responseBody;
-            update request;
+            if (Schema.sObjectType.g_req__c.isUpdateable()) {
+                update request;
+            }
         }
         else{
             g_Srvc__c serviceRecord = [select id from g_Srvc__c where uid__c ='ubo'];
             system.debug('userRecord :'+userRecord);
             system.debug('accountRecord :'+accountRecord);
-            
-            userRecord = userRecord != null ? userRecord : [select Id,contact.account.Ise__c, contact.account.lc__c, contact.account.Prk__c,Country from User where id =: UserInfo.getUserId() limit 1];
+
+            userRecord = userRecord != null ? userRecord : [select Id, contact.account.Ise__c,
+                contact.account.lc__c, contact.account.Prk__c, Country from User where id =: UserInfo.getUserId() limit 1];
             accountRecord = accountRecord != null ? accountRecord : userRecord.contact.account;
 
-            request = new g_Req__c(Acc__c = accountRecord.Id, srvc__c = serviceRecord.Id, Con__c = userRecord.ContactId, STA__c = status, xcnc__c = userRecord.Country,xadtx3__c=requestBody,xadtx4__c=responseBody);
-            insert request;
+            request = new g_Req__c(Acc__c = accountRecord.Id, srvc__c = serviceRecord.Id, Con__c = userRecord.ContactId,
+                STA__c = status, xcnc__c = userRecord.Country, xadtx3__c=requestBody, xadtx4__c=responseBody);
+            if (Schema.sObjectType.g_req__c.isCreateable()) {
+                insert request;
+            }
         }
         return request;
     }
@@ -797,7 +804,7 @@ public class UBOSubmissionCtl_2 {
             set;
             get;
         }
-        public string contentDeletionId; 
+        public string contentDeletionId;
     }
     public class FileOperation {
         public blob body;
@@ -820,16 +827,16 @@ public class UBOSubmissionCtl_2 {
         public List < IndvInfo > indList {set;get;}
         public List<IndvInfo> approvedubos;
         public List<IndvInfo> deletedubos{set;get;}
-        public string pName {set;get;}    
+        public string pName {set;get;}
         public string pRegNo {set;get;}
         public string pNation {set;get;}
-        public List < FileLocation > cId {set;get;}  
+        public List < FileLocation > cId {set;get;}
         public ServiceRequest request{set;get;}
-        
+
     }
     public class ServiceRequest{
         public string reqId{set;get;}
-        public string reqNo{set;get;}   
+        public string reqNo{set;get;}
         public string callReview{set;get;}
         public boolean lockReq{set;get;}
         public string reqStatus{set;get;}
@@ -848,9 +855,9 @@ public class UBOSubmissionCtl_2 {
         }
         public boolean isAuto {set;get;}
         public boolean isMore {set;get;}
-        public boolean isDirector {set;get;}        
-        public boolean isBody {set;get;}            
-        public boolean isexception2{set;get;}            
+        public boolean isDirector {set;get;}
+        public boolean isBody {set;get;}
+        public boolean isexception2{set;get;}
         public boolean isManagment {set;get;}
         public boolean isCorporate{set;get;}
         public boolean isExceptionApplied{set;get;}
@@ -896,7 +903,7 @@ public class UBOSubmissionCtl_2 {
             set;
             get;
         }
-        public DateTime mobilePhoneVerificationDatetime { 
+        public DateTime mobilePhoneVerificationDatetime {
             set;
             get;
         }
@@ -904,15 +911,15 @@ public class UBOSubmissionCtl_2 {
             set;
             get;
         }
-        public String email {  
+        public String email {
             set;
             get;
         }
-        public Boolean isEmailVerified { 
+        public Boolean isEmailVerified {
             set;
             get;
         }
-        public DateTime emailVerificationDatetime { 
+        public DateTime emailVerificationDatetime {
             set;
             get;
         }
@@ -984,8 +991,8 @@ public class UBOSubmissionCtl_2 {
             set;
             get;
         }
-         
-        public string pepAssociation { set; get; } 
+
+        public string pepAssociation { set; get; }
         public List<String> pepRelated { set; get; }
         public String pepCloselyRelatedOthers { set; get; }
         public String pepCloselyAssociatedOthers { set; get; }
@@ -1064,20 +1071,20 @@ public class UBOSubmissionCtl_2 {
             get;
         }
 
-        public Boolean isMobilePhoneVerified { 
+        public Boolean isMobilePhoneVerified {
             set;
             get;
         }
 
-        public Boolean isEmailVerified { 
+        public Boolean isEmailVerified {
             set;
             get;
         }
     }
 
     public class sourceofFundWealth {
-        public string incomeSource { set;get;} 
-        public string detail { set;get;} 
-        public string incomeCountry { set;get;} 
+        public string incomeSource { set;get;}
+        public string detail { set;get;}
+        public string incomeCountry { set;get;}
     }
 }

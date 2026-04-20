@@ -15,8 +15,8 @@ public class TravelDetailsWrapper {
     public ErrorMsg[] errorMsg;
     public class PermitResidenceStatus {
         public String Id; /*/7757f3d3-9fae-4cb9-a85b-70ded1d91a38*/
-        public String nameEN;	/*50*/
-        public String nameAR;	/*50*/
+        public String nameEN;    /*50*/
+        public String nameAR;    /*50*/
     }
     public class ErrorMsg {
         public string messageEn;

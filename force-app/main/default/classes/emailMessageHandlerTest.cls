@@ -1,7 +1,7 @@
 @istest
 private class emailMessageHandlerTest {
     static TestMethod void doTest() {
-        
+
         Case cs = new Case();
         cs.Subject = 'test';
         cs.Status = 'Open';
@@ -16,7 +16,7 @@ private class emailMessageHandlerTest {
         insert cs;
         cs.ownerid=casehandler.getQueueDevName('AXS_Events');
         update  cs;
-        
+
         EmailMessage em = new EmailMessage();
         em.parentid= cs.id;
         em.Incoming=true;
@@ -25,10 +25,10 @@ private class emailMessageHandlerTest {
         em.FromAddress = 'test@test.com';
         em.Subject = 'Test Subject';
         insert em;
-        
+
         Test.startTest();
         emailMessageHandler.updateCase(new list<emailMessage>{em});
         emailMessageHandler.appendCaseNumber(new list<emailMessage>{em});
-        Test.stopTest(); 
+        Test.stopTest();
     }
 }

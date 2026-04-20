@@ -7,6 +7,15 @@
 
 public with sharing class MetadataLoaderFactory {
 
-    public static MetadataLoader getLoader(MetadataOpType mt) { MetadataLoader loader = null;  if(mt == MetadataOpType.APEXWRAPPER) { loader = new MetadataWrapperApiLoader(); } if(mt == MetadataOpType.METADATAAPEX) { loader = new MetadataApexApiLoader(); } return loader; }
+    public static MetadataLoader getLoader(MetadataOpType mt) {
+        MetadataLoader loader = null;
+        if (mt == MetadataOpType.APEXWRAPPER) {
+            loader = new MetadataWrapperApiLoader();
+        }
+        if (mt == MetadataOpType.METADATAAPEX) {
+            loader = new MetadataApexApiLoader();
+        }
+        return loader;
+    }
 
 }

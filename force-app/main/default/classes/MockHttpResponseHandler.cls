@@ -10,53 +10,51 @@
 global class MockHttpResponseHandler implements HttpCalloutMock {
 
     //Each endpoint gets a ResponseEndpointHandler that stores a list of responses for each method
-    private Map<String,ResponseEndpointHolder> responseMap = new Map<String,ResponseEndpointHolder>();
+    private Map<String, ResponseEndpointHolder> responseMap = new Map<String, ResponseEndpointHolder>();
 
     //This causes the ? query params to be ignored when routing responses
     public Boolean ignoreQuery {get; set;}
 
-    public MockHttpResponseHandler(){
+    public MockHttpResponseHandler() {
         ignoreQuery = true;
     }
 
-    public void addResponse(String endpoint, IMockResponse response){
-        if(ignoreQuery){
+    public void addResponse(String endpoint, IMockResponse response) {
+        if (ignoreQuery) {
             endpoint = getBaseUrl(endpoint);
         }
 
         ResponseEndpointHolder holder;
-        if(responseMap.containsKey(endpoint)){
+        if (responseMap.containsKey(endpoint)) {
             holder = responseMap.get(endpoint);
         }else{
             holder = new ResponseEndpointHolder();
             responseMap.put(endpoint, holder);
         }
-        
-         system.debug('endpoint=1==='+endpoint); 
+
+         system.debug('endpoint=1==='+endpoint);
         system.debug('responseMap===='+responseMap);
         holder.addMockResponse(response);
     }
 
     global HTTPResponse respond(HTTPRequest req) {
         String endpoint = req.getEndpoint();
-        if(ignoreQuery){
+        if (ignoreQuery) {
             endpoint = getBaseUrl(endpoint);
         }
-         system.debug('endpoint=2==='+endpoint); 
-        system.debug('responseMap=2==='+responseMap); 
-        if(!responseMap.containsKey(endpoint)){
+         system.debug('endpoint=2==='+endpoint);
+        system.debug('responseMap=2==='+responseMap);
+        if (!responseMap.containsKey(endpoint)) {
             throw new MockHttpHandlerException('No response for endpoint:' + endpoint);
         }
         ResponseEndpointHolder responseHolder = responseMap.get(endpoint);
         return responseHolder.getMockResponse(req);
     }
 
-    private String getBaseUrl(String endpoint){
+    private String getBaseUrl(String endpoint) {
         Url baseUrl = new URL(endpoint);
         return baseUrl.getHost() + baseUrl.getPath();
     }
-
-
 
 //=== INNER CLASSES ===
 
@@ -70,11 +68,11 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
     //Base class that covers most simple use cases
     public virtual class SimpleMockResponse implements IMockResponse{
         private String method;
-        public String getMethod(){
+        public String getMethod() {
             return method;
         }
 
-        public void setMethod(String value){
+        public void setMethod(String value) {
             this.method = value;
         }
 
@@ -86,7 +84,7 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
 
         public String body {get; set;}
 
-        public SimpleMockResponse(String method, String body){
+        public SimpleMockResponse(String method, String body) {
             this.method = method;
             this.body = body;
 
@@ -101,11 +99,11 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
             // Create a fake response
             HttpResponse res = new HttpResponse();
             res.setHeader('Content-Type', contentType);
-            if(this.body != null){
+            if (this.body != null) {
                 res.setBody(body);
             }
             res.setStatusCode(statusCode);
-            for(String key : headers.keySet()){
+            for (String key : headers.keySet()) {
                 res.setHeader(key, headers.get(key));
             }
 
@@ -113,17 +111,16 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
         }
     }
 
-
     //Endpoint Handler is used to store a list of reponses for each HTTP method on an endpoint
     private class ResponseEndpointHolder{
         protected Map<String, List<IMockResponse>> endpointMethodMap = new Map<String, List<IMockResponse>>();
 
-        public HTTPResponse getMockResponse(HTTPRequest req){
+        public HTTPResponse getMockResponse(HTTPRequest req) {
             String method = req.getMethod();
             List<IMockResponse> responses = endpointMethodMap.get(method);
-            if(responses == null || responses.size() == 0){
+            if (responses == null || responses.size() == 0) {
                 throw new MockHttpHandlerException('No response for method:' + method);
-            }else if(responses.size() == 1){
+            }else if (responses.size() == 1) {
                 return responses[0].getResponse(req);
             }else{
                 return responses.remove(0).getResponse(req);
@@ -131,13 +128,13 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
             //return null;
         }
 
-        public void addMockResponse(IMockResponse response){
+        public void addMockResponse(IMockResponse response) {
             String method = response.getMethod();
-            if(method == null){
+            if (method == null) {
                 throw new MockHttpHandlerException('Method cannot be null!');
             }
 
-            if(endpointMethodMap.containsKey(method)){
+            if (endpointMethodMap.containsKey(method)) {
                 endpointMethodMap.get(method).add(response);
             }else{
                 endpointMethodMap.put(method, new List<IMockResponse>{ response });
@@ -146,7 +143,6 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
     }
 
     public class MockHttpHandlerException extends Exception {}
-
 
 //=== TESTS ===
     @isTest static void testHttpMockHandler() {
@@ -172,7 +168,6 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
         //test for multiple endpoints
         mock.addResponse(url2, m1);
 
-
         Test.startTest();
         Test.setMock(HttpCalloutMock.class, mock);
 
@@ -191,7 +186,7 @@ global class MockHttpResponseHandler implements HttpCalloutMock {
 
     }
 
-    private static String sendRequest(String method, String endpoint){
+    private static String sendRequest(String method, String endpoint) {
         HttpRequest req = new HttpRequest();
         req.setEndpoint(endpoint);
         req.setMethod(method);

@@ -1,6 +1,6 @@
-@isTest 
+@isTest
 public class BatchUpdateNxtStatusTest {
 @isTest static void testUpdateNxtStatus() {
-        Database.executeBatch(new BatchUpdateNxtStatus(),1);
+        Database.executeBatch(new BatchUpdateNxtStatus(), 1);
     }
 }

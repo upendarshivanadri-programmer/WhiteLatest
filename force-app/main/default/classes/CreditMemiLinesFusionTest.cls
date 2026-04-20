@@ -1,6 +1,6 @@
 @isTest
 private class CreditMemiLinesFusionTest {
-  static testmethod void meth1(){
+  static testmethod void meth1() {
       CreditMemiLinesFusion.Input i = new CreditMemiLinesFusion.Input();
       i.AccountingDate = null;
       i.BillToCustomerNumber = null;
@@ -35,6 +35,6 @@ private class CreditMemiLinesFusionTest {
       rc.TaxAmount = null;
       rc.TaxRegimeCode = null;
       rc.TaxRateCode = null;
-      
+
   }
 }

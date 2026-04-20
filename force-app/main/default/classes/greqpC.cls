@@ -12,18 +12,19 @@ public decimal totalSalary{get;set;}
     public greqpC(ApexPages.StandardController controller) {
         reqRec =(g_Req__c)controller.getRecord();
         getReqItem();
-       
+
     }
-    
+
      public void getReqItem() {
      epCorrFlag = false;
-     reqItem = [select Id, xcslt__c,xcfn__c,xcmn__c,xcln__c,xcbd__c,xcbp__c,xcnc__c,xcp__c,xcjb__r.Name,xcf__c,xcid__c,xced__c  from g_reqitem__c where RQ__c =: reqRec.id AND (itmCd__c ='eca' OR itmCd__c ='eci' ) limit 1];
-     reqItem2 = [select Id, xrp__c, xrpid__c,xrped__c from g_reqitem__c where RQ__c =: reqRec.id AND (itmCd__c ='id') ];
+     reqItem = [select Id, xcslt__c, xcfn__c, xcmn__c, xcln__c, xcbd__c, xcbp__c, xcnc__c,
+         xcp__c, xcjb__r.Name, xcf__c, xcid__c, xced__c  from g_reqitem__c where RQ__c =: reqRec.id AND (itmCd__c ='eca' OR itmCd__c ='eci' ) limit 1];
+     reqItem2 = [select Id, xrp__c, xrpid__c, xrped__c from g_reqitem__c where RQ__c =: reqRec.id AND (itmCd__c ='id') ];
     system.debug('JJ'+reqRec);
     system.debug('JJ'+reqItem);
-     if(!reqItem.isEmpty()) {
+     if (!reqItem.isEmpty()) {
      epCorrFlag= true;
-   // for(g_reqitem__c rqItm :reqItem ){
+   // for (g_reqitem__c rqItm :reqItem ) {
     reqItmwrap = new reqItemWrapper();
     reqItmwrap.sal = reqItem[0].xcslt__c;
     reqItmwrap.fstName = reqItem[0].xcfn__c;
@@ -40,17 +41,16 @@ public decimal totalSalary{get;set;}
     //reqItemWrapperList.add(reqItmwrap);
    // }
     }
-    
-    if(!reqItem2.isEmpty()) {
+
+    if (!reqItem2.isEmpty()) {
     reqItmwrap2 = new reqItemWrapper();
     reqItmwrap2.rpNo = reqItem2[0].xrp__c;
     reqItmwrap2.rpIss = reqItem2[0].xrpid__c;
     reqItmwrap2.rpExp = reqItem2[0].xrped__c;
     }
-    
+
      }
-     
-    
+
    public class reqItemWrapper {
    //public boolean isSelected {get;set;}
    public string sal {get;set;}
@@ -68,7 +68,7 @@ public decimal totalSalary{get;set;}
    public string rpNo {get;set;}
    public date rpIss{get;set;}
    public date rpExp{get;set;}
-   
+
   }
 
 }

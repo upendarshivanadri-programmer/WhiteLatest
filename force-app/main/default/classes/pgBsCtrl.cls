@@ -4,25 +4,24 @@
 **/
 public virtual class pgBsCtrl {
 //This is an extension to the PARENT controller.
-    
-    
+
     private cmpBsCtrl compCtrl;
-    //map  to to interact with components 
+    //map  to to interact with components
     private Map<String, cmpBsCtrl> compCtrlMap;
-    
+
     public virtual cmpBsCtrl getCompCtrl() {
         return compCtrl;
     }
-    
+
     //getter for components
     public virtual Map<String, cmpBsCtrl> getCompCtrlMap() {
         return compCtrlMap;
     }
-    
+
     public virtual void setCompCtrl(cmpBsCtrl cController) {
         compCtrl = cController;
     }
-    
+
     //setter for components (child component , where we are passing key to the controller)
     public virtual void setCompCtrlMap(String key, cmpBsCtrl cController) {
         if (compCtrlMap == null) {
@@ -33,8 +32,8 @@ public virtual class pgBsCtrl {
             compCtrlMap.put(key, cController);
         }
     }
-    
+
     public pgBsCtrl getThis() {
         return this;
-    }   
+    }
 }

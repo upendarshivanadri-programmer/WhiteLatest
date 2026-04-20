@@ -9,8 +9,8 @@ public class AuditReportHelperTest {
             res.setStatusCode(200);
 
             // Mock JSON body that matches the structure of your AFSRequests and openAFSRequests classes
-            String mockJson = '{"openAFSRequests":[{"totalAmountToPay":"10020.00","invoiceItems":[{"name":"Audited Financial Statement Submission Overdue","fineOrFee":"Fine","amount":10000},{"name":"Knowledge Dirham","fineOrFee":"Fine","amount":10},{"name":"Innovation Dirham","fineOrFee":"Fine","amount":10}],"financialYearStart":"2023-09-01","financialYearEnd":"2024-08-31","financialYear":2023,"ddaId":"1a1CFV000000mB612AE","axsRefNo":null,"status":"Awaiting Submission","attachments":[{"uploadedContentId":"069FV000001JdJdYAK","isUploaded":true,"isMandatory":true,"fileName":"Engagement Letter from the Appointed Auditor","ddaId":"a3eFV0000001VWPYA2"}],"subRequests":[{"type":"AFS Penalty","status":"Approved","requestSubmissionDate":null,"isRejected":false,"isApproved":true,"inProgress":false}]}],"license":93353}';
-            
+            String mockJson = '{"openAFSRequests":[{"totalAmountToPay":"10020.00", "invoiceItems":[{"name":"Audited Financial Statement Submission Overdue", "fineOrFee":"Fine", "amount":10000}, {"name":"Knowledge Dirham", "fineOrFee":"Fine", "amount":10}, {"name":"Innovation Dirham", "fineOrFee":"Fine", "amount":10}], "financialYearStart":"2023-09-01", "financialYearEnd":"2024-08-31", "financialYear":2023, "ddaId":"1a1CFV000000mB612AE", "axsRefNo":null, "status":"Awaiting Submission", "attachments":[{"uploadedContentId":"069FV000001JdJdYAK", "isUploaded":true, "isMandatory":true, "fileName":"Engagement Letter from the Appointed Auditor", "ddaId":"a3eFV0000001VWPYA2"}], "subRequests":[{"type":"AFS Penalty", "status":"Approved", "requestSubmissionDate":null, "isRejected":false, "isApproved":true, "inProgress":false}]}], "license":93353}';
+
             res.setBody(mockJson);
             return res;
         }

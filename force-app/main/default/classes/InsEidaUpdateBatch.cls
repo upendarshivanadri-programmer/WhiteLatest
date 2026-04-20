@@ -1,7 +1,7 @@
 global class InsEidaUpdateBatch implements Database.Batchable < sObject > , Database.AllowsCallouts {
     global Database.QueryLocator start(Database.BatchableContext BC) {
         string type = 'Insurance';
-        String query = 'Select Id,err_cd__c,err_msg__c,intsts__c,mtd_nm__c,rq_itm__c,rq_itm__r.RQ__r.Con__c,is_pro__c,rq_jsn__c,res_jsn__c,uid__c,ws_typ__c from ws_call__c where ws_typ__c = :type AND mtd_nm__c = \'UpdateEIDA\' AND intsts__c=\'\' ';
+        String query = 'Select Id, err_cd__c, err_msg__c, intsts__c, mtd_nm__c, rq_itm__c, rq_itm__r.RQ__r.Con__c, is_pro__c, rq_jsn__c, res_jsn__c, uid__c, ws_typ__c from ws_call__c where ws_typ__c = :type AND mtd_nm__c = \'UpdateEIDA\' AND intsts__c=\'\' ';
         return Database.getQueryLocator(query);
     }
     global void execute(Database.BatchableContext BC, List < ws_call__c > scope) {
@@ -32,7 +32,7 @@ global class InsEidaUpdateBatch implements Database.Batchable < sObject > , Data
                 if (errMsg.size() == 0) {
                     ws.res_jsn__c = String.ValueOf(dptData);
                     ws.is_pro__c = true; ws.intsts__c = 'Success';
-                    contact c = new contact();c.id = ws.rq_itm__r.RQ__r.Con__c;c.eup__c = true;                   
+                    contact c = new contact();c.id = ws.rq_itm__r.RQ__r.Con__c;c.eup__c = true;
                     updatecnts.add(c);
                 } else {ws.intsts__c = 'Failed';}
                 updateWs.add(ws);
@@ -40,8 +40,8 @@ global class InsEidaUpdateBatch implements Database.Batchable < sObject > , Data
             }
         }
         try {
-            if (updateWs.size() > 0) {update updateWs; }
-            if (updatecnts.size() > 0) { update updatecnts; }
+            if (Schema.sObjectType.ws_call__c.isUpdateable()) { if (updateWs.size() > 0) {update updateWs; } }
+            if (Schema.sObjectType.contact.isUpdateable()) { if (updatecnts.size() > 0) { update updatecnts; } }
         } catch (Exception ex) {System.debug('#Exception : ' + ex.getMessage() + ' ' + ex.getLineNumber()); }
     }
     global void finish(Database.BatchableContext BC) {}

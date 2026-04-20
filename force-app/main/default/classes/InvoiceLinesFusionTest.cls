@@ -1,6 +1,6 @@
 @isTest
 private class InvoiceLinesFusionTest {
-  static testmethod void meth1(){
+  static testmethod void meth1() {
       Test.startTest();
        InvoiceLinesFusion.Input i= new InvoiceLinesFusion.Input();
        i.AccountingDate = '';i.BillToCustomerNumber = '';i.BillToSite = '';
@@ -27,7 +27,7 @@ private class InvoiceLinesFusionTest {
       ril.AccountingRule = null;
        ril.RuleStartDate = null;
        ril.RuleEndDate = null;
-      
+
       InvoiceLinesFusion.receivablesInvoiceLineTransactionDFF c = new InvoiceLinesFusion.receivablesInvoiceLineTransactionDFF();
       c.FLEX_Context = null;
       c.sourceTransactionNumber = null;
@@ -35,12 +35,12 @@ private class InvoiceLinesFusionTest {
       c.supplierNumber = null;
       c.originalInvoiceNumber = null;
       c.previousInvoiceNumber = null;
-      
+
       InvoiceLinesFusion.receivablesInvoiceLineTaxLines rit = new  InvoiceLinesFusion.receivablesInvoiceLineTaxLines();
       rit.TaxAmount = null;
       rit.TaxRegimeCode = null;
-rit.TaxRateCode = null;      
+rit.TaxRateCode = null;
       Test.stopTest();
-      
+
   }
 }

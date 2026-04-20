@@ -1,7 +1,6 @@
 @isTest
 private class ScheduleBatchTokentest {
-static testmethod void schedulerTest() 
-    {
+static testmethod void schedulerTest() {
         String CRON_EXP = '0 0 6 * * ?';
         Test.startTest();
         String jobId = System.schedule('ScheduleApexClassTest', CRON_EXP, new ScheduleBatchToken())  ;

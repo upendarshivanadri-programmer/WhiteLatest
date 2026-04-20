@@ -4,5 +4,5 @@
 **/
 public virtual class cmpBsCtrl {
 public String key { get; set { if (value != null) { key = value; if (pageController != null) { pageController.setCompCtrlMap(key, this); } } } }
-public pgBsCtrl pageController { get; set { if (value != null) { pageController = value; pageController.setCompCtrl(this); } } }   
+public pgBsCtrl pageController { get; set { if (value != null) { pageController = value; pageController.setCompCtrl(this); } } }
 }

@@ -2,14 +2,13 @@
 private class caseTriggerTest {
 
     @TestSetup
-    static void makeData(){
+    static void makeData() {
         User newUser = testData.createportalUser('test');
     }
     static TestMethod void doTest() {
         Test.startTest();
-        List<User> usrLst =  [select id,contactId,name from User where profile.name = 'Z' and isactive=true and contactId!=null limit 1];
-        if(usrLst != null && !usrLst.isEmpty())
-        {
+        List<User> usrLst =  [select id, contactId, name from User where profile.name = 'Z' and isactive=true and contactId != null limit 1];
+        if (usrLst != null && !usrLst.isEmpty()) {
             Case cs = new Case();
             cs.Subject = 'test';
             cs.Status = 'Open';
@@ -20,22 +19,21 @@ private class caseTriggerTest {
             cs.Sub_Category__c='Inquiry';
             cs.Resolution_Notes__c='test';
             insert cs;
-            
+
             cs.Status = 'Closed';
             cs.Reason = 'New problem';
             cs.Category__c = 'Courier';
             cs.Sub_Category__c = 'Courier delivery';
             update cs;
-            
+
         }
         Test.stopTest();
-    }   
-  
+    }
+
     static TestMethod void doTest2() {
         Test.startTest();
-        List<User> usrLst =  [select id,contactId,name from User where profile.name = 'Z' and isactive=true and contactId!=null limit 1];
-        if(usrLst != null && !usrLst.isEmpty())
-        {
+        List<User> usrLst =  [select id, contactId, name from User where profile.name = 'Z' and isactive=true and contactId != null limit 1];
+        if (usrLst != null && !usrLst.isEmpty()) {
             Case cs = new Case();
             cs.Subject = 'test';
             cs.Status = 'Open';
@@ -51,9 +49,8 @@ private class caseTriggerTest {
             cs.brand__c='DSC';
             insert cs;
         }
-        casehandler.getQueueDevName('AXS_Events');        
+        casehandler.getQueueDevName('AXS_Events');
         Test.stopTest();
-    } 
-    
-    
+    }
+
 }

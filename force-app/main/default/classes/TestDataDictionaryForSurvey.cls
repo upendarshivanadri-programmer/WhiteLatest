@@ -1,7 +1,7 @@
 @isTest
 public class TestDataDictionaryForSurvey{
 
-    public static Survey__c SurveyData(){
+    public static Survey__c SurveyData() {
         Survey__c srvy = new Survey__c();
         srvy.Name = 'AXS Center';
         srvy.Survey_Type__c = 'Customer Feedback';
@@ -11,22 +11,22 @@ public class TestDataDictionaryForSurvey{
         return srvy;
     }
 
-    public static Survey_Request__c SurveyResponseData(Survey__c srv){
+    public static Survey_Request__c SurveyResponseData(Survey__c srv) {
         Survey_Request__c sr = new Survey_Request__c ();
         sr.Anonymous_Survey_Request__c = false;
         sr.Survey__c = srv.Id;
-        return sr;        
+        return sr;
     }
-    
-    public static Questionaire__c QuestionaireData(string quesText, string quesType, Survey__c srv){
-        Questionaire__c questionaire = new Questionaire__c();        
+
+    public static Questionaire__c QuestionaireData(string quesText, string quesType, Survey__c srv) {
+        Questionaire__c questionaire = new Questionaire__c();
         questionaire.Question_Text__c = quesText;
         questionaire.Survey__c = srv.Id ;
         questionaire.Type_of_question_in_GetFeedback__c = quesType;
         return questionaire ;
     }
-    
-    public static Answer__c AnswerData(string ansr, string cat, decimal val, string uid, Id sfId, Id qId ){
+
+    public static Answer__c AnswerData(string ansr, string cat, decimal val, string uid, Id sfId, Id qId ) {
         Answer__c ans = new Answer__c();
         ans.Answer_by_customer__c = ansr;
         ans.Value__c = val;
@@ -39,5 +39,5 @@ public class TestDataDictionaryForSurvey{
         ans.Questionaire__c = qId;
         return ans;
     }
-    
+
 }

@@ -4,5 +4,5 @@ public class BatchStatushistUpdateTest {
      Test.startTest();
        BatchStatushistUpdate obj = new BatchStatushistUpdate('');
      Test.stopTest();
- }  
+ }
 }

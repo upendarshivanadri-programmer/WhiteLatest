@@ -8,17 +8,17 @@ public class InsuranceWrapper {
         public PartnerInfo PartnerInfo;
     }
     public class QuoteInfo {
-        public String RefNo, QuotationNo, VisaEmirate, SalaryBand, PolicyType, PlanType, NoOfPersonsToInsure, IncludingSponsor,MemberId, disclaimer;
+        public String RefNo, QuotationNo, VisaEmirate, SalaryBand, PolicyType, PlanType, NoOfPersonsToInsure, IncludingSponsor, MemberId, disclaimer;
     }
     public class SponsorInfo {
-        public String Name, MobileNo, TradeLicenseNo, IsADNICMember, EmailId, DOB, SponsorPFNo, VATRegNo, City, Address, POBoxNo, PhoneNo,SponsorMedPolicyNo;
+        public String Name, MobileNo, TradeLicenseNo, IsADNICMember, EmailId, DOB, SponsorPFNo, VATRegNo, City, Address, POBoxNo, PhoneNo, SponsorMedPolicyNo;
         public PersonalInfo PersonalInfo;
     }
     public class InsuredInfo {
         public String Name, DOB, Relationship, Gender, PreviouslyCovered, PregnantStatus, MaritalStatus, mobileNo, Nationality, PassportNo, UIDNo, ResidenceLocation,
             SalaryCap, EmiratesId, EmiratesIdApplicationNo, OccupationalIndustry, WorkLocation, MemberCategory, EntryPermitNo, emailId, placeOfBirth,
-            currentAddress, placeOfWork, contactDetails, permanentResidency,Commission;
-        
+            currentAddress, placeOfWork, contactDetails, permanentResidency, Commission;
+
         public PersonalInfo PersonalInfo;
     }
     public class PolicyInfo {
@@ -30,13 +30,13 @@ public class InsuranceWrapper {
     public class PersonalInfo {
         public String nationality, placeOfBirth, currentAddress, placeOfWork, passportNumber, eidNumber, contactDetails, birthCertificateNumber, permanentResidency;
     }
-    
+
     //Upload doc wrapper
     public class uploadDoc{
         public PartnerInfo PartnerInfo;
         public      List<DocumentInfo>  DocumentInfo;
     }
-    public class   DocumentInfo  { 
-        public String MemberId,DocumentCategory,DocumentContent,DocumentName;
+    public class   DocumentInfo  {
+        public String MemberId, DocumentCategory, DocumentContent, DocumentName;
     }
 }

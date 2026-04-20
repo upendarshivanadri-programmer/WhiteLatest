@@ -1,5 +1,5 @@
 public interface ITriggerHandler{
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -7,7 +7,7 @@ public interface ITriggerHandler{
 @Parameters : List<sObject> newList , Map<Id, sObject> newMap
 */
     void beforeInsert(List<sObject> newList);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -15,7 +15,7 @@ public interface ITriggerHandler{
 @Parameters : List<sObject> newList
 */
     void afterInsert(List<sObject> newList, Map<Id, sObject> newMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -23,7 +23,7 @@ public interface ITriggerHandler{
 @Parameters : List<sObject> newList, Map<Id, sObject> newMap,  List<sObject> oldList, Map<Id, sObject> oldMap
 */
     void beforeUpdate(List<sObject> newList, Map<Id, sObject> newMap,  List<sObject> oldList, Map<Id, sObject> oldMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -31,15 +31,15 @@ public interface ITriggerHandler{
 @Parameters : List<sObject> newList, Map<Id, sObject> newMap,  List<sObject> oldList, Map<Id, sObject> oldMap
 */
     void afterUpdate(List<sObject> newList, Map<Id, sObject> newMap,  List<sObject> oldList, Map<Id, sObject> oldMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
 @Description : Called by the trigger framework before delete of the records
 @Parameters : List<sObject> oldList , Map<Id, sObject> oldMap
-*/           
+*/
     void beforeDelete(List<sObject> oldList , Map<Id, sObject> oldMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -47,7 +47,7 @@ public interface ITriggerHandler{
 @Parameters : Map<Id, sObject> oldMap
 */
     void afterDelete(List<sObject> oldList , Map<Id, sObject> oldMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
@@ -55,7 +55,7 @@ public interface ITriggerHandler{
 @Parameters : List<sObject> newList, Map<Id, sObject> newMap
 */
     void afterUnDelete(List<sObject> newList, Map<Id, sObject> newMap);
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020

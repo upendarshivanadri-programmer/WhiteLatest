@@ -29,9 +29,9 @@ public class CreateRequestAXSCCRMTest {
             Milestone_SLA__c = '10;2;6'
         );
         insert s;
-        
+
         list<gStg__c> stgs=new list<gStg__c>();
-        stgs.add(new gStg__c(Name='srvc_leaserenewal',Checkbox_Value__c=true,Text_Value__c=s.id,Number_Value__c=0,Currency_Value__c=0));
+        stgs.add(new gStg__c(Name='srvc_leaserenewal', Checkbox_Value__c=true, Text_Value__c=s.id, Number_Value__c=0, Currency_Value__c=0));
         insert stgs;
     }
 
@@ -150,13 +150,13 @@ public class CreateRequestAXSCCRMTest {
         Test.startTest();
         CreateRequestAXSCCRM.createRequest();
         Test.stopTest();
-        
+
         if (RestContext.response.responseBody != null) {
             String responseBody = RestContext.response.responseBody.toString();
             CreateRequestAXSCCRM.RequestResponse resp =
                 (CreateRequestAXSCCRM.RequestResponse)
                 JSON.deserialize(responseBody, CreateRequestAXSCCRM.RequestResponse.class);
-            
+
             System.assertEquals('EXC_02', resp.respCode);
         }
     }

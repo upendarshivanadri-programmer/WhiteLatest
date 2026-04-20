@@ -3,12 +3,12 @@ public with sharing class GetDiscountDetails {
  public boolean selected{set;get;}
  public Date sdate{get; set;}
  public Date edate{get; set;}
- public GetDiscountDetails(ApexPages.StandardController controller){
+ public GetDiscountDetails(ApexPages.StandardController controller) {
      this.discount = (g_Disc__c)controller.getRecord();
  }
 
- public PageReference proceedtodiscount(){
-      system.debug('selected'+selected); 
+ public PageReference proceedtodiscount() {
+      system.debug('selected'+selected);
      g_Disc__c disc= new g_Disc__c();
      disc.Acc__c=discount.Acc__c;
      disc.sd__c=discount.sd__c;
@@ -17,14 +17,16 @@ public with sharing class GetDiscountDetails {
       disc.Priority__c=discount.Priority__c;
       disc.Category__c=discount.Category__c;
      try{
-insert disc; 
-          
+if (Schema.sObjectType.g_Disc__c.isCreateable()) {
+    insert disc;
+}
+
  PageReference ref = new PageReference('/apex/Submit_Process');
  ref.setRedirect(true);
       return ref;
 
 }
-catch(Exception ex){
+catch (Exception ex) {
 ApexPages.addMessages(ex);
 }
 return null;

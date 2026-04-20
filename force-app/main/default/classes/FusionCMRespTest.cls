@@ -1,6 +1,6 @@
 @isTest
 private class FusionCMRespTest {
-  static testmethod void meth1(){
+  static testmethod void meth1() {
       Test.startTest();
         FusionCMResp.ReceivablesCreditMemoLineTransactionDFF rct = new FusionCMResp.ReceivablesCreditMemoLineTransactionDFF();
          rct.FLEX_Context_DisplayValue = '';
@@ -113,8 +113,7 @@ private class FusionCMRespTest {
        rcm.MemoLine = null;
        rcm.LastUpdateDate = null; rcm.LineCreditReason = null;
        rcm.receivablesCreditMemoLineTaxLines = null;
-       
-      
+
       Test.stopTest();
-  } 
+  }
 }

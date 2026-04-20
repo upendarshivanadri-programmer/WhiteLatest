@@ -1,7 +1,6 @@
 public class UserInfoCtl {
-    
-    public string userInfoJson { get; private set; }
 
+    public string userInfoJson { get; private set; }
 
 public class UserWrp {
     public string fullName;
@@ -23,9 +22,9 @@ public UserInfoCtl() {
 
 private UserWrp getUserInfo() {
     User runningUser = [
-        SELECT      Name, Id, SmallPhotoUrl, Email, Profile.UserType,account.name,accountid,account.Prk__c,account.lcsta__c,
-        account.park__c,account.licexdt__c
-        
+        SELECT      Name, Id, SmallPhotoUrl, Email, Profile.UserType, account.name, accountid, account.Prk__c, account.lcsta__c,
+        account.park__c, account.licexdt__c
+
         FROM        User
         WHERE       Id = : UserInfo.getUserId()
     ];
@@ -41,15 +40,14 @@ private UserWrp getUserInfo() {
         usr.accName = runningUser.account.name;
         usr.accId = runningUser.accountid;
         usr.park=runningUser.account.Prk__c;
-        
+
         usr.sta=runningUser.account.lcsta__c;
         usr.prk=runningUser.account.park__c;
         usr.expDt=runningUser.account.licexdt__c;
-        
+
     }
 
     return usr;
 }
-    
 
 }

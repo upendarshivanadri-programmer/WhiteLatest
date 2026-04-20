@@ -1,6 +1,6 @@
 @isTest
 private class CMDMFuAppTest {
-  static testmethod void meth1(){
+  static testmethod void meth1() {
       Test.startTest();
        CMDMFuApp c = new CMDMFuApp();
        c.BusinessUnitName = null;

@@ -1,5 +1,5 @@
 public class grqDccaSanc {
-    
+
     public class SanctionData
     {
         public string licNo;
@@ -11,19 +11,18 @@ public class grqDccaSanc {
         public string Status;
         public string axsRefNo;
     }
-    
-    
-    public static void khdaSanction(map<String,g_Req__c> dccaReq,String sta){
+
+    public static void khdaSanction(map<String, g_Req__c> dccaReq, String sta) {
         List<ws_call__c> wsList = new List<ws_call__c>();
         List<g_reqitem__c> rqList = new List<g_reqitem__c>();
-        map<Id,Id> rqItmMap = new map<Id,Id>();
-        
-       rqList =  [select Id,itm__c,itm__r.cd__c,RQ__c,RQ__r.id from g_reqitem__c where itm__r.cd__c='dr' and RQ__c in: dccaReq.values() ];
-        for(g_reqitem__c rqItm : rqList){
-            rqItmMap.put(rqItm.RQ__r.id,rqItm.Id);
+        map<Id, Id> rqItmMap = new map<Id, Id>();
+
+       rqList =  [select Id, itm__c, itm__r.cd__c, RQ__c, RQ__r.id from g_reqitem__c where itm__r.cd__c='dr' and RQ__c in: dccaReq.values() ];
+        for (g_reqitem__c rqItm : rqList) {
+            rqItmMap.put(rqItm.RQ__r.id, rqItm.Id);
         }
-        
-        for(string req: dccaReq.keyset()){
+
+        for (string req: dccaReq.keyset()) {
             g_Req__c rq = dccaReq.get(req);
             SanctionData scData = new SanctionData();
             List<Sanction> scList = new  List<Sanction>();
@@ -35,9 +34,9 @@ public class grqDccaSanc {
             scData.licNo = req;
             scData.san = scList;
             String jsonBody = JSON.serialize(scData);
-           
+
             ws_call__c ws = new ws_call__c();
-             if(rqItmMap.containsKey(rq.id)){
+             if (rqItmMap.containsKey(rq.id)) {
               ws.rq_itm__c =  rqItmMap.get(rq.id) ;
             }
             ws.rq_jsn__c = jsonBody;
@@ -47,13 +46,12 @@ public class grqDccaSanc {
             ws.intsts__c = 'Ready for Integration';
             ws.uid__c = rq.id + '' + system.now() +'dccaSanc'+sta ;
             wsList.add(ws);
-            
-            if(wsList!=null && wsList.size()>0 && !Test.isRunningTest()){
+
+            if (wsList != null && wsList.size()>0 && !Test.isRunningTest()) {
                 Insert wsList;
             }
         }
-        
-        
-    }    
-    
+
+    }
+
 }

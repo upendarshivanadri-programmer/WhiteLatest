@@ -1,10 +1,10 @@
 /*U_S DFZC made the changes in the class*/
 @isTest/*(SeeAllData=true)*/
 private  class DDAMembersWrappertest {
- @testSetup static void setup(){
+ @testSetup static void setup() {
         testData.init();
  }
-     @isTest static void testgetDDAServices() { 
+     @isTest static void testgetDDAServices() {
         Test.startTest();
          Test.setMock(WebServiceMock.class, new MockgetDDAServices());
          DDAMembersWrapper obj=new DDAMembersWrapper();
@@ -44,9 +44,9 @@ private  class DDAMembersWrappertest {
          DDAMembersWrapper.EmiratesId_Z eida=new DDAMembersWrapper.EmiratesId_Z();
          eida.placeOfIssuance=null;
          eida.issueDate=null;
-         eida.expiryDate=null; 
+         eida.expiryDate=null;
          eida.docNo=null;
-         eida.countryOfIssuance=null;  
+         eida.countryOfIssuance=null;
          DDAMembersWrapper.Members membinfo=new DDAMembersWrapper.Members();
          membinfo.type=null;
          membinfo.salutation=null;
@@ -80,15 +80,16 @@ private  class DDAMembersWrappertest {
          membinfo.actionType=null;
              Test.stopTest();
      }
-    
+
      public class MockgetDDAServices implements WebServiceMock {
-        public void doInvoke(Object stub,Object request,Map<String, Object> response,String endpoint,String soapAction,String requestName,String responseNS,String responseName,String responseType) {
+        public void doInvoke(Object stub, Object request, Map<String, Object> response, String endpoint,
+            String soapAction, String requestName, String responseNS, String responseName, String responseType) {
          List<Account> accLst = [select id from Account where Name='Acc' LIMIT 1];
          String jsonStr = '{ "licenseNos": [ "102202" ] }';
          String responseBody = DDAServices.getDDAServices(Label.LA_DDA_End_Point, 'licenseAmendment/getLicenseInfo', 'POST', jsonStr);
          DDAMembersWrapper ref = (DDAMembersWrapper) System.JSON.deserialize(responseBody, DDAMembersWrapper.class);
-            response.put('response_x', responseBody); 
+            response.put('response_x', responseBody);
         }
     }
-    
+
 }

@@ -5,7 +5,7 @@ public class MicrobatchSelfRegController {
     public String communityNickname {get; set { communityNickname = value == null ? value : value.trim(); } }
 
     public MicrobatchSelfRegController() {
-        String expid = ApexPages.currentPage().getParameters().get('expid');
+        String expid = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('expid'));
         if (expId != null) {
             Site.setExperienceId(expId);
         }
@@ -36,10 +36,10 @@ public class MicrobatchSelfRegController {
         c.lastName = lastName;
 
         try {
-            UUID =  Network.createExternalUserAsync(u, c,acc);
-        } catch(Site.ExternalUserCreateException ex) {
+            UUID =  Network.createExternalUserAsync(u, c, acc);
+        } catch (Site.ExternalUserCreateException ex) {
             List<String> errors = ex.getDisplayMessages();
-            for (String error : errors)  {
+            for (String error : errors) {
                 ApexPages.addMessage(new ApexPages.Message(ApexPages.Severity.ERROR, error));
             }
 

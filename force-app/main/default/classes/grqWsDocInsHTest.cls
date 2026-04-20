@@ -1,10 +1,10 @@
 @isTest
 private class grqWsDocInsHTest {
-    
-    static testMethod void testgrqWsDocInsH(){
+
+    static testMethod void testgrqWsDocInsH() {
         Test.startTest();
-        	//grqWsDocInsH.uploadLetterDoc();
-        	
+            //grqWsDocInsH.uploadLetterDoc();
+
         Test.stopTest();
     }
 

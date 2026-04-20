@@ -1,8 +1,8 @@
 public class grqWsDccaGetServiceBatch {
-    
+
 public static Map<String, String> actMap {get;set;}
 public static Map<String, String> priceMap {get;set;}
- 
+
 public class argLocation {
 public Boolean isRegoff {get;set;}
 public string agreeNo {get;set;}
@@ -24,37 +24,33 @@ public class argLoc {
 public List<argLocation> argLocation;
 }
 
-    
-    
     public class Attachments {
         public String parentId;
         public String attachmentBody;
         public String Name;
         public String messagecode;
         public String message;
-        
+
     }
-    
-    
+
 public class  Titles{
 public String name{set;get;}
 public String lang{set;get;}
 public String genere{set;get;}
 public String freq{set;get;}
 }
-    
+
 public class  Channels{
 public String name{set;get;}
 public String lang{set;get;}
 public String genere{set;get;}
 public String freq{set;get;}
 }
-    
+
     public class AttachList {
         public list<Attachments> AttachmentList {get;set;}
     }
-    
-    
+
     public class  Locations{
         public Boolean isRegoff {get;set;}
         public string AgreementNo {get;set;}
@@ -82,14 +78,14 @@ public String freq{set;get;}
         public string licenseType {get;set;}
         Public string IsSubLease {get;set;}
         public string error {get;set;}
-        
+
         Public String IsDownsize {get;set;}
         Public String RenewalOpp {get;set;}
-       
+
         public string Recordtype{get;set;}
         public string masterLocationLicense{get;set;}
         public List<products> prodList;
-        
+
     }
     /**  public class products{
 public string LineItemName {get;set;}
@@ -104,7 +100,7 @@ public string UnitNumber {get;set;}
          public String floor;
          public boolean regOff;
     }
-    
+
     public class Activities{
         public string LicenseNo {get;set;}
         public string ActivityId {get;set;}
@@ -116,10 +112,10 @@ public string UnitNumber {get;set;}
         public List<Channels> chanList {get;set;}
         public date StartDate {get;set;}
         public string error {get;set;}
-        
+
     }
     public class  ActivityLocations{
-        
+
         public List<Locations> locationList;
         public string LicnseNo {get;set;}
         public string MethodName {get;set;}
@@ -127,10 +123,7 @@ public string UnitNumber {get;set;}
         public string error {get;set;}
         public string errorCode {get;set;}
     }
-    
-    
-    
-    
+
     //Request creation
     public class DocumentD
     {
@@ -167,11 +160,11 @@ public string UnitNumber {get;set;}
         public string sme{get;set;}
         public boolean buRecomendation{get;set;}
         public string shareHldType{get;set;}
-       	public List<sanctions> sancs;
+           public List<sanctions> sancs;
         public string actspeNotes;
         public boolean isRenewalAllowed;
         public string status;
-		public string legaleng;
+        public string legaleng;
         public string legalarabic;
         public string lincenseeeng ;
         public string lincenseearabic;
@@ -179,16 +172,15 @@ public string UnitNumber {get;set;}
         public string frameworkarabic;
         public string businessPArk;
     }
-    
+
     public Class sanctions
     {
     public string sanctionDept{get;set;}
     public string sancdescriprtion{get;set;}
     }
-    
-    
+
     public ResponseData ResponseData{get;set;}
-    
+
     public class ResponseData {
         public String PartyId {get;set;}
         public Boolean Success{get;set;}
@@ -197,7 +189,7 @@ public string UnitNumber {get;set;}
         public String ResponseCode{get;set;}
         public List<Records> Records{get;set;}
     }
-    
+
     public class Records {
         public String StageName{get;set;}
         public String AgNo{get;set;}
@@ -214,14 +206,10 @@ public string UnitNumber {get;set;}
         public List<Products> Products{get;set;}
         public List<Units> Units{get;set;}
         public String fullUnitAdd{get;set;}
-        
+
          Public String IsDownsize {get;set;}
         Public String RenewalOpp {get;set;}
     }
-    
-    
-    
-    
 
     public class Units{
         //
@@ -247,7 +235,5 @@ public string UnitNumber {get;set;}
         public string ContractStartDate {get;set;}
         public string ContractEnddate {get;set;}
     }
-    
-    
-    
+
 }

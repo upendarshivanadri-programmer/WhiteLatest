@@ -1,12 +1,10 @@
 @isTest
 public class AXSDHATest {
    @IsTest
-    private static  void coverTypesAXS()
-    {
-        
-      
+    private static  void coverTypesAXS() {
+
          List<gStg__c> lstGStg = new List<gStg__c>();
-         lstGStg.add(new gStg__c(name='DHA_ENDPOINT',Text_Value__c = 'https://gsb.qa.dubai.gov.ae'));
+         lstGStg.add(new gStg__c(name='DHA_ENDPOINT', Text_Value__c = 'https://gsb.qa.dubai.gov.ae'));
        insert lstGStg;
         Test.startTest();
         Test.setMock(WebServiceMock.class, new DHAMedicalAppliactionMockImpl());
@@ -14,20 +12,19 @@ public class AXSDHATest {
         a.username=a.username;
         a.password=a.password;
         a.Nonce=a.Nonce;
-        a.Created=a.Created;    
+        a.Created=a.Created;
         a.username_type_info=a.username_type_info;
         a.password_type_info=a.password_type_info;
         a.Nonce_type_info=a.Nonce_type_info;
         a.apex_schema_type_info=a.apex_schema_type_info;
         a.field_order_type_info=a.field_order_type_info;
-        
+
         AXSDHA.Security b=new AXSDHA.Security();
         b.usernameToken_type_info=b.usernameToken_type_info;
         b.Timestamp_type_info=b.Timestamp_type_info;
         b.apex_schema_type_info=b.apex_schema_type_info;
         b.field_order_type_info=b.field_order_type_info;
-        
-        
+
         AXSDHA.Timestamp t=new AXSDHA.Timestamp();
         t.Created=t.Created;
         t.Expires=t.Expires;
@@ -35,7 +32,7 @@ public class AXSDHATest {
         t.Expires_type_info=t.Expires_type_info;
         t.apex_schema_type_info=t.apex_schema_type_info;
         t.field_order_type_info=t.field_order_type_info;
-        
+
         AXSDHA.faultInfo f=new AXSDHA.faultInfo();
         f.faultcode=f.faultcode;
         f.faultstring=f.faultstring;
@@ -43,20 +40,19 @@ public class AXSDHATest {
         f.faultstring_type_info=f.faultstring_type_info;
         f.apex_schema_type_info=f.apex_schema_type_info;
         f.field_order_type_info=f.field_order_type_info;
-        
+
         AXSDHA.createApplicationResponse_element x=new AXSDHA.createApplicationResponse_element();
         x.applicationName=x.applicationName;
         x.applicationName_type_info=x.applicationName_type_info;
         x.apex_schema_type_info=x.apex_schema_type_info;
         x.field_order_type_info=x.field_order_type_info;
-        
+
         AXSDHA.getApplicationStatusResponse_element r=new AXSDHA.getApplicationStatusResponse_element();
         r.applicationStatus=r.applicationStatus;
         r.applicationStatus_type_info=r.applicationStatus_type_info;
         r.apex_schema_type_info=r.apex_schema_type_info;
         r.field_order_type_info=r.field_order_type_info;
-       
-        
+
         AXSDHA.UpgradePackageResponse_element ri=new AXSDHA.UpgradePackageResponse_element();
         ri.ResponseCode=ri.ResponseCode;
         ri.ResponseDescription=ri.ResponseDescription;
@@ -66,21 +62,19 @@ public class AXSDHATest {
         ri.ApplicationNumber_type_info=ri.ApplicationNumber_type_info;
         ri.apex_schema_type_info=ri.apex_schema_type_info;
         ri.field_order_type_info=ri.field_order_type_info;
-       
-        
+
         AXSDHA.upgradePackageFault_element ii=new AXSDHA.upgradePackageFault_element();
         ii.payload=ii.payload;
         ii.payload_type_info=ii.payload_type_info;
         ii.apex_schema_type_info=ii.apex_schema_type_info;
         ii.field_order_type_info=ii.field_order_type_info;
-        
+
         AXSDHA.getApplicationStatusFault_element iii=new AXSDHA.getApplicationStatusFault_element();
         iii.payload=iii.payload;
         iii.payload_type_info=iii.payload_type_info;
         iii.apex_schema_type_info=iii.apex_schema_type_info;
         iii.field_order_type_info=iii.field_order_type_info;
 
-    
         AXSDHA.createApplicationRequest_element rri=new AXSDHA.createApplicationRequest_element();
         rri.ResidencyNo=rri.ResidencyNo;
         rri.Name=rri.Name;
@@ -146,7 +140,7 @@ public class AXSDHATest {
         rri.FreeZoneOrganization_type_info=rri.FreeZoneOrganization_type_info;
         rri.apex_schema_type_info=rri.apex_schema_type_info;
         rri.field_order_type_info=rri.field_order_type_info;
-        
+
         AXSDHA.getApplicationStatusRequest_element rri1=new AXSDHA.getApplicationStatusRequest_element();
         rri1.ApplicationNumber=rri1.ApplicationNumber;
         rri1.Email=rri1.Email;
@@ -156,13 +150,13 @@ public class AXSDHATest {
         rri1.FreeZoneOrganization_type_info=rri1.FreeZoneOrganization_type_info;
         rri1.apex_schema_type_info=rri1.apex_schema_type_info;
         rri1.field_order_type_info=rri1.field_order_type_info;
-        
+
         AXSDHA.createApplicationFault_element rri2=new AXSDHA.createApplicationFault_element();
         rri2.payload=rri2.payload;
         rri2.payload_type_info=rri2.payload_type_info;
         rri2.apex_schema_type_info=rri2.apex_schema_type_info;
         rri2.field_order_type_info=rri2.field_order_type_info;
-        
+
         AXSDHA.UpgradePackageRequest_element rri3=new AXSDHA.UpgradePackageRequest_element();
         rri3.ApplicationName=rri3.ApplicationName;
         rri3.UrgencyCategory=rri3.UrgencyCategory;
@@ -174,7 +168,7 @@ public class AXSDHATest {
         rri3.field_order_type_info=rri3.field_order_type_info;
         AXSDHA.getApplicationStatusResponse_element  ele1 = new AXSDHA.getApplicationStatusResponse_element();
          AXSDHA.getApplicationStatusResponse_element  ele2 = new AXSDHA.getApplicationStatusResponse_element();
-        
+
         AXSDHA.DHASalemFreeZoneToConsoleHttpsSoap11Endpoint rri4=new AXSDHA.DHASalemFreeZoneToConsoleHttpsSoap11Endpoint();
         rri4.Header=rri4.Header;
         rri4.inputHttpHeaders_x=rri4.inputHttpHeaders_x;
@@ -188,12 +182,15 @@ public class AXSDHATest {
          rri4.endpoint_x=rri4.endpoint_x;
          rri4.endpoint_x=rri4.endpoint_x;
          rri4.endpoint_x=rri4.endpoint_x;
-         rri4.upgradePackage('12345','Urgent (24 hrs)','kv');
-        rri4.createApplication('','', '', '', '',  '',  '','', '', '','',  '', '',  '', '', '', '48873737', '','ARABIC add', 'dhatest0@gmail.com','', '', '',  'Company (3)', 'Renew Visa','1', '', 'KnowledgeVillageMedicalFitnessCenter', 'All Categories Excluding HDS', '', 'kv');
-        rri4.getApplicationStatus('12345','test@test.com','kv');
+         rri4.upgradePackage('12345', 'Urgent (24 hrs)', 'kv');
+        rri4.createApplication('', '', '', '', '',  '',  '', '', '', '', '',  '', '',  '',
+            '', '', '48873737', '', 'ARABIC add', 'dhatest0@gmail.com', '', '', '',  'Company (3)',
+            'Renew Visa', '1', '', 'KnowledgeVillageMedicalFitnessCenter', 'All Categories Excluding HDS',
+            '', 'kv');
+        rri4.getApplicationStatus('12345', 'test@test.com', 'kv');
         Test.stopTest();
     }
-    
+
    public class DHAMedicalAppliactionMockImpl implements WebServiceMock {
    public void doInvoke(
            Object stub,
@@ -205,27 +202,27 @@ public class AXSDHATest {
            String responseNS,
            String responseName,
            String responseType) {
-          if(requestName == 'UpgradePackageRequest'){
+          if (requestName == 'UpgradePackageRequest') {
               AXSDHA.UpgradePackageRequest_element req = (AXSDHA.UpgradePackageRequest_element) request;
               string appNo = (string) req.ApplicationName;
-              
+
              AXSDHA.UpgradePackageResponse_element response_x = new AXSDHA.UpgradePackageResponse_element();
-              if(appNo == '12345')
+              if (appNo == '12345')
               response_x.ResponseCode = '00';
               else
-                 response_x.ResponseCode = '01';  
-              response.put('response_x', response_x); 
+                 response_x.ResponseCode = '01';
+              response.put('response_x', response_x);
          }
-       else if(requestName == 'getApplicationStatusRequest'){
+       else if (requestName == 'getApplicationStatusRequest') {
           AXSDHA.getApplicationStatusResponse_element response_x = new AXSDHA.getApplicationStatusResponse_element();
-           response_x.applicationStatus = 'Success'; 
-           response.put('response_x', response_x); 
-        }      
+           response_x.applicationStatus = 'Success';
+           response.put('response_x', response_x);
+        }
         else{
              AXSDHA.createApplicationResponse_element  res = new AXSDHA.createApplicationResponse_element();
-             res.applicationName = '12345';      
-             response.put('response_x', res); 
+             res.applicationName = '12345';
+             response.put('response_x', res);
         }
    }
-} 
+}
 }

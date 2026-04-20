@@ -1,11 +1,11 @@
 @isTest
 private class grqwsGDRFATest {
-	static testMethod void doTest() {
-        Test.startTest();  
-        	grqwsGDRFA obj = new grqwsGDRFA();
-        	obj.access_token ='test';
-        	obj.IsSuccess='test';
-        	obj.TargetFileNo='test';
+    static testMethod void doTest() {
+        Test.startTest();
+            grqwsGDRFA obj = new grqwsGDRFA();
+            obj.access_token ='test';
+            obj.IsSuccess='test';
+            obj.TargetFileNo='test';
             obj.applicationNumber='test';
             obj.statusId='test';
             obj.StatesCode='test';
@@ -15,7 +15,7 @@ private class grqwsGDRFATest {
                 doc.IsMandatory= true;
                 doc.documentNameEn='test';
                 doc.documentNameAr='test';
-         	obj.batchId='test';
+             obj.batchId='test';
             grqwsGDRFA.Fees fee = new grqwsGDRFA.Fees();
                 fee.feeTypeId='test';
                 fee.amount=34;

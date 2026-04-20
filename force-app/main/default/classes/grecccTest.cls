@@ -2,38 +2,36 @@
 public class grecccTest {
 
     @IsTest
-    private static  void checkTrnTest()
-    {
-        list<gStg__c> stgs=new list<gStg__c>();
-        stgs.add(new gStg__c(Name='NI-APIKEY',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-        stgs.add(new gStg__c(Name='NIENDPOINT',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-        stgs.add(new gStg__c(Name='NIPAYMENTURL',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-          insert stgs;
+    private static void checkTrnTest() {
+        list < gStg__c > stgs = new list < gStg__c > ();
+        stgs.add(new gStg__c(Name = 'NI-APIKEY', Checkbox_Value__c = true, Text_Value__c = 'test', Number_Value__c = 0, Currency_Value__c = 0));
+        stgs.add(new gStg__c(Name = 'NIENDPOINT', Checkbox_Value__c = true, Text_Value__c = 'test', Number_Value__c = 0, Currency_Value__c = 0));
+        stgs.add(new gStg__c(Name = 'NIPAYMENTURL', Checkbox_Value__c = true, Text_Value__c = 'test', Number_Value__c = 0, Currency_Value__c = 0));
+        insert stgs;
         Test.startTest();
         Test.setMock(HttpCalloutMock.class, new MockApplicationProcess());
-          greccc cls = new greccc(); 
-         List<greccc.PaymentRes> stas=new List<greccc.PaymentRes>();
-        Set<String> tids = new Set<String>(); 
-        Map<String, greccc.PaymentRes> repMap = new Map<String, greccc.PaymentRes>();
-         list<g_Tran__c>  trans;
-            greccc.PaymentRes tt=cls.getPaymentResponse('a0F28000000UcZWEA0');
+        greccc cls = new greccc();
+        List < greccc.PaymentRes > stas = new List < greccc.PaymentRes > ();
+        Set < String > tids = new Set < String > ();
+        Map < String, greccc.PaymentRes > repMap = new Map < String, greccc.PaymentRes > ();
+        list < g_Tran__c > trans;
+        greccc.PaymentRes tt = cls.getPaymentResponse('a0F28000000UcZWEA0');
         Test.stopTest();
-     
-      
-        
-  }
-    
-    
-       @IsTest
-    private static  void parseDateDEGTest()
-    {
-        
-       greccc cls = new greccc(); 
-	 cls.parseDateDEG('10/05/2016 03:47:23');
-        
-  }
-    
-     public class MockApplicationProcess implements HttpCalloutMock {
+
+
+
+    }
+
+
+    @IsTest
+    private static void parseDateDEGTest() {
+
+        greccc cls = new greccc();
+        cls.parseDateDEG('10/05/2016 03:47:23');
+
+    }
+
+    public class MockApplicationProcess implements HttpCalloutMock {
         public HTTPResponse respond(HTTPRequest req) {
             HttpResponse res = new HttpResponse();
             res.setHeader('Content-Type', 'application/json');
@@ -42,5 +40,5 @@ public class grecccTest {
             return res;
         }
     }
-    
+
 }

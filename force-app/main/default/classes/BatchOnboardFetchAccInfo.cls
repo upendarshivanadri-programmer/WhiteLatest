@@ -79,16 +79,16 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
 
             //List < g_Req__c > rqLst = [select id, xvtyp__c, xcmbs__c, os__c, xcddocs__c, DDA_INV__c, name, xadtx3__c, xdccaRq__c, xadtx2__c, xdei__c, xadh__c, acc__c, acc__r.id, acc__r.lcedt__c, skpu__c from g_Req__c where(id =: rec.requestid or name =: rec.requestid) limit 1];
 
-			 List < g_Req__c > rqLst = [select id, xvtyp__c, parcat__c, xcmbs__c, os__c, xcddocs__c, DDA_INV__c, name, xadtx3__c, xdccaRq__c, xadtx2__c, xdei__c, xadh__c, acc__c, acc__r.id, acc__r.lcedt__c, skpu__c from g_Req__c where(Acc__r.ccrm_sfid__c =: ws.pmid__c) and (Service_Code__c='216' OR Service_Code__c='322') and sta__c not in('Cancelled','Rejected') order by createdDate Desc limit 1];
-			 
+             List < g_Req__c > rqLst = [select id, xvtyp__c, parcat__c, xcmbs__c, os__c, xcddocs__c, DDA_INV__c, name, xadtx3__c, xdccaRq__c, xadtx2__c, xdei__c, xadh__c, acc__c, acc__r.id, acc__r.lcedt__c, skpu__c from g_Req__c where(Acc__r.ccrm_sfid__c =: ws.pmid__c) and (Service_Code__c='216' OR Service_Code__c='322') and sta__c not in('Cancelled','Rejected') order by createdDate Desc limit 1];
+
             //save response without paymentschedules as schedules will be saved in adhoc2
             rec.paymentSchedules = null;
             ws.res_jsn__c = JSON.serialize(rec);
             if (rqLst != null && !rqLst.isEmpty()) {
                 rqLst[0].xadtx3__c = ws.res_jsn__c;
-				
-				/*MS 1.1 Land Assignment Start */
-				Set < String > setOs = new Set < String > {
+
+                /*MS 1.1 Land Assignment Start */
+                Set < String > setOs = new Set < String > {
                     'Lead generated',
                     'Lead qualified',
                     'members',
@@ -102,8 +102,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                 };
                 rec.skipLeaseValidations = (rqLst[0].parcat__c == 'Land Assignment' && !setOs.contains(rqLst[0].os__c)) ? 'true' : rec.skipLeaseValidations;
                 system.debug('rec.skipLeaseValidations====' + rec.skipLeaseValidations);
-				/*MS 1.1 Land Assignment End */
-				
+                /*MS 1.1 Land Assignment End */
+
                 if (rec.skipLeaseValidations != null && rec.skipLeaseValidations != 'null') {
                     rqLst[0].skpu__c = rec.skipLeaseValidations == 'true' ? true : false;
                     if (rqLst[0].skpu__c)
@@ -151,8 +151,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
 
 
                 ////////////////////////////////////////
-                // update payment schedules in adhoc2 starts 
-                // 
+                // update payment schedules in adhoc2 starts
+                //
                 List < grqWsOnboard.SegmentInfo > lstSegments2 = new List < grqWsOnboard.SegmentInfo > ();
                 System.debug('rec.actvities>> : ' + rec.actvities);
                 if (rec.actvities != null && rec.actvities.size() > 0) {
@@ -168,8 +168,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
 
                     System.debug('mapActsbySeg>> : ' + mapActsbySeg);
                     //not required price will be fecthed from DDA
-                    /*if(mapActsbySeg.size()>0){
-                        for(String seg : mapActsbySeg.keySet()){
+                    /*if (mapActsbySeg.size()>0){
+                        for (String seg : mapActsbySeg.keySet()){
                             grqWsOnboard.SegmentInfo sInfo= new grqWsOnboard.SegmentInfo();
                             sInfo.name = seg;
                             sInfo.price = '15000.00';
@@ -185,8 +185,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                 system.debug(rec.skipLeaseValidations);
                 system.debug('#################################');
 
-				if (Test.isRunningTest()) rec.skipLeaseValidations = 'true';
-				
+                if (Test.isRunningTest()) rec.skipLeaseValidations = 'true';
+
                 if (rec.skipLeaseValidations != null && rec.skipLeaseValidations == 'true') {
                     rec.paymentSchedules = DmmypaySch.paymentSchedules;
                 }
@@ -312,7 +312,7 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                                     act.description = Name;
                                     act.term = '1';
                                     act.actId = 'dda';
-                                    // lstActs.add(act);                            
+                                    // lstActs.add(act);
                                     mapLstActs.put(Name, act);
                                 }
                             }
@@ -494,10 +494,12 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                         }
                     }
                     if (wscallLst != null && !wscallLst.isEmpty()) {
-                        insert wscallLst;
+                        SObjectAccessDecision secDec = Security.stripInaccessible(AccessType.CREATABLE, wscallLst);
+                        insert secDec.getRecords();
                     }
                 }
-                update rqLst; /*if(rec.documents != null && rec.documents.size()>0){ for(grqWsOnboard.document d : rec.documents) { docNames.add(d.name); } }*/
+                SObjectAccessDecision secDec2 = Security.stripInaccessible(AccessType.UPDATABLE, rqLst);
+                update secDec2.getRecords();
                 if (docNames.size() > 0) {
                     List < g_reqitemDoc__c > itemDocs = [select id, name, Req__c, reqAts__c from g_reqitemDoc__c where reqItm__r.RQ__c =: rqLst[0].id and lbl__c in: docNames and lbl__c != 'Declaration of Appointment as General Manager'];
                     if (itemDocs.size() > 0) {
@@ -505,7 +507,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                             iDoc.Req__c = true;
                             iDoc.reqAts__c = true;
                         }
-                        update itemDocs;
+                        SObjectAccessDecision secDec3 = Security.stripInaccessible(AccessType.UPDATABLE, itemDocs);
+                        update secDec3.getRecords();
                     }
                 }
                 if (!ppFlg) {
@@ -612,7 +615,7 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
             String reqBody = '';
             grqWsOnboard.StatusRequest req = new grqWsOnboard.StatusRequest();
             req.requestId = wsCall.rq_itm__r.RQ__c;
-            req.recordId = wsCall.rq_itm__r.ccrmid__c; /*if(string.isNotBlank( wsCall.rq_itm__r.RQ__r.xadtx2__c))  req.description =  wsCall.rq_itm__r.RQ__r.xadtx2__c;  else req.description =  wsCall.rq_itm__r.RQ__r.xcn__c; if(wsCall.rq_itm__r.RQ__r.srvc__r.uid__c == '219')     req.objectType =  'Case'; else if(wsCall.rq_itm__r.RQ__r.srvc__r.uid__c == '216' && wsCall.rq_itm__r.itm__r.cd__c == 'nl' )     req.objectType =  'Opportunity'; else req.objectType =  'Quote';*/
+            req.recordId = wsCall.rq_itm__r.ccrmid__c; /*if (string.isNotBlank( wsCall.rq_itm__r.RQ__r.xadtx2__c))  req.description =  wsCall.rq_itm__r.RQ__r.xadtx2__c;  else req.description =  wsCall.rq_itm__r.RQ__r.xcn__c; if (wsCall.rq_itm__r.RQ__r.srvc__r.uid__c == '219')     req.objectType =  'Case'; else if (wsCall.rq_itm__r.RQ__r.srvc__r.uid__c == '216' && wsCall.rq_itm__r.itm__r.cd__c == 'nl' )     req.objectType =  'Opportunity'; else req.objectType =  'Quote';*/
             List < Courier_Status__c > stsList = [select id, Courier_Status__c from Courier_Status__c where srvitm__c =: wsCall.rq_itm__r.itm__c and curSTA__c =: wsCall.rq_itm__r.sta__c];
             if (stsList != null && !stsList.isEmpty()) {
                 req.status = stsList[0].Courier_Status__c;
@@ -734,7 +737,7 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
             //request.setEndpoint('callout:CCRM/apexrest/accinfo');
             request.setEndpoint('callout:' + label.CRM_Instance + '/apexrest/accinfo');
             request.setHeader('accId', accCRMID);
-			if (test.isrunningTest()) {
+            if (test.isrunningTest()) {
                 request.setHeader('accId', '231314');
             }
             request.setTimeout(90000);
@@ -844,7 +847,8 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
                             for (g_reqitem__c itm: reqItms) {
                                 itm.scN__c = ddaLnItmsPrice.get(itm.name);
                             }
-                            update reqItms;
+                            SObjectAccessDecision secDec4 = Security.stripInaccessible(AccessType.UPDATABLE, reqItms);
+                            update secDec4.getRecords();
                         }
 
                         wsCall.err_msg__c = ddaLnItmsPrice.toString();
@@ -884,107 +888,108 @@ global class BatchOnboardFetchAccInfo implements Database.Batchable < sObject > 
 
 
     /*** public void getDDAReqDetails(ws_call__c wsCall){
-         
+
          String resp = grqWsDccaGetService.getNewReqDetails(wsCall.rq_itm__r.xdcca_refId__c ); //REQ-00234411 // get the DDA req ID from ws.rq_jsn__c, currently we dont have this req#
          //or use wsCall.
-         
-         if(String.isNotBlank(resp) && !resp.startsWith('ERROR')){
-             
+
+         if (String.isNotBlank(resp) && !resp.startsWith('ERROR')){
+
              g_Req__c req = [SELECT id, name,xadtx2__c,xadh__c from g_Req__c where id=:wsCall.pmid__c];
-             if(String.isBlank(req.xadh__c)){req.xadh__c='';}else{req.xadh__c+=';';}
-             
-             grqWsDccaGetService dccaResp= (grqWsDccaGetService) System.JSON.deserialize(resp, grqWsDccaGetService.class);   
+             if (String.isBlank(req.xadh__c)){req.xadh__c='';}else{req.xadh__c+=';';}
+
+             grqWsDccaGetService dccaResp= (grqWsDccaGetService) System.JSON.deserialize(resp, grqWsDccaGetService.class);
              System.debug('lines:' + dccaResp);
-             
-             if(dccaResp==null || dccaResp.Data ==null){
+
+             if (dccaResp==null || dccaResp.Data ==null){
                  wsCall.intsts__c = 'Failed'; wsCall.err_msg__c = 'No data from DDA';
                  update wsCall; return;
              }
-             
+
              //update the json and update the price in items
-             if(dccaResp!=null && dccaResp.Data !=null && dccaResp.Data.size()>0){
-                 if(dccaResp.Data[0].lines!=null && dccaResp.Data[0].lines.size()>0){
-                     
+             if (dccaResp!=null && dccaResp.Data !=null && dccaResp.Data.size()>0){
+                 if (dccaResp.Data[0].lines!=null && dccaResp.Data[0].lines.size()>0){
+
                      Map<String, Integer> ddaLnItmsPrice = new Map<String, Integer>();
-                     
-                     for(grqWsDccaGetService.LineItems ddaLnItm: dccaResp.Data[0].lines){
+
+                     for (grqWsDccaGetService.LineItems ddaLnItm: dccaResp.Data[0].lines){
                          String ddaItemStr = (String.isNotBlank(ddaLnItm.segment) && ddaLnItm.segment!='null') ? ddaLnItm.segment : ddaLnItm.lineName;
-                         if(!ddaLnItmsPrice.containsKey(ddaItemStr)){
+                         if (!ddaLnItmsPrice.containsKey(ddaItemStr)){
                              ddaLnItmsPrice.put(ddaItemStr,0);
                          }
                          ddaLnItmsPrice.put(ddaItemStr, ddaLnItmsPrice.get(ddaItemStr)+ddaLnItm.amount);
                      }
-                     System.debug('ddaLnItmsPrice : ' + ddaLnItmsPrice); 
-                     
+                     System.debug('ddaLnItmsPrice : ' + ddaLnItmsPrice);
+
                      // update the adhoc2 JSON in request
                      List<grqWsOnboard.SegmentInfo> lstSegments2 = new List<grqWsOnboard.SegmentInfo>();
                      Map<String,String> itmCdsByName = new Map<String,String> {'Registration Fees'=>'rgf','Knowledge Dirham'=>'kf','Innovation Dirham'=>'inf'};
-                         for(String itemName : ddaLnItmsPrice.keySet()){
-                             
-                             if(itmCdsByName.get(itemName)!=null && !req.xadh__c.contains(itmCdsByName.get(itemName))) {
+                         for (String itemName : ddaLnItmsPrice.keySet()){
+
+                             if (itmCdsByName.get(itemName)!=null && !req.xadh__c.contains(itmCdsByName.get(itemName))) {
                                  grqWsOnboard.SegmentInfo sInfo= new grqWsOnboard.SegmentInfo();
                                  List<grqWsOnboard.ActivityInfo> lstActInfo = new List<grqWsOnboard.ActivityInfo>();
-                                 
+
                                  sInfo.segId = itemName+'#'+itmCdsByName.get(itemName);
-                                 if(!req.xadh__c.contains(itmCdsByName.get(itemName)+';')) { req.xadh__c += itmCdsByName.get(itemName)+';';}
-                                 sInfo.name = itemName; 
-                                 
+                                 if (!req.xadh__c.contains(itmCdsByName.get(itemName)+';')) { req.xadh__c += itmCdsByName.get(itemName)+';';}
+                                 sInfo.name = itemName;
+
                                  // +20 for reg fees and -10 for innovation and knowledge from DDA resp
                                  Integer axsAmount = itmCdsByName.get(itemName)=='rgf' ? ddaLnItmsPrice.get(itemName) +20 : ddaLnItmsPrice.get(itemName)-10;
-                                 
+
                                  sInfo.price = ''+axsAmount;
-                                 
+
                                  grqWsOnboard.ActivityInfo act = new grqWsOnboard.ActivityInfo(itemName,'DDAItem');
-                                 List<String> lstActDocs = new List<String>(); 
-                                 act.docs = lstActDocs; 
+                                 List<String> lstActDocs = new List<String>();
+                                 act.docs = lstActDocs;
                                  act.price = ''+axsAmount;//''+ddaLnItmsPrice.get(itemName);
                                  act.actId =  sInfo.name;
                                  lstActInfo.add(act);
-                                 
+
                                  sInfo.SegActivities = lstActInfo ;
                                  lstSegments2.add(sInfo);
                              }
                          }
-                     
-                     
-                     
+
+
+
                      //update the related item's price, mapped by name of the reqItem
-                     List<g_reqitem__c> reqItms = [SELECT id, name, scN__c, itm__r.cd__c from g_reqitem__c where name in : ddaLnItmsPrice.keySet() and rq__c=:wsCall.pmid__c]; 
-                     if(reqItms!=null && reqItms.size()>0){
-                         for(g_reqitem__c itm : reqItms){itm.scN__c = ddaLnItmsPrice.get(itm.name);}
-                         update reqItms;
+                     List<g_reqitem__c> reqItms = [SELECT id, name, scN__c, itm__r.cd__c from g_reqitem__c where name in : ddaLnItmsPrice.keySet() and rq__c=:wsCall.pmid__c];
+                     if (reqItms!=null && reqItms.size()>0){
+                         for (g_reqitem__c itm : reqItms){itm.scN__c = ddaLnItmsPrice.get(itm.name);}
+                         SObjectAccessDecision secDec5 = Security.stripInaccessible(AccessType.UPDATABLE, reqItms);
+                         update secDec5.getRecords();
                      }
-                     
-                     
+
+
                      // update the price in the request JSON
-                     List<grqWsOnboard.SegmentInfo> lstSegments = (List<grqWsOnboard.SegmentInfo>) json.deserialize(req.xadtx2__c, List<grqWsOnboard.SegmentInfo>.class); 
+                     List<grqWsOnboard.SegmentInfo> lstSegments = (List<grqWsOnboard.SegmentInfo>) json.deserialize(req.xadtx2__c, List<grqWsOnboard.SegmentInfo>.class);
                      System.debug('old SegActivities: ' + lstSegments);
-                     
-                     if(lstSegments!=null && lstSegments.size()>0){
-                         for(grqWsOnboard.SegmentInfo seg : lstSegments){
-                             if(ddaLnItmsPrice.containsKey(seg.Name)){
+
+                     if (lstSegments!=null && lstSegments.size()>0){
+                         for (grqWsOnboard.SegmentInfo seg : lstSegments){
+                             if (ddaLnItmsPrice.containsKey(seg.Name)){
                                  seg.price = ''+ddaLnItmsPrice.get(seg.Name);
                              }
                          }
                      }
-                     
-                     for(grqWsOnboard.SegmentInfo seg : lstSegments2) {
+
+                     for (grqWsOnboard.SegmentInfo seg : lstSegments2) {
                          lstSegments.add(seg);
-                     }                   
-                     
+                     }
+
                      req.xadtx2__c = JSON.serialize(lstSegments);
                      System.debug('new lstSegments : ' +  req.xadtx2__c);
                      update req;
-                     
-                     wsCall.intsts__c = 'Success'; 
+
+                     wsCall.intsts__c = 'Success';
                  }
              }
-             
+
          }else{
              wsCall.err_msg__c = resp;
              wsCall.intsts__c = 'Failed';
          }
-         
+
          update wsCall;
      }
      ***/

@@ -4,27 +4,27 @@
 @Description : Trigger Dispatcher.
 */
 public class TriggerDispatcher {
-     
+
     /*
 @Author : Morna Rajdeep
 @CreatedDate : 13th May 2020
 @Description : It will invoke the appropriate methods on the handler depending on the trigger context.
 @Parameters : ITriggerHandler handler
 */
-    public static void run(ITriggerHandler handler,string triggerName){
-         
+    public static void run(ITriggerHandler handler, string triggerName) {
+
         //Check if the trigger is disabled
-        if (handler.IsDisabled()){
+        if (handler.IsDisabled()) {
             return;
         }
-         
+
         //Get the trigger active information from custom settings by trigger name
         Boolean isActive = TriggerSetting__c.getValues(triggerName).isActive__c;
-        
-        if(isActive){
+
+        if (isActive) {
             //Check trigger context from trigger operation type
             switch on Trigger.operationType {
-                 
+
                 when BEFORE_INSERT {
                     //Invoke before insert trigger handler
                     handler.beforeInsert(trigger.new);

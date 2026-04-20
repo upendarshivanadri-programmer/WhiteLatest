@@ -1,55 +1,51 @@
 @RestResource(urlMapping='/CreateRequestsAXSCCRM/*')
 global with sharing class CreateRequestAXSCCRM {
-    
-    @HttpPost 
+
+    @HttpPost
     global static void createRequest() {
-        
-        
+
         System.debug('reqBody : ' + RestContext.request.requestBody.toString());
-        RestContext.response.addHeader('Content-Type', 'application/json'); 
+        RestContext.response.addHeader('Content-Type', 'application/json');
         RequestResponse  resp = new RequestResponse();
         try{
-            
+
             CreateRequestWrapper requestJSON = (CreateRequestWrapper)JSON.deserialize(RestContext.request.requestBody.toString(), CreateRequestWrapper.class);
             System.debug('requestJSON : ' + requestJSON);
-            
-            if(String.isBlank(requestJSON.methodName)){
+
+            if (String.isBlank(requestJSON.methodName)) {
                 resp.respCode = 'VE_01';
                 resp.respMsg = '#ValidationError, methodName cannot be blank.';
                 RestContext.response.responseBody = Blob.valueOf(JSON.serialize(resp));
                 return;
             }
-            
-            if(requestJSON.methodName.equalsIgnoreCase('createLeaseRenewalRequest')){ 
+
+            if (requestJSON.methodName.equalsIgnoreCase('createLeaseRenewalRequest')) {
                 resp = createLeaseRenewalRequest(requestJSON.reqJson);
                 System.debug('resp :'+resp);
                 RestContext.response.responseBody = Blob.valueOf(JSON.serialize(resp));
                 return;
             }
-            
+
         }
-        catch(JSONException je) {
-            resp.respCode='EXC_02'; 
-            resp.respMsg='Invalid JSON String.'; 
+        catch (JSONException je) {
+            resp.respCode='EXC_02';
+            resp.respMsg='Invalid JSON String.';
             system.debug(je.getMessage()+ ' ' +je.getStackTraceString());
         }
-        catch(Exception e){
+        catch (Exception e) {
             resp.respCode='EXC_01'; resp.respMsg='#Error : ' + e.getMessage();
             system.debug('#EXCEPTION: '+e.getMessage() + ' #StackTrace: ' +e.getStackTraceString());
         }
     }
-    
-    
-    
-    public static RequestResponse createLeaseRenewalRequest(String reqJson){
-        
-        
+
+    public static RequestResponse createLeaseRenewalRequest(String reqJson) {
+
         RequestResponse  resp = new RequestResponse();
         Account acc = new Account();
         // Parse JSON safely
         Map<String, Object> jsonMap = (Map<String, Object>) JSON.deserializeUntyped(reqJson);
         if (jsonMap == null || jsonMap.isEmpty()) return resp;
-        
+
         // Extract data from JSON
         String renewalOppId   = (String) jsonMap.get('OppdId');
         String email           = (String) jsonMap.get('email');
@@ -60,16 +56,16 @@ global with sharing class CreateRequestAXSCCRM {
         String tcode   = (String) jsonMap.get('tcode');
         String leaseEndDate =  (String) jsonMap.get('leaseStartDate');
         String agNumber =  (String) jsonMap.get('agNumber');
-        
-        if(axsAccId != null){
-            acc = [select id,Manager_Mobile__c,Manager_Email__c,lPrk__c from account where id=:axsAccId];
+
+        if (axsAccId != null) {
+            acc = [select id, Manager_Mobile__c, Manager_Email__c, lPrk__c from account where id=:axsAccId];
         }
-        
-        if(String.isBlank(renewalOppId) || String.isBlank(email) || String.isBlank(axsAccId) || String.isBlank(oraclePartyId) || String.isBlank(leaseEndDate)){
+
+        if (String.isBlank(renewalOppId) || String.isBlank(email) || String.isBlank(axsAccId) || String.isBlank(oraclePartyId) || String.isBlank(leaseEndDate)) {
             resp.respCode = 'VE_01';
             resp.respMsg = '#ValidationError, required parameters are missing.';
             return resp;
-        }     
+        }
         // Create request record
         g_req__c req = new g_req__c(
             xceml__c   = email,
@@ -87,56 +83,55 @@ global with sharing class CreateRequestAXSCCRM {
             rmob__c = acc.Manager_Mobile__c,
             xled__c = Date.valueOf(leaseEndDate)
         );
-        
-        
+
         try{
-            insert req;
-            g_req__c rq = [SELECT id,Acc__c, name,ccrmldid__c from g_req__c where id=:req.id];
-            
-            
+            if (Schema.sObjectType.g_req__c.isCreateable()) {
+                insert req;
+            }
+            g_req__c rq = [SELECT id, Acc__c, name, ccrmldid__c from g_req__c where id=:req.id];
+
             Map<String, String> responseMap = new Map<String, String>();
             responseMap.put('requestId', rq.Id);
             responseMap.put('axsAccId', axsAccId);
             responseMap.put('renewalOppId', renewalOppId);
             responseMap.put('ccrmAccId', ccrmAccId);
-            
+
             String responseJson = JSON.serialize(responseMap);
             List<ws_call__c> wsListToInsert = new List<ws_call__c>();
-            
+
             ws_call__c wsRecord = new ws_call__c();
             wsRecord.rq_jsn__c = reqJson;
             wsRecord.ws_typ__c ='axsLeaseRenewal';
             wsRecord.mtd_nm__c ='createLeaseRenewalRequest';
             wsRecord.intsts__c = 'Ready for Integration';
-            wsRecord.res_jsn__c= responseJson;            
+            wsRecord.res_jsn__c= responseJson;
             wsListToInsert.add(wsRecord);
-            
-            
-            resp.respCode   = '0';      
+
+            resp.respCode   = '0';
             resp.respMsg    = 'Lease Renewal Request # ' +rq.name + ' has been created successfully' ;
-            resp.requestId =  rq.Id; 
-            resp.axsAccId = rq.Acc__c; 
-            
-            if(!wsListToInsert.isEmpty()){
-                insert wsListToInsert;
+            resp.requestId =  rq.Id;
+            resp.axsAccId = rq.Acc__c;
+
+            if (!wsListToInsert.isEmpty()) {
+                if (Schema.sObjectType.ws_call__c.isCreateable()) {
+                    insert wsListToInsert;
+                }
             }
             return resp;
-        }catch(Exception e){
+        }catch (Exception e) {
             system.debug('#EXCEPTION: '+e.getMessage() + ' #StackTrace: ' +e.getStackTraceString());
-            resp.respCode   = '1';      
+            resp.respCode   = '1';
             resp.respMsg    = 'Error while inserting the Lease Renewal request. Error : '+e.getMessage();
             return resp;
         }
     }
-    
-    
+
     global class CreateRequestWrapper {
         public String methodName;
         public String reqJson;
     }
-    
-    
+
     global class RequestResponse {
-        public String respCode,respMsg,requestId,axsAccId;
+        public String respCode, respMsg, requestId, axsAccId;
     }
 }

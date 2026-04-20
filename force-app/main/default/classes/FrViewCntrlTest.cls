@@ -1,6 +1,6 @@
 @isTest
 public class FrViewCntrlTest {
-  static testmethod void test1(){
+  static testmethod void test1() {
       Test.startTest();
        FrViewCntrl ctl = new FrViewCntrl();
        ctl.queryReq();

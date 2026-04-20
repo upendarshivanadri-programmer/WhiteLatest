@@ -37,9 +37,63 @@ public class DDAMembersWrapper {
         public String ActivityAmendmentRequestDdaId {get; set;}
         public String ActivityAmendmentRequestAXSRefNo {get; set;}
     }
-   public class LicensedActivities { public String segmentName{get; set;} public String segmentArabicName{get; set;} public Boolean isRelatedtoTitles{get; set;} public Boolean isRelatedtoChannel{get; set;} public List<ChannelTitles> channelTitles{get; set;} public String activityName{get; set;} public String activityDdaId{get; set;} public String activityArabicName{get; set;} }
+   public class LicensedActivities {
+       public String segmentName{
+           get;
+           set;
+       }
+       public String segmentArabicName{
+           get;
+           set;
+       }
+       public Boolean isRelatedtoTitles{
+           get;
+           set;
+       }
+       public Boolean isRelatedtoChannel{
+           get;
+           set;
+       }
+       public List<ChannelTitles> channelTitles{
+           get;
+           set;
+       }
+       public String activityName{
+           get;
+           set;
+       }
+       public String activityDdaId{
+           get;
+           set;
+       }
+       public String activityArabicName{
+           get;
+           set;
+       }
+   }
 
-    public class EmiratesId { public String placeOfIssuance {get; set;} public Date issueDate {get; set;} public Date expiryDate {get; set;} public String docNo {get; set;} public String countryOfIssuance {get; set;} }
+    public class EmiratesId {
+        public String placeOfIssuance {
+            get;
+            set;
+        }
+        public Date issueDate {
+            get;
+            set;
+        }
+        public Date expiryDate {
+            get;
+            set;
+        }
+        public String docNo {
+            get;
+            set;
+        }
+        public String countryOfIssuance {
+            get;
+            set;
+        }
+    }
 
     public class EmiratesId_Z {
         public String placeOfIssuance {get; set;}
@@ -49,12 +103,76 @@ public class DDAMembersWrapper {
         public String countryOfIssuance {get; set;}
     }
 
-   public class Passports_Y { public String placeOfIssuance {get; set;} public String issueDate {get; set;} public String expiryDate {get; set;} public String docNo {get; set;} public String countryOfIssuance {get; set;} }
+   public class Passports_Y {
+       public String placeOfIssuance {
+           get;
+           set;
+       }
+       public String issueDate {
+           get;
+           set;
+       }
+       public String expiryDate {
+           get;
+           set;
+       }
+       public String docNo {
+           get;
+           set;
+       }
+       public String countryOfIssuance {
+           get;
+           set;
+       }
+   }
 
     public class Passports_X {
     }
 
-    public class Passports { public String placeOfIssuance {get; set;} public String issueDate {get; set;} public String expiryDate {get; set;} public String docNo {get; set;} public String countryOfIssuance {get; set;} } public class Passports_Z { public String placeOfIssuance {get; set;} public String issueDate {get; set;} public String expiryDate {get; set;} public String docNo {get; set;} public String countryOfIssuance {get; set;} }
+    public class Passports {
+        public String placeOfIssuance {
+            get;
+            set;
+        }
+        public String issueDate {
+            get;
+            set;
+        }
+        public String expiryDate {
+            get;
+            set;
+        }
+        public String docNo {
+            get;
+            set;
+        }
+        public String countryOfIssuance {
+            get;
+            set;
+        }
+    }
+    public class Passports_Z {
+        public String placeOfIssuance {
+            get;
+            set;
+        }
+        public String issueDate {
+            get;
+            set;
+        }
+        public String expiryDate {
+            get;
+            set;
+        }
+        public String docNo {
+            get;
+            set;
+        }
+        public String countryOfIssuance {
+            get;
+            set;
+        }
+    }
 
     public class Members {
         public String type {get; set;}
@@ -65,10 +183,10 @@ public class DDAMembersWrapper {
         public String positions {get; set;}
         public String placeborn {get; set;}
         public String perMobile {get; set;}
-        public Boolean isMobilePhoneVerified{get; set;} 
-        public DateTime mobilePhoneVerificationDatetime{get; set;} 
+        public Boolean isMobilePhoneVerified{get; set;}
+        public DateTime mobilePhoneVerificationDatetime{get; set;}
         public String perEmail {get; set;}
-        public Boolean isEmailVerified{get; set;}  
+        public Boolean isEmailVerified{get; set;}
         public DateTime emailVerificationDatetime{get; set;}
         public Boolean VisitedUAE{get; set;}
         public String birthCountry{get; set;}
@@ -95,6 +213,126 @@ public class DDAMembersWrapper {
         public Date birthDate {get; set;}
         public List<Addresses> addresses {get; set;}
         public String actionType {get; set;}
-    }public class ChannelTitles { public String targetedAudience{get; set;} public String requestType{get; set;} public String printingCompany{get; set;} public String name{get; set;} public String licensedTitleChannelDdaId{get; set;} public String languages{get; set;} public String isOnAir{get; set;} public String isNameConfirmed{get; set;} public String isApprovedByNMC{get; set;} public Boolean isActive{get; set;} public String genre{get; set;} public String frequency{get; set;} public String distributionType{get; set;} public String distributionCompany{get; set;} public String background{get; set;} public String areaOfDistribution{get; set;} public String arabicName{get; set;} public String approvalStatus{get; set;} } public class Addresses { public String type{get; set;} public String street{get; set;} public String postalCode{get; set;} public String phone{get; set;} public String mobile{get; set;} public String homePhone{get; set;} public String email{get; set;} public String country{get; set;} public String city{get; set;} public String buildingNo{get; set;} public String area{get; set;} }
-    
+    }
+    public class ChannelTitles {
+        public String targetedAudience{
+            get;
+            set;
+        }
+        public String requestType{
+            get;
+            set;
+        }
+        public String printingCompany{
+            get;
+            set;
+        }
+        public String name{
+            get;
+            set;
+        }
+        public String licensedTitleChannelDdaId{
+            get;
+            set;
+        }
+        public String languages{
+            get;
+            set;
+        }
+        public String isOnAir{
+            get;
+            set;
+        }
+        public String isNameConfirmed{
+            get;
+            set;
+        }
+        public String isApprovedByNMC{
+            get;
+            set;
+        }
+        public Boolean isActive{
+            get;
+            set;
+        }
+        public String genre{
+            get;
+            set;
+        }
+        public String frequency{
+            get;
+            set;
+        }
+        public String distributionType{
+            get;
+            set;
+        }
+        public String distributionCompany{
+            get;
+            set;
+        }
+        public String background{
+            get;
+            set;
+        }
+        public String areaOfDistribution{
+            get;
+            set;
+        }
+        public String arabicName{
+            get;
+            set;
+        }
+        public String approvalStatus{
+            get;
+            set;
+        }
+    }
+    public class Addresses {
+        public String type{
+            get;
+            set;
+        }
+        public String street{
+            get;
+            set;
+        }
+        public String postalCode{
+            get;
+            set;
+        }
+        public String phone{
+            get;
+            set;
+        }
+        public String mobile{
+            get;
+            set;
+        }
+        public String homePhone{
+            get;
+            set;
+        }
+        public String email{
+            get;
+            set;
+        }
+        public String country{
+            get;
+            set;
+        }
+        public String city{
+            get;
+            set;
+        }
+        public String buildingNo{
+            get;
+            set;
+        }
+        public String area{
+            get;
+            set;
+        }
+    }
+
 }

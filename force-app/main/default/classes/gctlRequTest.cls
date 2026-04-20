@@ -1,6 +1,6 @@
 @isTest
 private class gctlRequTest {
-    
+
      @testSetup static void setup(){ /*MS*/
          boolean blV;String sV;
         testData.init();
@@ -13,7 +13,7 @@ private class gctlRequTest {
         System.currentPageReference().getParameters().put('id', '2730');
         System.currentPageReference().getParameters().put('enc', '27301111');
         g_Req__c r=testData.reqCrt(a.Id,s.Id,emp.Id,'Open',stg.reqq__c);
-        
+
          g_reqitem__c ri = [select id,RQ__c from g_reqitem__c where itm__r.cd__c = 'md' and RQ__c=:r.id];
           ri.xf__c = '12345';
           update ri;
@@ -21,20 +21,20 @@ private class gctlRequTest {
        insert rDoc;
        g_reqitemDoc__c riDoc = new g_reqitemDoc__c(Name = 'Medical Application Form', lbl__c = 'Medical Application Form', reqItm__c = ri.Id, reqDoc__c = rDoc.id, Req__c = false, reqOr__c = false, reqAts__c = false, mnAts__c = 0, mxAts__c = 2, Tp__c = 'Access Permit 12');
        insert riDoc;
-        
+
         g_reqMbr__c objM = new g_reqMbr__c();
         //----------------------------------------
         Attachment att = new Attachment(ParentId =r.Id,Name='Attachment',Body=Blob.valueOf('Test Data')); insert att;
-        att = [Select Id,Name, CreatedBy.ProfileId, CreatedById From Attachment where id=:att.Id];	    	
-        gctlRequ.D d = new gctlRequ.D(new g_reqDoc__c());d.Doc=d.Doc;d.VF=d.VF;blV=d.cnUp;d.Ats=d.Ats;d.Info=d.Info;	    	
+        att = [Select Id,Name, CreatedBy.ProfileId, CreatedById From Attachment where id=:att.Id];
+        gctlRequ.D d = new gctlRequ.D(new g_reqDoc__c());d.Doc=d.Doc;d.VF=d.VF;blV=d.cnUp;d.Ats=d.Ats;d.Info=d.Info;
         gctlRequ.Attach atc = new gctlRequ.Attach(att);atc.A=atc.A;blV=atc.crtbyPU;d.addAttachments(new Attachment[]{att});
-        gctlRequ.DAS ds = new gctlRequ.DAS();  ds.d = d; ds.Att = atc; ds.upload = true ; ds.minAttDon= true; 
+        gctlRequ.DAS ds = new gctlRequ.DAS();  ds.d = d; ds.Att = atc; ds.upload = true ; ds.minAttDon= true;
         gctlRequ.D2 ds2= new gctlRequ.D2(); ds2.DocName = 'attachment';
-        
-        
+
+
         s.stg__r=stg;
         r.srvc__r=s;
-        
+
         gStg__c stg1 = new gStg__c();
         stg1.name = 'guprfl';
         stg1.Checkbox_Value__c = true;
@@ -47,16 +47,16 @@ private class gctlRequTest {
         c.rp__c = 'qwdqwed';
         c.lastName = 'test';
         insert c;
-        
+
         Contact c1 = new Contact();
         c1.rp__c = 'qwdqwed';
         c1.lastName = 'test1';
         c1.Spon__c = c.id;
         c1.rol__c = 'Spouse';
         insert c1;
-        
+
     }
-    
+
      static testMethod void doTest1() {
          boolean blV;String sV;
          Test.startTest();
@@ -107,7 +107,7 @@ private class gctlRequTest {
         //obj.isMobile = false;
          obj.emp=obj.emp;
          obj.rgUnit=obj.rgUnit;
-        
+
 
           Test.stopTest();
      }
@@ -138,7 +138,7 @@ private class gctlRequTest {
         obj.paymentPage();
           Test.stopTest();
      }
-    
+
     static testMethod void doTest() {
         boolean blV;String sV;
         Test.startTest();

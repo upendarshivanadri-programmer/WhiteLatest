@@ -21,7 +21,7 @@ private class gctlReqITest {
         c.rp__c = 'qwdqwed';
         c.lastName = 'khan';
         insert c;
-        
+
         Contact c1 = new Contact();
         c1.rp__c = 'qwdqwed';
         c1.lastName = 'khan';
@@ -29,12 +29,12 @@ private class gctlReqITest {
         c1.rol__c = 'Spouse';
         insert c1;
         Account a=testData.accCrt(false);
-        Contact sp=testData.conCrt(null,a.Id,'Active','Employee','Pass1','Egypt');
-        Contact emp=testData.conCrt(sp,a.Id,'Active','Employee','Pass2','Egypt');
-        g_Req__c r=testData.reqCrt(a.Id,s.Id,emp.Id,'Open',stg.reqq__c);
+        Contact sp=testData.conCrt(null, a.Id, 'Active', 'Employee', 'Pass1', 'Egypt');
+        Contact emp=testData.conCrt(sp, a.Id, 'Active', 'Employee', 'Pass2', 'Egypt');
+        g_Req__c r=testData.reqCrt(a.Id, s.Id, emp.Id, 'Open', stg.reqq__c);
         g_reqMbr__c objM = new g_reqMbr__c();
         //-----------------------------------------------
-        gctlReqI.xF xf = new gctlReqI.xf('f',true);xf.f=xf.f;xf.e=xf.e;	    	
+        gctlReqI.xF xf = new gctlReqI.xf('f', true);xf.f=xf.f;xf.e=xf.e;
         s.stg__r=stg;r.srvc__r=s;
         gctlReqI obj=new gctlReqI(new ApexPages.StandardController(r));
         obj.rq=obj.rq;
@@ -53,11 +53,15 @@ private class gctlReqITest {
         obj.nextPage();
         obj.authenticateUser();
         obj.ItemId = '';obj.AWBnumber = '';obj.msg = '';obj.stage = '';obj.itmcd = '';obj.cstatus = '';obj.ctmstp = '';
-        gctlReqI.DEG_Checksum('test','test'); 
-        obj.addPortalUserMessage('test,test');
-        g_srvcitm__c si=[Select Id,cd__c,Name,lbl__c,Tp__c,xf__c,Req__c,rv__c,aln__c,mxcnt__c,dSTA__c,prcEdt__c,DscApp__c,EXP__c,KF__c,cN__c,scN__c,smN__c,spChN__c,cXP__c,scXP__c,smXP__c,spChXP__c,slaN__c,slaXP__c,ngs__c,ngsXP__c,vsc__c,vesch__c,vspc__c,vspexc__c,vst__c,vec__c,su__c,vsu__c,TAX_CODE__c,TAX_TYPE__c,extc__c,TAXCODE_SC__c,extcsc__c From  g_srvcitm__c where actv__c=true and IsDeleted=false and srvc__c=:s.Id order by ord__c limit 1];
-        gctlReqI.itm itm = new gctlReqI.itm(obj.rq,si,null,false,0);
-        
+        gctlReqI.DEG_Checksum('test', 'test');
+        obj.addPortalUserMessage('test, test');
+        g_srvcitm__c si=[Select Id, cd__c, Name, lbl__c, Tp__c, xf__c, Req__c, rv__c, aln__c,
+            mxcnt__c, dSTA__c, prcEdt__c, DscApp__c, EXP__c, KF__c, cN__c, scN__c, smN__c, spChN__c,
+            cXP__c, scXP__c, smXP__c, spChXP__c, slaN__c, slaXP__c, ngs__c, ngsXP__c, vsc__c,
+            vesch__c, vspc__c, vspexc__c, vst__c, vec__c, su__c, vsu__c, TAX_CODE__c, TAX_TYPE__c,
+            extc__c, TAXCODE_SC__c, extcsc__c From  g_srvcitm__c where actv__c=true and IsDeleted=false and srvc__c=:s.Id order by ord__c limit 1];
+        gctlReqI.itm itm = new gctlReqI.itm(obj.rq, si, null, false, 0);
+
         Test.stopTest();
     }
 }

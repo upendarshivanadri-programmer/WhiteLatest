@@ -7,23 +7,23 @@ global class MockHttpResponseGenerator implements HttpCalloutMock {
     global HTTPResponse respond(HTTPRequest request) {
         system.debug('asasdasdasd'+request);
         System.assertEquals('POST', request.getMethod());
-        
+
         // Create a fake response
         HttpResponse res = new HttpResponse();
-        
+
         //
         if (request.getEndpoint().contains('/updateactivity/')) {
-            res.setBody('{"taskId":"asd","rating":7}');
-        	res.setStatusCode(200);	    
-        }else if(request.getEndpoint().contains('DCCA_Auth/apexrest/getLicense?licenseNumber?')) {
-            //res.setBody('{"taskId":"asd","rating":7}');
-        	res.setStatusCode(200);	  
+            res.setBody('{"taskId":"asd", "rating":7}');
+            res.setStatusCode(200);
+        }else if (request.getEndpoint().contains('DCCA_Auth/apexrest/getLicense?licenseNumber?')) {
+            //res.setBody('{"taskId":"asd", "rating":7}');
+            res.setStatusCode(200);
         }
         else{
-        	res.setStatusCode(200);    
+            res.setStatusCode(200);
         }
         //
         return res;
     }
-    
+
 }

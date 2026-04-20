@@ -1,7 +1,7 @@
 @isTest/*(SeeAllData=true)*/
 public class grwsAXSDOCRPATest {
-@isTest 
-    static void testgrwsAXSDOCRPA() { 
+@isTest
+    static void testgrwsAXSDOCRPA() {
         try{
         Test.startTest();
         grwsAXSDOCRPA r=new grwsAXSDOCRPA();
@@ -9,7 +9,7 @@ public class grwsAXSDOCRPATest {
         grwsAXSDOCRPA.doPost();
         Test.setMock(HttpCalloutMock.class, new grwsAXSDOCRPA());
         Test.stopTest();
-        }catch(Exception e){}
+        }catch (Exception e) {}
     }
-    
+
 }

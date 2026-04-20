@@ -4,7 +4,7 @@ private class scheduledDSGRecTest {
         test.startTest();
           String CRON_EXP = '0 0 0 3 9 ? 2090';
             scheduledDSGRec ctrl = new scheduledDSGRec();
-            system.schedule('test job',CRON_EXP,ctrl);
+            system.schedule('test job', CRON_EXP, ctrl);
         test.stopTest();
     }
 }

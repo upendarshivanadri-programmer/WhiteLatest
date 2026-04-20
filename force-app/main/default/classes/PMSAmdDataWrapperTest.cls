@@ -1,6 +1,6 @@
 @isTest
 public class PMSAmdDataWrapperTest {
-    
+
     // Helper method to create a UnitInfo object
     public static PMSAmdDataWrapper.UnitInfo createUnitInfo(String unitNoEn, String status) {
         PMSAmdDataWrapper.UnitInfo unit = new PMSAmdDataWrapper.UnitInfo();
@@ -24,15 +24,13 @@ public class PMSAmdDataWrapperTest {
         unit.sts = status;
         return unit;
     }
-    
+
     @isTest
     static void testUnitInfoCompareTo() {
         // Create two UnitInfo objects with different status
         PMSAmdDataWrapper.UnitInfo unit1 = createUnitInfo('101', 'Active');
         PMSAmdDataWrapper.UnitInfo unit2 = createUnitInfo('102', 'Inactive');
-        
 
     }
-    
-    
+
 }

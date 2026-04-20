@@ -1,4 +1,4 @@
-public without sharing class lAmdCtlReq {
+public with sharing class lAmdCtlReq {
     public String empid {get;set;}
     public String encid {get;set;}
     public String sid {get;set;}
@@ -36,10 +36,10 @@ public without sharing class lAmdCtlReq {
         init();
         if (srv != null) {
         }
-    }     
+    }
     public void init() {
         try {
-            if (rq == null || rq.id == null) { 
+            if (rq == null || rq.id == null) {
                 md.setNew();
                 loadData(true);
                 validate(true);
@@ -55,8 +55,8 @@ public without sharing class lAmdCtlReq {
         }
     }
     public pagereference authenticateUser() {
-        empid = ApexPages.currentPage().getParameters().get('empid');
-        encid = ApexPages.currentPage().getParameters().get('enc');
+        empid = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('empid'));
+        encid = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('enc'));
         isgu = gu.isGuestUser(userInfo.getProfileId());
         pagereference pg = null;
         if (gu.isGuestUser(userInfo.getProfileId())) {
@@ -71,7 +71,7 @@ public without sharing class lAmdCtlReq {
     }
     public void loadData(Boolean isnw) {
         try {
-            sid = ApexPages.currentPage().getParameters().get('sid');
+            sid = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('sid'));
             system.debug('rq=='+rq);
             system.debug('sid=='+sid);
             if (isnw) {
@@ -81,24 +81,24 @@ public without sharing class lAmdCtlReq {
                     return;
                 }
                 rq = new g_Req__c();
-                rq.srvc__c = ApexPages.CurrentPage().getParameters().get('sid');
+                rq.srvc__c = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('sid'));
                 system.debug('rq=1='+rq);
                 srv = [select id, xoi__c, uid__c, name, lbl__c, dsc__c, Prk__c, AccTp__c, conrol__c, consta__c, sprrole__c, sprsta__c, ckgsnc__c, snc__c, stg__r.pg__c, stg__r.apx__c, stg__r.reqq__c,sdg__r.slbl__c,sdg__r.docslbl__c,sdg__r.sd__c from g_Srvc__c where id =: rq.srvc__c limit 1];
             }
             if (!isnw) {
                 rq = [select Id, srvc__c, srvc__r.stg__c, srvc__r.stg__r.pg__c, srvc__r.stg__r.reqq__c, srvc__r.stg__r.bopg__c from g_Req__c where id =: rq.id]; /*/ Teporarily Added by JP*/
                 system.debug('460 rq>>' + rq.srvc__c);
-                rq = (g_Req__c) Database.query(rq.srvc__r.stg__r.reqq__c + ' where id=\'' + rq.id + '\' and isDeleted = false'); /* // exstDpd = false; // if(rq != null && rq.id!=null){ string dpdServiceName = Label.dpdSrvcNames;   if(dpdServiceName.contains(',')){   for(string s : dpdServiceName.split(',')){  exstDpd = rq.srvc__r.Name.contains(s.Trim())  ? rq.xard__c : false;  }   }else {exstDpd = rq.srvc__r.Name.contains(dpdServiceName)  ? rq.xard__c : false;} }*/
+                rq = (g_Req__c) Database.query(rq.srvc__r.stg__r.reqq__c + ' where id=\'' + rq.id + '\' and isDeleted = false'); /* // exstDpd = false; // if (rq != null && rq.id!=null){ string dpdServiceName = Label.dpdSrvcNames;   if (dpdServiceName.contains(',')){   for (string s : dpdServiceName.split(',')){  exstDpd = rq.srvc__r.Name.contains(s.Trim())  ? rq.xard__c : false;  }   }else {exstDpd = rq.srvc__r.Name.contains(dpdServiceName)  ? rq.xard__c : false;} }*/
                 Acc = rq.acc__r;
                 srv = rq.srvc__r;
-                getAcc(); /* for licence renewal requests start*/ /* if((srv.uid__c=='208') && Acc.lcsta__c=='License Under Renewal'){ if(rq.xcawp__c){LoadAllLocSeg(false);}else{LoadAllLocSeg(true);} setDCCAReqValues(rq); }*/
+                getAcc(); /* for licence renewal requests start*/ /* if ((srv.uid__c=='208') && Acc.lcsta__c=='License Under Renewal'){ if (rq.xcawp__c){LoadAllLocSeg(false);}else{LoadAllLocSeg(true);} setDCCAReqValues(rq); }*/
             } else {
                 rq.conrol__c = srv.conrol__c;
                 rq.consta__c = srv.consta__c;
                 rq.sprrole__c = srv.sprrole__c;
                 rq.sprsta__c = srv.sprsta__c;
                 rq.STA__c = 'Draft';
-                
+
             }
             system.debug('rq >>:' + rq);
             system.debug('########isnw#############-' + isnw);
@@ -127,7 +127,7 @@ public without sharing class lAmdCtlReq {
             pt = srv.lbl__c;
             pDsc = srv.dsc__c;
             pg = srv.stg__r.pg__c;
-            
+
         } catch (exception ex) {
             gu.AddErrorMsg(ex.getMessage() + ' ex.getMessage() ,' + ex.getLineNumber());
             apexpages.addmessages(ex);
@@ -136,36 +136,36 @@ public without sharing class lAmdCtlReq {
     public void loadLeaseInfo(){
         Map<String,PMSAmdDataWrapper.UnitInfo> tecomLeaseMp = new Map<String,PMSAmdDataWrapper.UnitInfo>();
         Map<String,PMSAmdDataWrapper.UnitInfo> ejariLeaseMp = new Map<String,PMSAmdDataWrapper.UnitInfo>();
-        pmsLeaseLst = new List<PMSAmdDataWrapper.UnitInfo>();  
+        pmsLeaseLst = new List<PMSAmdDataWrapper.UnitInfo>();
         ejariLeaseArea = 0.0;
         Decimal psffeeIcVat = 0.0;
         Boolean isNewLease = false,isTerminate=false;
-        //if(String.isNotBlank(Acc.ORACLE_PARTY_ID__c)){
+        //if (String.isNotBlank(Acc.ORACLE_PARTY_ID__c)){
         rq.xcawp__c = false;
         List<grqWsDccaGetService.Records> crmleaseLst = grqWsDccaGetService.loadD3Loc(Acc.ORACLE_PARTY_ID__c);
-        if(crmleaseLst!=null && !crmleaseLst.isEmpty()) {
-            for(grqWsDccaGetService.Records rc : crmleaseLst){
+        if (crmleaseLst!=null && !crmleaseLst.isEmpty()) {
+            for (grqWsDccaGetService.Records rc : crmleaseLst){
                 Decimal crmLeaseArea=0.0;
                 List<String> crmuidLst = new List<String>();
                 String status = (String.isNotblank(rc.Status) ? rc.Status : rc.ContractStatusReason);
-                boolean stsFlg = false;   
-                if(status!=null  && (status=='Active' || status=='Lease Signed' ||  status=='Modification Activation' || status=='Contraction Activation'  || status=='Contraction Activation' || status=='LA sent for Signoff' || status=='Expansion Activation' || status=='Original Lease Activation' || status=='Renewal Activation' || status=='Customer sign' || status=='Customer signed'
-                                     || status=='Tecom Sign' || status=='Tecom Signed' || status=='Ready for Activation' ||status=='Tecom Sign' || status=='Tecom Signed' || status=='Ready for Activation' || status.contains('Collected by BP') || status.contains('Signed by BP') || status=='LA is signed off' || status=='LA is ready to activated' || status=='LA activated' || status=='Signed LA received' || status.contains('Counter Signed') || status.contains('Ready for Activation') || status.contains('Modification In Progress') || status.contains('Renewal In Progress')|| status.contains('Expansion In Progress') || status.contains('Termination in progress') )){   
+                boolean stsFlg = false;
+                if (status!=null  && (status=='Active' || status=='Lease Signed' ||  status=='Modification Activation' || status=='Contraction Activation'  || status=='Contraction Activation' || status=='LA sent for Signoff' || status=='Expansion Activation' || status=='Original Lease Activation' || status=='Renewal Activation' || status=='Customer sign' || status=='Customer signed'
+                                     || status=='Tecom Sign' || status=='Tecom Signed' || status=='Ready for Activation' ||status=='Tecom Sign' || status=='Tecom Signed' || status=='Ready for Activation' || status.contains('Collected by BP') || status.contains('Signed by BP') || status=='LA is signed off' || status=='LA is ready to activated' || status=='LA activated' || status=='Signed LA received' || status.contains('Counter Signed') || status.contains('Ready for Activation') || status.contains('Modification In Progress') || status.contains('Renewal In Progress')|| status.contains('Expansion In Progress') || status.contains('Termination in progress') )){
                                          stsFlg = true;
                                      }
-                if(stsFlg && rc.Products != null && !rc.Products.isEmpty()){
-                    for(grqWsDccaGetService.Products p: rc.Products){
+                if (stsFlg && rc.Products != null && !rc.Products.isEmpty()){
+                    for (grqWsDccaGetService.Products p: rc.Products){
                         PMSAmdDataWrapper.UnitInfo u = new PMSAmdDataWrapper.UnitInfo();
                         u.unitNoEn =(String.isNotBlank(rc.ContractNumber) ? p.ProductName : p.unitNumber);
-                        u.building = (String.isNotBlank(rc.ContractNumber) ? rc.BuildingName : rc.Building); 
+                        u.building = (String.isNotBlank(rc.ContractNumber) ? rc.BuildingName : rc.Building);
                         u.contractNo = (String.isNotBlank(rc.ContractNumber) ? rc.ContractNumber : rc.AgNo);
                         u.contractStartDate = (String.isNotBlank(rc.ContractStartDate)) ? grqWsDccaGetService.formatDt(rc.ContractStartDate) : rc.ContractStartDate;
                         u.ContractEndDate = (String.isNotBlank(rc.ContractEndDate)) ? grqWsDccaGetService.formatDt(rc.ContractEndDate) : rc.ContractEndDate;
-                        crmLeaseArea = p.UnitArea != null ? p.UnitArea : 0;   
+                        crmLeaseArea = p.UnitArea != null ? p.UnitArea : 0;
                         u.areaSft = crmLeaseArea;
-                        if(!crmuidLst.contains(u.contractNo+''+u.unitNoEn)){
-                            crmuidLst.add(u.contractNo+''+u.unitNoEn);  
-                            tecomLeaseMp.put(u.contractNo+''+u.unitNoEn,u); 
+                        if (!crmuidLst.contains(u.contractNo+''+u.unitNoEn)){
+                            crmuidLst.add(u.contractNo+''+u.unitNoEn);
+                            tecomLeaseMp.put(u.contractNo+''+u.unitNoEn,u);
                         }
                     }
                 }
@@ -176,20 +176,20 @@ public without sharing class lAmdCtlReq {
         system.debug(tecomLeaseMp+'####tecomLeaseMp###');
         system.debug('#####################################');
         List<PMSDataWrapper.ContractInformation> ejariContractList = gwsPMSIntegration.getEjariContractInfoByLicenseNo(Acc.lc__c);
-        if(ejariContractList != null && !ejariContractList.isEmpty()){
-            for(PMSDataWrapper.ContractInformation c: ejariContractList){ if(String.isNotBlank(c.ContractNumber) && c.propertyInformationList != null && !c.propertyInformationList.isEmpty() ){ for(PMSDataWrapper.PropertyInformationList p : c.propertyInformationList){ PMSAmdDataWrapper.UnitInfo u = new PMSAmdDataWrapper.UnitInfo(); u.unitNoEn = p.unitNumber; u.building = c.buildingName.englishName; u.contractNo = c.contractNumber; u.contractStartDate = (String.isNotBlank(c.startDate))? grqWsDccaGetService.formatEjariDt(c.startDate) : c.startDate; u.ContractEndDate = (String.isNotBlank(c.endDate))? grqWsDccaGetService.formatEjariDt(c.endDate) : c.endDate; u.areaSm =  decimal.valueOf(p.Area); u.areaSft = (u.areaSm *10.7639).setScale(2, RoundingMode.HALF_UP); ejariLeaseMp.put(u.contractNo+''+u.unitNoEn,u); } } } 
+        if (ejariContractList != null && !ejariContractList.isEmpty()){
+            for (PMSDataWrapper.ContractInformation c: ejariContractList){ if (String.isNotBlank(c.ContractNumber) && c.propertyInformationList != null && !c.propertyInformationList.isEmpty() ){ for (PMSDataWrapper.PropertyInformationList p : c.propertyInformationList){ PMSAmdDataWrapper.UnitInfo u = new PMSAmdDataWrapper.UnitInfo(); u.unitNoEn = p.unitNumber; u.building = c.buildingName.englishName; u.contractNo = c.contractNumber; u.contractStartDate = (String.isNotBlank(c.startDate))? grqWsDccaGetService.formatEjariDt(c.startDate) : c.startDate; u.ContractEndDate = (String.isNotBlank(c.endDate))? grqWsDccaGetService.formatEjariDt(c.endDate) : c.endDate; u.areaSm =  decimal.valueOf(p.Area); u.areaSft = (u.areaSm *10.7639).setScale(2, RoundingMode.HALF_UP); ejariLeaseMp.put(u.contractNo+''+u.unitNoEn,u); } } }
         }
         system.debug('#####################################');
         system.debug(ejariLeaseMp+'####ejariLeaseMp###');
         system.debug('#####################################');
-        system.debug('tecomLeaseMp-'+tecomLeaseMp); 
-        system.debug('ejariLeaseMp-'+ejariLeaseMp); 
-        if(ejariLeaseMp != null && !ejariLeaseMp.isEmpty()){
-            for(String uid : ejariLeaseMp.keySet()){
-                system.debug('tecomLeaseMp.containskey(uid):'+tecomLeaseMp.containskey(uid));                
-                system.debug('ejari UID--'+uid);                
+        system.debug('tecomLeaseMp-'+tecomLeaseMp);
+        system.debug('ejariLeaseMp-'+ejariLeaseMp);
+        if (ejariLeaseMp != null && !ejariLeaseMp.isEmpty()){
+            for (String uid : ejariLeaseMp.keySet()){
+                system.debug('tecomLeaseMp.containskey(uid):'+tecomLeaseMp.containskey(uid));
+                system.debug('ejari UID--'+uid);
                 PMSAmdDataWrapper.UnitInfo u = ejariLeaseMp.get(uid);
-                if(tecomLeaseMp != null && tecomLeaseMp.containskey(uid)){
+                if (tecomLeaseMp != null && tecomLeaseMp.containskey(uid)){
                     u.sts = 'M';
                 }
                 else{
@@ -198,35 +198,35 @@ public without sharing class lAmdCtlReq {
                 pmsLeaseLst.add(u);
             }
         }
-        if(tecomLeaseMp != null && !tecomLeaseMp.isEmpty()){
-            for(String uid : tecomLeaseMp.keySet()){
+        if (tecomLeaseMp != null && !tecomLeaseMp.isEmpty()){
+            for (String uid : tecomLeaseMp.keySet()){
                 PMSAmdDataWrapper.UnitInfo uin= tecomLeaseMp.get(uid);
                 String cntrno=uin.contractNo;
-                if(!ejariLeaseMp.containskey(uid) && cntrno!=null && cntrno!='' && !cntrno.contains('CON')){
+                if (!ejariLeaseMp.containskey(uid) && cntrno!=null && cntrno!='' && !cntrno.contains('CON')){
                     PMSAmdDataWrapper.UnitInfo u = tecomLeaseMp.get(uid);
                     u.sts = 'T'; isTerminate = true;
                     pmsLeaseLst.add(u);
                 }
             }
         }
-        if(pmsLeaseLst != null && !pmsLeaseLst.isEmpty()){
+        if (pmsLeaseLst != null && !pmsLeaseLst.isEmpty()){
             pmsLeaseLst.sort();
-            for(PMSAmdDataWrapper.UnitInfo u : pmsLeaseLst){
-                if(u.sts == 'N' && u.areaSft != null){
+            for (PMSAmdDataWrapper.UnitInfo u : pmsLeaseLst){
+                if (u.sts == 'N' && u.areaSft != null){
                     ejariLeaseArea += u.areaSft;
                 }
-                if(ejariLeaseArea != null && ejariLeaseArea != 0){ psffeeIcVat = (ejariLeaseArea * decimal.valueOf(Label.PSFFeeSF)); psffeeIcVat = (psffeeIcVat + ((psffeeIcVat * 5) / 100)).setScale(2, RoundingMode.HALF_UP); rq.xsvn__c = String.valueOf(ejariLeaseArea); rq.xadtx2__c = Json.serialize(ejariContractList); ejariLeaseFlg = true; rq.xvnum__c = String.valueOf(psffeeIcVat); }
+                if (ejariLeaseArea != null && ejariLeaseArea != 0){ psffeeIcVat = (ejariLeaseArea * decimal.valueOf(Label.PSFFeeSF)); psffeeIcVat = (psffeeIcVat + ((psffeeIcVat * 5) / 100)).setScale(2, RoundingMode.HALF_UP); rq.xsvn__c = String.valueOf(ejariLeaseArea); rq.xadtx2__c = Json.serialize(ejariContractList); ejariLeaseFlg = true; rq.xvnum__c = String.valueOf(psffeeIcVat); }
             }
             rq.xadtx4__c = Json.serialize(pmsLeaseLst);
-            if(isTerminate && isNewLease)
-                rq.xvtyp__c = 'New and Amendment';  
-            else if(isNewLease){
+            if (isTerminate && isNewLease)
+                rq.xvtyp__c = 'New and Amendment';
+            else if (isNewLease){
                 //rq.xcawp__c = true;
                 rq.xppsfv__c = true;
-                rq.xvtyp__c = 'New';  
+                rq.xvtyp__c = 'New';
             }
             else
-                rq.xvtyp__c = 'Amendment'; 
+                rq.xvtyp__c = 'Amendment';
         }
     }
     public static boolean DEG_Checksum(String msg, String encText) {
@@ -241,7 +241,7 @@ public without sharing class lAmdCtlReq {
             Acc = [select id, vespe__c, Freehold__c, SF_CRM_ID__c, dccaexId__c, ccrm_sfid__c, ecedt__c, dedlic__c, lcsta__c, Name, Legal_Framework__c, lrd__c, onar__c, Phone, adb__c, bgb__c, bgnr__c, bg__c, lc__c, ORACLE_PARTY_ID__c, loc__c, Type, Prk__c, lcsnc__c, lcsncnt__c, psasnc__c, psasncnt__c, ecsnc__c, ecsncnt__c, cosnc__c, cosncnt__c, bgsnc__c, bgsncnt__c, snc__c, info__c, vestd__c, vbtemp__c, vbvv__c, lcedt__c, vbtst__c, vvsfp__c, (Select Id, acct__c, act__c, act_type__c, bus_unit__c, dcca_id__c, lic__c, or_prty__c, seg__c, sDate__c from aseg__r), (Select Id, Loc__c, agrno__c, acc__c, bu__c, IsMain__c, IsSub__c, ls_end__c, ls_std__c, active__c, rpi__c, Is_frzn__c from aloc__r where Is_frzn__c = true), session__c from Account where id =: rq.Acc__c limit 1];
         }
     }
-    
+
     public void validate(Boolean isNew) {
         if (pg != gu.pageURL) {
             pgHide = true;
@@ -253,8 +253,8 @@ public without sharing class lAmdCtlReq {
         if (!accesssOk) {
             pgHide = true;
         }
-        
-        
+
+
         gU.checkNav();
     }
     private Boolean hasSanctions { get { if (rq.Id == null && srv.uid__c != '208') { grqH.rH h = new grqH.rH(); return !h.BC(rq, srv, Acc); } else if (rq.Id != null && srv.uid__c != '208') { grqH.rH h = new grqH.rH(); return !h.AC(rq, srv, Acc); } return false; } } private Boolean accesssOk { get { Boolean acsOk = gu.canReqSrvc(rq.srvc__c, false, null); if (!acsOk) { if (md.isNew) { gu.addWarningMsg(Label.msgNoPrivilege); } else { md.setView(); gu.addInfoMsg(Label.msgReadOnly); } } return acsOk; } }
@@ -269,7 +269,8 @@ public without sharing class lAmdCtlReq {
             list < g_reqitem__c > toUpdate = new list < g_reqitem__c > ();
             for (g_reqitem__c i: items) { if (mapSTA.get(i.itm__r.cd__c) == null) { gu.AddErrorMsg(Label.msgNFSTAC); return false; } i.sta__c = mapSTA.get(i.itm__r.cd__c); toUpdate.add(i); }
             if (toUpdate.size() > 0) {
-                update toUpdate;
+                SObjectAccessDecision secDec = Security.stripInaccessible(AccessType.UPDATABLE, toUpdate);
+                update secDec.getRecords();
             }
         } catch (Exception e) {
             gu.AddErrorMsg(e.getStackTraceString());
@@ -277,18 +278,18 @@ public without sharing class lAmdCtlReq {
         }
         return true;
     }
-    
-    public PageReference CancelR() { if (ispu) { Savepoint sp = null; String oldSTA = rq.STA__c; try { If((rq.STA__c != 'Draft' && rq.STA__c != 'Open') || rq.AP__c > 0 || rq.AOP__c > 0) { gu.AddWarningMsg(Label.msgReqnoCancel); return null; } sp = Database.setSavePoint(); upsertR('Cancelled'); if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } return (new ApexPages.StandardController(rq)).view(); } catch (DMLException exDML) { if (sp != null) { Database.rollback(sp); } for (Integer i = 0; i < exDML.getNumDml(); i++) { if (exDML.getDmlType(i) != StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION) { System.Debug('** Exception:' + exDML.getDmlMessage(i)); gu.AddErrorMsg(Label.msgException); } } rq.STA__c = oldSTA; return null; } catch (exception ex) { if (sp != null) { Database.rollback(sp); } gu.AddErrorMsg(ex + ' gctlReq9'); rq.STA__c = oldSTA; return null; } } /*add second id for M*/ else if (UserInfo.getProfileId() == '00e20000001Ajl3' || UserInfo.getProfileId() == '00e20000001Ajl3AAC' || UserInfo.getProfileId() == '00e20000001mIim' || UserInfo.getProfileId() == '00e20000001mIimAAE' || UserInfo.getProfileId() == '00e28000001sbAlAAI') { if (rq.AOP__c > 0) { gu.AddErrorMsg('Request has open payments. Please close the payments before proceeding.'); return null; } Savepoint sp = null; String oldSTA = rq.STA__c; try { sp = Database.setSavePoint(); upsertR('Cancelled'); if (rq.AP__c > 0) { if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } } else { if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } } return (new ApexPages.StandardController(rq)).view(); } catch (DMLException exDML) { if (sp != null) { Database.rollback(sp); } for (Integer i = 0; i < exDML.getNumDml(); i++) { if (exDML.getDmlType(i) != StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION) { System.Debug('** Exception:' + exDML.getDmlMessage(i)); gu.AddErrorMsg(Label.msgException); } } rq.STA__c = oldSTA; return null; } catch (exception ex) { if (sp != null) { Database.rollback(sp); } gu.AddErrorMsg(ex + ' gctlReq9'); rq.STA__c = oldSTA; return null; } } else { gu.AddErrorMsg('Invalid operation.'); return null; } /* return null;*/ } 
-    
+
+    public PageReference CancelR() { if (ispu) { Savepoint sp = null; String oldSTA = rq.STA__c; try { If((rq.STA__c != 'Draft' && rq.STA__c != 'Open') || rq.AP__c > 0 || rq.AOP__c > 0) { gu.AddWarningMsg(Label.msgReqnoCancel); return null; } sp = Database.setSavePoint(); upsertR('Cancelled'); if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } return (new ApexPages.StandardController(rq)).view(); } catch (DMLException exDML) { if (sp != null) { Database.rollback(sp); } for (Integer i = 0; i < exDML.getNumDml(); i++) { if (exDML.getDmlType(i) != StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION) { System.Debug('** Exception:' + exDML.getDmlMessage(i)); gu.AddErrorMsg(Label.msgException); } } rq.STA__c = oldSTA; return null; } catch (exception ex) { if (sp != null) { Database.rollback(sp); } gu.AddErrorMsg(ex + ' gctlReq9'); rq.STA__c = oldSTA; return null; } } /*add second id for M*/ else if (UserInfo.getProfileId() == '00e20000001Ajl3' || UserInfo.getProfileId() == '00e20000001Ajl3AAC' || UserInfo.getProfileId() == '00e20000001mIim' || UserInfo.getProfileId() == '00e20000001mIimAAE' || UserInfo.getProfileId() == '00e28000001sbAlAAI') { if (rq.AOP__c > 0) { gu.AddErrorMsg('Request has open payments. Please close the payments before proceeding.'); return null; } Savepoint sp = null; String oldSTA = rq.STA__c; try { sp = Database.setSavePoint(); upsertR('Cancelled'); if (rq.AP__c > 0) { if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } } else { if (!cancelItms()) { Database.rollback(sp); rq.STA__c = oldSTA; return null; } } return (new ApexPages.StandardController(rq)).view(); } catch (DMLException exDML) { if (sp != null) { Database.rollback(sp); } for (Integer i = 0; i < exDML.getNumDml(); i++) { if (exDML.getDmlType(i) != StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION) { System.Debug('** Exception:' + exDML.getDmlMessage(i)); gu.AddErrorMsg(Label.msgException); } } rq.STA__c = oldSTA; return null; } catch (exception ex) { if (sp != null) { Database.rollback(sp); } gu.AddErrorMsg(ex + ' gctlReq9'); rq.STA__c = oldSTA; return null; } } else { gu.AddErrorMsg('Invalid operation.'); return null; } /* return null;*/ }
+
     public PageReference saveOpen() {
-        
-        String nxtPage = ApexPages.currentPage().getParameters().get('nextPage');
+
+        String nxtPage = String.escapeSingleQuotes(ApexPages.currentPage().getParameters().get('nextPage'));
         try{
             rq.STA__c = 'Open';
             upsert rq;
             rq =[select  id,xadtx4__c,xppsfv__c,srvc__c from g_Req__c where id=:rq.id][0];
-            rq.xppsfv__c=false;  
-            gwsPMSIntegration.insertPMSAmndOffLoc(rq); 
+            rq.xppsfv__c=false;
+            gwsPMSIntegration.insertPMSAmndOffLoc(rq);
             if (nxtPage != null) {
                 system.debug('nxtPage1::' + nxtPage);
                 return (new pagereference('/apex/' + nxtPage + '?id=' + rq.Id + '&cn=' + srv.uid__c));
@@ -297,7 +298,7 @@ public without sharing class lAmdCtlReq {
         catch (exception ex) {
             system.debug('ex::' + ex.getStackTraceString());
             gu.AddErrorMsg(ex + ' gctlReq5 : ' + ex.getStackTraceString());
-            
+
             return null;
         }
         return null;
@@ -310,7 +311,7 @@ public without sharing class lAmdCtlReq {
         system.debug('rq=2='+rq);
         rq.STA__c = sta; /*/ system.debug('spouse name::' + rq.xspn__c);*/
         upsert rq; /*/update rq;*/
-        
+
     }
     @testVisible
     private Boolean nD { get { if (rq.rDocs__r == null) { return false; } for (g_reqDoc__c d: [select id, upOk__c from g_reqDoc__c where RQ__c =: rq.id]) { if (!d.upOk__c) { return true; } } return false; } } public Boolean codeCheck { get; set; } public boolean noSRfg { get; set; }

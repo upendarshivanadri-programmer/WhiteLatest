@@ -11,9 +11,9 @@ public class LeaseRenewalFetchAccInfoTest {
         s.Milestone_SLA__c ='';
         update s;
         Account a=testData.accCrt(false);
-        Contact sp=testData.conCrt(null,a.Id,'Active','Employee','Pass1','Egypt');
-        Contact emp=testData.conCrt(sp,a.Id,'Active','Employee','Pass2','Egypt');
-        g_Req__c r=testData.reqCrt(a.Id,s.Id,emp.Id,'Open',stg.reqq__c);
+        Contact sp=testData.conCrt(null, a.Id, 'Active', 'Employee', 'Pass1', 'Egypt');
+        Contact emp=testData.conCrt(sp, a.Id, 'Active', 'Employee', 'Pass2', 'Egypt');
+        g_Req__c r=testData.reqCrt(a.Id, s.Id, emp.Id, 'Open', stg.reqq__c);
         r.InsChk__c = true;
         r.ccrmldid__c = r.Id;
         r.xcp__c = 'PROP1';
@@ -31,42 +31,42 @@ public class LeaseRenewalFetchAccInfoTest {
         ];
 
         Id fakeQuoteId = '0Q0000000000000';
-        
+
         Id renewalOppId = req.ccrmldid__c;
 
         String paymentScheduleJson =
         '{' +
-            '"quote":"' + fakeQuoteId + '",' +
-            '"term":"1",' +
-            '"description":"Lease Fee Term-1",' +
-            '"chargeCode":"RENT",' +
-            '"propertyCode":"PROP1",' +
-            '"tenantCode":"TEN1",' +
-            '"billedAmount":1000,' +
-            '"vatAmount":50,' +
-            '"totalAmountIncludingVat":1050,' +
-            '"dueDate":"' + String.valueOf(Date.today()) + '",' +
-            '"chargeFrom":"' + String.valueOf(Date.today().addDays(-10)) + '",' +
+            '"quote":"' + fakeQuoteId + '", ' +
+            '"term":"1", ' +
+            '"description":"Lease Fee Term-1", ' +
+            '"chargeCode":"RENT", ' +
+            '"propertyCode":"PROP1", ' +
+            '"tenantCode":"TEN1", ' +
+            '"billedAmount":1000, ' +
+            '"vatAmount":50, ' +
+            '"totalAmountIncludingVat":1050, ' +
+            '"dueDate":"' + String.valueOf(Date.today()) + '", ' +
+            '"chargeFrom":"' + String.valueOf(Date.today().addDays(-10)) + '", ' +
             '"chargeTo":"' + String.valueOf(Date.today().addDays(20)) + '"' +
         '}';
 
         String jsonResponse =
         '{' +
-        '"skipLeaseValidations":"true",' +
+        '"skipLeaseValidations":"true", ' +
         '"quotes":[' +
             '{' +
-            '"status":"Approved",' +
-            '"opportunityId":"' + renewalOppId + '",' +
-            '"quoteId":"' + fakeQuoteId + '",' +
-            '"totalLandQtAmt":100000,' +
+            '"status":"Approved", ' +
+            '"opportunityId":"' + renewalOppId + '", ' +
+            '"quoteId":"' + fakeQuoteId + '", ' +
+            '"totalLandQtAmt":100000, ' +
             '"units":[' +
                 '{' +
-                '"unitCategory":"Residential",' +
+                '"unitCategory":"Residential", ' +
                 '"unitsubCategory":"Apartment"' +
                 '}' +
             ']' +
             '}' +
-        '],' +
+        '], ' +
         '"paymentSchedules":[' + paymentScheduleJson + ']' +
         '}';
 
@@ -76,7 +76,6 @@ public class LeaseRenewalFetchAccInfoTest {
             intsts__c = 'Ready for Integration'
         );
         insert ws;
-
 
         Test.startTest();
             LeaseRenewalFetchAccInfo.fetchAccInfo(

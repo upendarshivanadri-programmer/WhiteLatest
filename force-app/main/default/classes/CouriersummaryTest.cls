@@ -8,7 +8,7 @@ private class CouriersummaryTest {
         lstGStg.add(bh);
         gStg__c sla = new gStg__c(name = 'slaExpiry', Number_Value__c = 50);
         lstGStg.add(sla);
-        gStg__c cour = new gStg__c(name = 'Courier_login', Text_Value__c = '61812,61812,AXSEMPOST');
+        gStg__c cour = new gStg__c(name = 'Courier_login', Text_Value__c = '61812, 61812, AXSEMPOST');
         lstGStg.add(cour);
         insert lstGStg;
 
@@ -68,10 +68,9 @@ private class CouriersummaryTest {
                 response.put('response_x', new EmpostWebservice.LoginResponse_element());
             if (request instanceof EmpostWebservice.GetStatusSummary_element) {
                 EmpostWebservice.GetStatusSummaryResponse_element res = new EmpostWebservice.GetStatusSummaryResponse_element();
-                res.GetStatusSummaryResult = '{"summary" : [{"status" : "Alloted", "count" : "2"},{"status" : "Cancelled", "count" : "0"}]}';
+                res.GetStatusSummaryResult = '{"summary" : [{"status" : "Alloted", "count" : "2"}, {"status" : "Cancelled", "count" : "0"}]}';
                 response.put('response_x', res);
             }
-
 
             return;
         }

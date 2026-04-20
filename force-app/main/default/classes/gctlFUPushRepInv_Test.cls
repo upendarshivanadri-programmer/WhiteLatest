@@ -1,6 +1,6 @@
 @isTest
 public class gctlFUPushRepInv_Test {
-static testmethod void meth1(){
+static testmethod void meth1() {
         gctlFUPushRepInv cls = new gctlFUPushRepInv();
         cls.createFuInv();
         cls.createFuRep();
@@ -8,7 +8,7 @@ static testmethod void meth1(){
         cls.cmDmappRep();
         cls.createYardiInv();
     cls.respx= 'tes34';
-    
+
     BalanceChkResp obj = new BalanceChkResp();
     obj.MESSAGE = 'test Msg';
     obj.STATUS = 'test Sta';

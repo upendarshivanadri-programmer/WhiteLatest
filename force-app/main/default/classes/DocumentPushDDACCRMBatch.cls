@@ -1,22 +1,23 @@
-global class DocumentPushDDACCRMBatch implements Database.Batchable<sObject>,Database.AllowsCallouts {
-    
+global class DocumentPushDDACCRMBatch implements Database.Batchable<sObject>, Database.AllowsCallouts {
+
     global Database.QueryLocator start(Database.BatchableContext bc) {
         return Database.getQueryLocator(Label.DocumentPushSOQL);
     }
-    
+
     global void execute(Database.BatchableContext bc, List<ws_call__c> wsCallRecords) {
         set<id> wscallsIds = new set<id>();
-        for(ws_call__c objWs:wsCallRecords){
-            wscallsIds.add(objWs.id);  
+        for (ws_call__c objWs:wsCallRecords) {
+            wscallsIds.add(objWs.id);
         }
         System.debug('wsCallRecords :'+wsCallRecords.size());
         List<ws_call__c> wsList=new List<ws_call__c>();
-        if(wscallsIds!=null && wscallsIds.size()>0 ){
-            wsList=[select id,rq_jsn__c,res_jsn__c,adhoc_text1__c,mtd_nm__c,ismp__c,ws_typ__c,pmid__c,rq_itm__c,intsts__c,rq_itm__r.rq__r.createddate from ws_call__c where id in:wscallsIds order by rq_itm__r.rq__r.createddate desc];  
+        if (wscallsIds != null && wscallsIds.size()>0 ) {
+            wsList=[select id, rq_jsn__c, res_jsn__c, adhoc_text1__c, mtd_nm__c, ismp__c, ws_typ__c,
+                pmid__c, rq_itm__c, intsts__c, rq_itm__r.rq__r.createddate from ws_call__c where id in:wscallsIds order by rq_itm__r.rq__r.createddate desc];
         }
         //Organization axs_Org = [Select Id, Name, IsSandbox from Organization];
         //String namedCreds = axs_Org.IsSandbox ? 'callout:OIC_Integration_UAT' : 'callout:OIC_Integration_PROD';
-        
+
         String reqBody='[';
         Http httpIns = new Http();
         HttpRequest request = new HttpRequest();
@@ -28,11 +29,11 @@ global class DocumentPushDDACCRMBatch implements Database.Batchable<sObject>,Dat
         request.setMethod('POST');
         List <ws_call__c> wsRecordToUpdate = new List <ws_call__c> ();
         for (ws_call__c ws: wsList) {
-            if(reqBody.length() ==1){
+            if (reqBody.length() ==1) {
                 reqBody += '{"id":"'+ws.Id+'"}';
             }
             else{
-                reqBody += ',{"id":"'+ws.Id+'"}';
+                reqBody += ', {"id":"'+ws.Id+'"}';
             }
         }
         try {
@@ -57,14 +58,16 @@ global class DocumentPushDDACCRMBatch implements Database.Batchable<sObject>,Dat
                 wsRecordToUpdate.add(ws);
             }
         }
-        if(wsRecordToUpdate.size() > 0){
-            update wsRecordToUpdate;
+        if (wsRecordToUpdate.size() > 0) {
+            if (Schema.sObjectType.ws_call__c.isUpdateable()) {
+                update wsRecordToUpdate;
+            }
         }
-        
+
     }
-    
+
     global void finish(Database.BatchableContext bc) {
-        
+
     }
-    
+
 }

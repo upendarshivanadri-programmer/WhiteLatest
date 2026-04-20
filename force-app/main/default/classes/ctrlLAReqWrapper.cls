@@ -26,6 +26,6 @@ public class ctrlLAReqWrapper {
 
    public static ctrlLAReqWrapper parse(String json) {
         return (ctrlLAReqWrapper ) System.JSON.deserialize(json, ctrlLAReqWrapper.class);
-    } 
-    
+    }
+
 }

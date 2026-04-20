@@ -1,11 +1,11 @@
 @isTest
 public class ctrlEmpostWebhookTest {
-    
+
     static testMethod void init1() {
         ctrlEmpostWebhook.ReqData data = new ctrlEmpostWebhook.ReqData();
         RestRequest req = new RestRequest();
         req.requestBody = Blob.valueOf(JSON.serialize(data));
-        RestResponse res = new RestResponse();      
+        RestResponse res = new RestResponse();
         req.requestURI = '/services/apexrest/courierWebhook/';
         req.httpMethod = 'POST';
         RestContext.request = req;
@@ -14,13 +14,13 @@ public class ctrlEmpostWebhookTest {
         ctrlEmpostWebhook.processData();
         Test.stopTest();
     }
-    
+
     static testMethod void init2() {
         gStg__c st = new gStg__c(Name= 'BH', Text_Value__c= '01m20000000BKEa');
         insert st;
         gStg__c st2 = new gStg__c(Name= 'slaExpiry', Number_Value__c= 50);
         insert st2;
-        
+
         Account acc = new Account(Name='Testing');
         insert acc;
         g_srvc_settings__c sett = new g_srvc_settings__c(reqbrules__c='Testing', pg__c= 'Testing');
@@ -41,11 +41,11 @@ public class ctrlEmpostWebhookTest {
         insert statu;
         ctrlEmpostWebhook.ReqData data = new ctrlEmpostWebhook.ReqData();
         data.AWB_Number = '12345';
-        data.IDExpiry = '01/01/2021 01:00:00 AM'; 
+        data.IDExpiry = '01/01/2021 01:00:00 AM';
         data.Status = 'Draft';
         RestRequest req = new RestRequest();
         req.requestBody = Blob.valueOf(JSON.serialize(data));
-        RestResponse res = new RestResponse();      
+        RestResponse res = new RestResponse();
         req.requestURI = '/services/apexrest/courierWebhook/';
         req.httpMethod = 'POST';
         RestContext.request = req;

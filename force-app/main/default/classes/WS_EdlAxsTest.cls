@@ -1,8 +1,8 @@
 @isTest
 public class WS_EdlAxsTest {
     @isTest
-    static void teste(){
-        
+    static void teste() {
+
         WS_EdlAxs.ReqData acc = new WS_EdlAxs.ReqData();
             acc.assistanceSubType = 'testSubType';
             acc.assistanceTime = '102';
@@ -24,20 +24,19 @@ public class WS_EdlAxsTest {
         tokenDetails.TokenDetails = listRqData;
             String myJSON = JSON.serialize(tokenDetails);
          Test.startTest();
-       // RestContext.response.addHeader('Content-Type', 'application/json'); 
+       // RestContext.response.addHeader('Content-Type', 'application/json');
         RestRequest request = new RestRequest();
         RestResponse res = new RestResponse();
         request.requestUri ='/services/apexrest/edlaxsint';
         request.httpMethod = 'POST';
         request.requestBody = Blob.valueof(myJSON);
-        
+
         RestContext.request = request;
    RestContext.response= res;
-        
+
         //RestContext.request = request;
         WS_EdlAxs.postRequest();
-        
-        
+
     }
 
 }

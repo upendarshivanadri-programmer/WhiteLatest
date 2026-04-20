@@ -2,7 +2,7 @@
 public class UpdateRequestStatusAXSCCRMTest {
 
     @TestSetup
-    static void setupData() {       
+    static void setupData() {
         testData.init();
         g_srvc_settings__c stg=testData.stgCrt();
         g_Srvc__c s=testData.srvcCrt(stg.Id);
@@ -11,13 +11,13 @@ public class UpdateRequestStatusAXSCCRMTest {
         s.Milestone_SLA__c ='';
         update s;
         Account a=testData.accCrt(false);
-        Contact sp=testData.conCrt(null,a.Id,'Active','Employee','Pass1','Egypt');
-        Contact emp=testData.conCrt(sp,a.Id,'Active','Employee','Pass2','Egypt');
-        g_Req__c r=testData.reqCrt(a.Id,s.Id,emp.Id,'Open',stg.reqq__c);
+        Contact sp=testData.conCrt(null, a.Id, 'Active', 'Employee', 'Pass1', 'Egypt');
+        Contact emp=testData.conCrt(sp, a.Id, 'Active', 'Employee', 'Pass2', 'Egypt');
+        g_Req__c r=testData.reqCrt(a.Id, s.Id, emp.Id, 'Open', stg.reqq__c);
         g_reqMbr__c objM = new g_reqMbr__c();
 
-        List<g_reqitem__c> items = [select id,itm__c from g_reqitem__c where RQ__c=:r.Id];
-        List<g_srvcitm_Status__c> statusRec = [select id,itm__c from g_srvcitm_Status__c where cd__c='ok'];
+        List<g_reqitem__c> items = [select id, itm__c from g_reqitem__c where RQ__c=:r.Id];
+        List<g_srvcitm_Status__c> statusRec = [select id, itm__c from g_srvcitm_Status__c where cd__c='ok'];
         // Create Courier Status mapping
         List<Courier_Status__c> csList = new List<Courier_Status__c>();
         for (g_srvcitm_Status__c status : statusRec) {

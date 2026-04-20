@@ -9,22 +9,18 @@ public class openAFSRequestsTest {
         afs.financialYear = 2022;
         afs.ddaId = '123';
         afs.axsRefNo = 'AXS-123';
-        
+
         afs.finYearStartDt= afs.finYearStartDt;
         afs.finYearEndDt= afs.finYearEndDt;
         afs.Status= afs.Status;
-        
-        
-        
-        
-        
+
         List<openAFSRequests.invoiceItems> items = new List<openAFSRequests.invoiceItems>();
         openAFSRequests.invoiceItems item = new openAFSRequests.invoiceItems();
         item.name = 'Item 1';
         item.fineOrFee = 'Fine';
         item.amount = 50;
         items.add(item);
-        
+
         List<openAFSRequests.attachments> attachments = new List<openAFSRequests.attachments>();
         openAFSRequests.attachments attachment = new openAFSRequests.attachments();
         attachment.uploadedContentId = 'contentId';
@@ -33,7 +29,7 @@ public class openAFSRequestsTest {
         attachment.fileName = 'file.txt';
         attachment.ddaId = 'ddaId';
         attachments.add(attachment);
-        
+
         afs.invoiceItems = items;
         afs.attachments = attachments;
         List<openAFSRequests.subRequests> subRequestlt = new List<openAFSRequests.subRequests>();
@@ -44,11 +40,10 @@ public class openAFSRequestsTest {
         subitem.isRejected=subitem.isRejected;
         subitem.isApproved=subitem.isApproved;
         subitem.inProgress=subitem.inProgress;
-        
+
         subRequestlt.add(subitem);
-        afs.subRequests = subRequestlt; 
-        
-        
+        afs.subRequests = subRequestlt;
+
         System.assertEquals('100', afs.totalAmountToPay);
         System.assertEquals('2022-01-01', afs.financialYearStart);
         System.assertEquals('2022-12-31', afs.financialYearEnd);

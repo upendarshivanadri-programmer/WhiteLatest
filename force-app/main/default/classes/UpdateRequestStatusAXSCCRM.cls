@@ -22,7 +22,7 @@ global with sharing class UpdateRequestStatusAXSCCRM {
             }
 
             StatusWrapper req = (StatusWrapper) JSON.deserialize(reqBody, StatusWrapper.class);
-            if(!validateRequest(req, resp, logRec)){
+            if (!validateRequest(req, resp, logRec)) {
                 return;
             }
 
@@ -33,11 +33,10 @@ global with sharing class UpdateRequestStatusAXSCCRM {
                 return;
             }
 
-            
             if (requestRec.srvc__r.uid__c == '196') {
                 resp = updateLeaseRenewalStatus(requestRec, req.status);
             }
-            
+
             logRec.ws_typ__c = 'axsLeaseRenewal';
             logRec.res_jsn__c = JSON.serialize(resp);
             logRec.intsts__c  = resp.respCode == '200' ? 'Success' : 'Failed';
@@ -53,12 +52,11 @@ global with sharing class UpdateRequestStatusAXSCCRM {
         }
     }
 
-
     public static UpdateResponse updateLeaseRenewalStatus(g_req__c rq, String courierStatus) {
 
         UpdateResponse resp = new UpdateResponse();
         Set<Id> serviceItemIds = new Set<Id>();
-        
+
         List<g_reqitem__c> items = rq.Items__r;
 
         if (items.isEmpty()) {
@@ -75,7 +73,7 @@ global with sharing class UpdateRequestStatusAXSCCRM {
 
         /* Fetch courier mappings once */
         Map<Id, Courier_Status__c> statusMap = new Map<Id, Courier_Status__c>();
-        for (Courier_Status__c cs : [ SELECT srvitm__c, Req_STA__c, itmSTA__c,itmSTA__r.Name FROM Courier_Status__c WHERE Courier_Status__c = :courierStatus
+        for (Courier_Status__c cs : [ SELECT srvitm__c, Req_STA__c, itmSTA__c, itmSTA__r.Name FROM Courier_Status__c WHERE Courier_Status__c = :courierStatus
             AND srvitm__c IN :serviceItemIds
         ]) {
             statusMap.put(cs.srvitm__c, cs);
@@ -108,15 +106,19 @@ global with sharing class UpdateRequestStatusAXSCCRM {
             return resp;
         }
 
-        if(newReqStatus != null){
+        if (newReqStatus != null) {
             rq.STA__c = newReqStatus;
-            update rq;
+            if (Schema.sObjectType.g_req__c.isUpdateable()) {
+                update rq;
+            }
         }
 
-        if(!itemsToUpdate.isEmpty()){
-            update itemsToUpdate;
+        if (!itemsToUpdate.isEmpty()) {
+            if (Schema.sObjectType.g_reqitem__c.isUpdateable()) {
+                update itemsToUpdate;
+            }
         }
-        
+
         resp.respCode  = '200';
         resp.respMsg   = 'Request status updated successfully.';
         resp.requestId = rq.Id;
@@ -128,7 +130,7 @@ global with sharing class UpdateRequestStatusAXSCCRM {
     private static g_req__c fetchRequest(StatusWrapper req) {
         return [
             SELECT Id, STA__c, srvc__r.uid__c,
-                (SELECT Id,name, itm__c, sta__c
+                (SELECT Id, name, itm__c, sta__c
                  FROM Items__r
                  WHERE sta__r.Name != 'Courier Initiated')
             FROM g_req__c
@@ -138,15 +140,15 @@ global with sharing class UpdateRequestStatusAXSCCRM {
     }
 
     private static Boolean validateRequest(StatusWrapper req, UpdateResponse resp, ws_call__c logRec) {
-        if (String.isBlank(req.requestId)){
+        if (String.isBlank(req.requestId)) {
             fail(resp, logRec, 'VE_01', 'requestId cannot be blank.');
             return false;
         }
-        if (String.isBlank(req.status)){
+        if (String.isBlank(req.status)) {
             fail(resp, logRec, 'VE_02', 'status cannot be blank.');
             return false;
         }
-		return true;            
+        return true;
 
     }
 

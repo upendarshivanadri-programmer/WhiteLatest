@@ -1,16 +1,16 @@
 @isTest
 public class grqwsLookupsTest {
-  
+
     static testMethod void unitTest1() {
         list<gStg__c> stgs=new list<gStg__c>();
-        stgs.add(new gStg__c(Name='GDRFAAPIKey',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-        stgs.add(new gStg__c(Name='GDRFAUsr',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-        stgs.add(new gStg__c(Name='GDRFAPwd',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
-        stgs.add(new gStg__c(Name='GDRFALookupAPI',Checkbox_Value__c=true,Text_Value__c='test',Number_Value__c=0,Currency_Value__c=0));
+        stgs.add(new gStg__c(Name='GDRFAAPIKey', Checkbox_Value__c=true, Text_Value__c='test', Number_Value__c=0, Currency_Value__c=0));
+        stgs.add(new gStg__c(Name='GDRFAUsr', Checkbox_Value__c=true, Text_Value__c='test', Number_Value__c=0, Currency_Value__c=0));
+        stgs.add(new gStg__c(Name='GDRFAPwd', Checkbox_Value__c=true, Text_Value__c='test', Number_Value__c=0, Currency_Value__c=0));
+        stgs.add(new gStg__c(Name='GDRFALookupAPI', Checkbox_Value__c=true, Text_Value__c='test', Number_Value__c=0, Currency_Value__c=0));
         insert stgs;
-		Test.startTest();
+        Test.startTest();
         Test.setMock(HttpCalloutMock.class, new MockApplicationProcess());
-        grqwsLookups.upsertLookUpInfo('test','test');
+        grqwsLookups.upsertLookUpInfo('test', 'test');
         Test.stopTest();
     }
       public class MockApplicationProcess implements HttpCalloutMock {
